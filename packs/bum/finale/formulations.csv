@@ -226,3 +226,695 @@ J05,transfert,2,lomok 3500 asu 690 12 34 56,Joseph,Georges
 J05,transfert,3,lomo 3500 be 690 12 34 56,Joseph,Georges
 J05,transfert,4,lomo 690 12 34 56 3500,Joseph,Georges
 J05,transfert,5,va'a 690 12 34 56 3500,Joseph,Georges
+BALANCE_INQUIRY-001,solde,1,Moné wom a ne tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-002,solde,1,Kele ma yen moné wom,Georges,Lesly
+BALANCE_INQUIRY-003,solde,1,Me bili moné tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-004,solde,1,Ye me ne moné ?,Georges,Lesly
+BALANCE_INQUIRY-005,solde,1,Yenek ma moné a li'i,Georges,Lesly
+BALANCE_INQUIRY-006,solde,1,ma komo yem moné wom,Georges,Lesly
+BALANCE_INQUIRY-007,solde,1,A li'i ma moné tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-008,solde,1,Moné wom,Georges,Lesly
+BALANCE_INQUIRY-009,solde,1,Me nga li'i tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-010,solde,1,Ve ma tang moné wom,Georges,Lesly
+BALANCE_INQUIRY-011,solde,1,Moné wom a kui tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-012,solde,1,Ye moné a ne ve ?,Georges,Lesly
+BALANCE_INQUIRY-013,solde,1,Moné a ne ma a bo tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-014,solde,1,ma yem moné wom,Georges,Lesly
+BALANCE_INQUIRY-015,solde,1,Kele yen moné wom,Georges,Lesly
+BALANCE_INQUIRY-016,solde,1,Ye me bili moné ya kuli ?,Georges,Lesly
+BALANCE_INQUIRY-017,solde,1,Lite ma tang moné wom,Georges,Lesly
+BALANCE_INQUIRY-018,solde,1,ma komo la'a moné wom,Georges,Lesly
+BALANCE_INQUIRY-019,solde,1,Lan ma moné wom,Georges,Lesly
+BALANCE_INQUIRY-020,solde,1,Moné wom a ne kaa ?,Georges,Lesly
+BALANCE_INQUIRY-021,solde,1,Moné a ne abui ye ?,Georges,Lesly
+BALANCE_INQUIRY-022,solde,1,"Mbolo, lite ma moné wom",Georges,Lesly
+BALANCE_INQUIRY-023,solde,1,"Mbolo, ma komo yen moné a li'i ma",Georges,Lesly
+BALANCE_INQUIRY-024,solde,1,"Akiba, ve ma tang moné wom",Georges,Lesly
+BALANCE_INQUIRY-025,solde,1,"Mbolo a mvo'e, moné wom a ne tang ya ?",Georges,Lesly
+BALANCE_INQUIRY-026,solde,1,ma ne na ma yen moné wom ?,Georges,Lesly
+BALANCE_INQUIRY-027,solde,1,"Njok, lite ma moné wom",Georges,Lesly
+BALANCE_INQUIRY-028,solde,1,"Mbolo, ye me bili moné a nda moné ?",Georges,Lesly
+BALANCE_INQUIRY-029,solde,1,ma komo yem nge moné a ne ma a mo,Georges,Lesly
+BALANCE_INQUIRY-030,solde,1,"A tara, lite me moné wom",Georges,Lesly
+BALANCE_INQUIRY-031,solde,1,"A nana, moné a li'i ma tang ya ?",Georges,Lesly
+BALANCE_INQUIRY-032,solde,1,"Mbolo, me kobo na me yen moné wom",Georges,Lesly
+BALANCE_INQUIRY-033,solde,1,Volo ma na ma yen moné a li'i,Georges,Lesly
+BALANCE_INQUIRY-034,solde,1,"Me ne mvo'e, lite ma moné wom",Georges,Lesly
+BALANCE_INQUIRY-035,solde,1,Akiba ya vola me yen moné wom,Georges,Lesly
+BALANCE_INQUIRY-036,solde,1,"Mbolo, tang ya e li'i me a nda moné ?",Georges,Lesly
+BALANCE_INQUIRY-037,solde,1,Ye o ne lite ma moné wom ?,Georges,Lesly
+BALANCE_INQUIRY-038,solde,1,Me sili tang moné wom,Georges,Lesly
+BALANCE_INQUIRY-039,solde,1,"Mbolo, kele yen nge moné a nga nyiin",Georges,Lesly
+BALANCE_INQUIRY-040,solde,1,"Lite me moné wom, akiba",Georges,Lesly
+BALANCE_INQUIRY-041,solde,1,Me komo sili tang moné a li'i,Georges,Lesly
+BALANCE_INQUIRY-042,solde,1,Wom o ne ya ?,Georges,Lesly
+BALANCE_INQUIRY-043,solde,1,Kele me yen wom,Georges,Lesly
+BALANCE_INQUIRY-044,solde,1,Me bili moné tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-045,solde,1,Wom a bili tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-046,solde,1,Ye me ne moné ?,Georges,Lesly
+BALANCE_INQUIRY-047,solde,1,"Mbolo, lite me wom",Georges,Lesly
+BALANCE_INQUIRY-048,solde,1,Moné a ne me tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-049,solde,1,Tang ya wom ?,Georges,Lesly
+BALANCE_INQUIRY-050,solde,1,Yenek wom,Georges,Lesly
+BALANCE_INQUIRY-051,solde,1,Wom a ne ya ?,Georges,Lesly
+BALANCE_INQUIRY-052,solde,1,Me bili jom ye ?,Georges,Lesly
+BALANCE_INQUIRY-053,solde,1,Lite me mam me bili,Georges,Lesly
+BALANCE_INQUIRY-054,solde,1,Ve me wom,Georges,Lesly
+BALANCE_INQUIRY-055,solde,1,Me komo ke yen,Georges,Lesly
+BALANCE_INQUIRY-056,solde,1,"Wom, moné a ne tang ya ?",Georges,Lesly
+BALANCE_INQUIRY-057,solde,1,Ya wom,Georges,Lesly
+BALANCE_INQUIRY-058,solde,1,Ba'ale me wom,Georges,Lesly
+BALANCE_INQUIRY-059,solde,1,Wom a be'e tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-060,solde,1,A ne ya ?,Georges,Lesly
+BALANCE_INQUIRY-061,solde,1,Tang ya e ne ?,Georges,Lesly
+BALANCE_INQUIRY-062,solde,1,Ye wom a ne mvo'e ?,Georges,Lesly
+BALANCE_INQUIRY-063,solde,1,Ve me ya,Georges,Lesly
+BALANCE_INQUIRY-064,solde,1,Me komo yen wom,Georges,Lesly
+BALANCE_INQUIRY-065,solde,1,Wom a ne tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-066,solde,1,Me wom,Georges,Lesly
+BALANCE_INQUIRY-067,solde,1,Moné ?,Georges,Lesly
+BALANCE_INQUIRY-068,solde,1,Tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-069,solde,1,Wom,Georges,Lesly
+BALANCE_INQUIRY-070,solde,1,A li'i tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-071,solde,1,Wom,Georges,Lesly
+BALANCE_INQUIRY-072,solde,1,Moné a ne ?,Georges,Lesly
+BALANCE_INQUIRY-073,solde,1,Yenek moné,Georges,Lesly
+BALANCE_INQUIRY-074,solde,1,Lite moné,Georges,Lesly
+BALANCE_INQUIRY-075,solde,1,Moné wom a ne tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-076,solde,1,Me komo yen... wom,Georges,Lesly
+BALANCE_INQUIRY-077,solde,1,Moné a ne ?,Georges,Lesly
+BALANCE_INQUIRY-078,solde,1,A ne zezé ye ?,Georges,Lesly
+BALANCE_INQUIRY-079,solde,1,Moné wom a ne ézezezé ye ?,Georges,Lesly
+BALANCE_INQUIRY-080,solde,1,Eba'a moné jam e bili tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-081,solde,1,Moné a nga man ye ?,Georges,Lesly
+BALANCE_INQUIRY-082,solde,1,Ye jom e ne a éba'a moné ?,Georges,Lesly
+BALANCE_INQUIRY-083,solde,1,Nda moné jam e ne tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-084,solde,1,Moné a ku'u me a mo tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-085,solde,1,Lite me nge a ne nja'an,Georges,Lesly
+BALANCE_INQUIRY-086,solde,1,Ye me bili bikop bi moné ?,Georges,Lesly
+BALANCE_INQUIRY-087,solde,1,Moné a tele tang ya ?,Georges,Lesly
+BALANCE_INQUIRY-088,solde,1,"Mfa'a ya moné, me ne tang ya ?",Georges,Lesly
+BALANCE_INQUIRY-089,solde,1,Kulu me moné a li'i,Georges,Lesly
+BALANCE_INQUIRY-090,solde,1,Ye moné a nga kpwé ?,Georges,Lesly
+BALANCE_INQUIRY-091,solde,1,moné Wom a ne nkukuma ye zezé ?,Georges,Lesly
+BALANCE_INQUIRY-092,solde,1,Liti'i ma abim moné me bili,Georges,Lesly
+TRANSFER-001,transfert,1,Lome moni,Georges,Lesly
+TRANSFER-002,transfert,1,Me komo lom moné,Georges,Lesly
+TRANSFER-003,transfert,1,Tindi 5000 be Jean,Georges,Lesly
+TRANSFER-004,transfert,1,Lome 10000 a numero nyu,Georges,Lesly
+TRANSFER-005,transfert,1,Ma komo tindi moné,Georges,Lesly
+TRANSFER-006,transfert,1,Lome moné be mvo'e wom,Georges,Lesly
+TRANSFER-007,transfert,1,Ve Jean 5000,Georges,Lesly
+TRANSFER-008,transfert,1,Me komo ve mot moni,Georges,Lesly
+TRANSFER-009,transfert,1,Lome 15000 be Marie,Georges,Lesly
+TRANSFER-010,transfert,1,Ma komo lom 2000,Georges,Lesly
+TRANSFER-011,transfert,1,Tindi 100000 be Paul,Georges,Lesly
+TRANSFER-012,transfert,1,Lome moni be monyang,Georges,Lesly
+TRANSFER-013,transfert,1,Tindi moné a numero 699000000,Georges,Lesly
+TRANSFER-014,transfert,1,Lome 25000,Georges,Lesly
+TRANSFER-015,transfert,1,Ma komo tindi 3000 be mama,Georges,Lesly
+TRANSFER-016,transfert,1,Ve moné be Pierre,Georges,Lesly
+TRANSFER-017,transfert,1,Lome moni be nda bot jam,Georges,Lesly
+TRANSFER-018,transfert,1,Tindi 40000,Georges,Lesly
+TRANSFER-019,transfert,1,Lome 7000 a numero wu,Georges,Lesly
+TRANSFER-020,transfert,1,Ma ve mot 10000,Georges,Lesly
+TRANSFER-021,transfert,1,Lome 5000 be tata,Georges,Lesly
+TRANSFER-022,transfert,1,Lome 12000 be Lucas,Georges,Lesly
+TRANSFER-023,transfert,1,Me komo lom moné dene,Georges,Lesly
+TRANSFER-024,transfert,1,Tindi 8000,Georges,Lesly
+TRANSFER-025,transfert,1,Lome 60000 be papa,Georges,Lesly
+TRANSFER-026,transfert,1,"Mbolo, me komo lom moni be mvo'e wom",Georges,Lesly
+TRANSFER-027,transfert,1,"Mbolo, volo ma na ma tindi 10000 be mama",Georges,Lesly
+TRANSFER-028,transfert,1,"Akiba, lome moni a numero nyu",Georges,Lesly
+TRANSFER-029,transfert,1,"Mbolo a mvo'e, ma ne na ma lom moné ?",Georges,Lesly
+TRANSFER-030,transfert,1,"Njok, lome moné be monyang",Georges,Lesly
+TRANSFER-031,transfert,1,"A tara, ma komo tindi 20000 be papa",Georges,Lesly
+TRANSFER-032,transfert,1,"A nana, lome 15000 a numero wu",Georges,Lesly
+TRANSFER-033,transfert,1,"Mbolo, ma kobo na ma ve mot moné",Georges,Lesly
+TRANSFER-034,transfert,1,Volo me na me lom 50000 dene,Georges,Lesly
+TRANSFER-035,transfert,1,"Me ne mvo'e, me komo tindi moné",Georges,Lesly
+TRANSFER-036,transfert,1,Akiba ya vola ma lom moné be Marie,Georges,Lesly
+TRANSFER-037,transfert,1,"Mbolo, tindi 30000 be nda bot jam",Georges,Lesly
+TRANSFER-038,transfert,1,Ye o ne lome moné be Paul ?,Georges,Lesly
+TRANSFER-039,transfert,1,Ma sili na o lom 10000 a numero nyu,Georges,Lesly
+TRANSFER-040,transfert,1,"Mbolo, me komo tindi moni ya sikolo",Georges,Lesly
+TRANSFER-041,transfert,1,"Lome moni be mvo'e wom, akiba",Georges,Lesly
+TRANSFER-042,transfert,1,"Mbolo, ma ne lom 25000 ?",Georges,Lesly
+TRANSFER-043,transfert,1,"Akiba, tindi 5000 be Jean",Georges,Lesly
+TRANSFER-044,transfert,1,"Mbolo, kele lome moné a numero wu",Georges,Lesly
+TRANSFER-045,transfert,1,Me komo na o vola me tindi 40000,Georges,Lesly
+TRANSFER-046,transfert,1,Faire transfert,Georges,Lesly
+TRANSFER-047,transfert,1,Ma komo faire transfert ya 20000,Georges,Lesly
+TRANSFER-048,transfert,1,Tindi moni a compte mfe,Georges,Lesly
+TRANSFER-049,transfert,1,Transfert ya 50000,Georges,Lesly
+TRANSFER-050,transfert,1,Tindi 100000 a compte ya Paul,Georges,Lesly
+TRANSFER-051,transfert,1,Envoyer moni,Georges,Lesly
+TRANSFER-052,transfert,1,Faire dépôt be mot,Georges,Lesly
+TRANSFER-053,transfert,1,Lome moné a Orange Money,Georges,Lesly
+TRANSFER-054,transfert,1,Tindi moni a MTN MoMo,Georges,Lesly
+TRANSFER-055,transfert,1,Ma komo lom moné a banque mfe,Georges,Lesly
+TRANSFER-056,transfert,1,Lome 50000 a compte,Georges,Lesly
+TRANSFER-057,transfert,1,Ma komo faire transfert,Georges,Lesly
+TRANSFER-058,transfert,1,Ma komo tindi moni a Ebolowa,Georges,Lesly
+TRANSFER-059,transfert,1,Tindi 20000 a compte,Georges,Lesly
+TRANSFER-060,transfert,1,Faire virement ya 50000,Georges,Lesly
+TRANSFER-061,transfert,1,Ve 30000 a compte nyu,Georges,Lesly
+TRANSFER-062,transfert,1,Faire transfert be monyang,Georges,Lesly
+TRANSFER-063,transfert,1,Me komo envoyer 10000 be Jean,Georges,Lesly
+TRANSFER-064,transfert,1,Transfert moni a numero nyu,Georges,Lesly
+TRANSFER-065,transfert,1,Lome moni par mobile money,Georges,Lesly
+TRANSFER-066,transfert,1,Ma komo faire dépôt ya 15000,Georges,Lesly
+TRANSFER-067,transfert,1,Tindi moné a compte bancaire ya Marie,Georges,Lesly
+TRANSFER-068,transfert,1,Envoyer 5000 a numero wu,Georges,Lesly
+TRANSFER-069,transfert,1,Me komo valider transfert wom,Georges,Lesly
+TRANSFER-070,transfert,1,Confirmer transfert ya 20000,Georges,Lesly
+TRANSFER-071,transfert,1,Transfert,Georges,Lesly
+TRANSFER-072,transfert,1,Lom moni,Georges,Lesly
+TRANSFER-073,transfert,1,Tindi moné,Georges,Lesly
+TRANSFER-074,transfert,1,Lome 5000,Georges,Lesly
+TRANSFER-075,transfert,1,Tindi 10000,Georges,Lesly
+TRANSFER-076,transfert,1,Envoyer,Georges,Lesly
+TRANSFER-077,transfert,1,Ve moni,Georges,Lesly
+TRANSFER-078,transfert,1,"Euh, me komo lom moné",Georges,Lesly
+TRANSFER-079,transfert,1,Ma komo tindi... 15000,Georges,Lesly
+TRANSFER-080,transfert,1,Lome be Jean,Georges,Lesly
+TRANSFER-081,transfert,1,Transfert 20000,Georges,Lesly
+TRANSFER-082,transfert,1,"Owe, me ka'ale",Georges,Lesly
+TRANSFER-083,transfert,1,"Owe, lome",Georges,Lesly
+TRANSFER-084,transfert,1,"Nale, tindi moni",Georges,Lesly
+TRANSFER-085,transfert,1,"Bo'o nale, valider",Georges,Lesly
+TRANSFER-086,transfert,1,Kulu moné a compte wom o ve Jean,Georges,Lesly
+TRANSFER-087,transfert,1,Lome moni ya bilok be mama,Georges,Lesly
+TRANSFER-088,transfert,1,Tindi moné ya bidi be nda bot,Georges,Lesly
+TRANSFER-089,transfert,1,Lome moné ya sikolo be mon wom,Georges,Lesly
+TRANSFER-090,transfert,1,Kele ve Paul 10000 a mo,Georges,Lesly
+TRANSFER-091,transfert,1,Tindi moné a ke be mvo'e wom,Georges,Lesly
+TRANSFER-092,transfert,1,Nyoñ 5000 a compte wom o lome,Georges,Lesly
+TRANSFER-093,transfert,1,"Me ka'ale, lome moni te",Georges,Lesly
+TRANSFER-094,transfert,1,"Owe, teke njuk, tindi",Georges,Lesly
+TRANSFER-095,transfert,1,"Ma ne memvinda, lome moné",Georges,Lesly
+TRANSFER-096,transfert,1,"Nale é ne mvo'e, lome",Georges,Lesly
+TRANSFER-097,transfert,1,Kobo'o na moné a ke,Georges,Lesly
+TRANSFER-098,transfert,1,Tindi moni a kui dene,Georges,Lesly
+TRANSFER-099,transfert,1,Lome abim moné te be papa,Georges,Lesly
+TRANSFER-100,transfert,1,"Owe, me yem, tindi 20000",Georges,Lesly
+FEE_INQUIRY-001,frais,1,Ba tyik tang ya ?,Georges,Sylvie
+FEE_INQUIRY-002,frais,1,Ba nyoñ tang ya ?,Georges,Sylvie
+FEE_INQUIRY-003,frais,1,Kele ma yem moné ba tyik,Georges,Sylvie
+FEE_INQUIRY-004,frais,1,Ba tyik moni tang ya ya lom moné ?,Georges,Sylvie
+FEE_INQUIRY-005,frais,1,Ye ba tyik moné ?,Georges,Sylvie
+FEE_INQUIRY-006,frais,1,Ba nyoñ abui moni ye ?,Georges,Sylvie
+FEE_INQUIRY-007,frais,1,Tang ya ba tyik ya lom 10000 ?,Georges,Sylvie
+FEE_INQUIRY-008,frais,1,Lite ma moné ba tyik,Georges,Sylvie
+FEE_INQUIRY-009,frais,1,Ba tyik jé ?,Georges,Sylvie
+FEE_INQUIRY-010,frais,1,Ye ba nyoñ moné a mu ?,Georges,Sylvie
+FEE_INQUIRY-011,frais,1,Ba nyoñ tang ya a compte wom ?,Georges,Sylvie
+FEE_INQUIRY-012,frais,1,Ma komo yem tang ba tyik,Georges,Sylvie
+FEE_INQUIRY-013,frais,1,Ba tyik tang ya nge ma lom 50000 ?,Georges,Sylvie
+FEE_INQUIRY-014,frais,1,Ba tyik moni a mu ye ?,Georges,Sylvie
+FEE_INQUIRY-015,frais,1,Lite me tang ba tyik,Georges,Sylvie
+FEE_INQUIRY-016,frais,1,Ba nyoñ tang ya ya ya'an ?,Georges,Sylvie
+FEE_INQUIRY-017,frais,1,Ma yem tang ba nyoñ,Georges,Sylvie
+FEE_INQUIRY-018,frais,1,Ba tyik abui ye ?,Georges,Sylvie
+FEE_INQUIRY-019,frais,1,Ba nyoñ jé ya lom moné ?,Georges,Sylvie
+FEE_INQUIRY-020,frais,1,Tang ba tyik,Georges,Sylvie
+FEE_INQUIRY-021,frais,1,Ma komo yem tang ba nyoñ,Georges,Sylvie
+FEE_INQUIRY-022,frais,1,Ye a ne zezé nge ba tyik ?,Georges,Sylvie
+FEE_INQUIRY-023,frais,1,Ba tyik 100 ye 500 ?,Georges,Sylvie
+FEE_INQUIRY-024,frais,1,Ba nyoñ moné tang ya ya kuli moni ?,Georges,Sylvie
+FEE_INQUIRY-025,frais,1,Tang ya ba tyik a compte wom ?,Georges,Sylvie
+FEE_INQUIRY-026,frais,1,"Mbolo, ba tyik tang ya ya lom moné ?",Georges,Sylvie
+FEE_INQUIRY-027,frais,1,"Mbolo, ma komo yem tang ba nyoñ a mu",Georges,Sylvie
+FEE_INQUIRY-028,frais,1,"Akiba, lite ma tang ba tyik",Georges,Sylvie
+FEE_INQUIRY-029,frais,1,"Mbolo a mvo'e, ye ba nyoñ abui moni ?",Georges,Sylvie
+FEE_INQUIRY-030,frais,1,"Njok, ba tyik tang ya nge ma tindi 20000 ?",Georges,Sylvie
+FEE_INQUIRY-031,frais,1,"A tara, ba nyoñ tang ya a nda moné ?",Georges,Sylvie
+FEE_INQUIRY-032,frais,1,"A nana, ye ba tyik moné ya yen solde ?",Georges,Sylvie
+FEE_INQUIRY-033,frais,1,"Mbolo, ma sili tang ba tyik",Georges,Sylvie
+FEE_INQUIRY-034,frais,1,Volo me na me yem moné ba nyoñ,Georges,Sylvie
+FEE_INQUIRY-035,frais,1,"Me ne mvo'e, lite ma tang ba tyik",Georges,Sylvie
+FEE_INQUIRY-036,frais,1,Akiba ya lite ma tang ba nyoñ,Georges,Sylvie
+FEE_INQUIRY-037,frais,1,"Mbolo, ba tyik jé ya kuli moni ?",Georges,Sylvie
+FEE_INQUIRY-038,frais,1,Ye o ne lite ma tang ba tyik ?,Georges,Sylvie
+FEE_INQUIRY-039,frais,1,Ma komo sili nge ba tyik moné,Georges,Sylvie
+FEE_INQUIRY-040,frais,1,"Mbolo, tang ya e ne ya lom 5000 ?",Georges,Sylvie
+FEE_INQUIRY-041,frais,1,"Lite me moné ba nyoñ, akiba",Georges,Sylvie
+FEE_INQUIRY-042,frais,1,"Mbolo, ye a ne zezé dene ?",Georges,Sylvie
+FEE_INQUIRY-043,frais,1,"Akiba, ve ma tang ba tyik",Georges,Sylvie
+FEE_INQUIRY-044,frais,1,"Mbolo, ma komo yem moné ba tyik a ngondo",Georges,Sylvie
+FEE_INQUIRY-045,frais,1,Me sili na ma yem tang ba nyoñ,Georges,Sylvie
+FEE_INQUIRY-046,frais,1,Frais ya lom moné ma ne ya ?,Georges,Sylvie
+FEE_INQUIRY-047,frais,1,Frais a ne tang ya ?,Georges,Sylvie
+FEE_INQUIRY-048,frais,1,Kele ma yem frais,Georges,Sylvie
+FEE_INQUIRY-049,frais,1,Frais ya transfert a ne tang ya ?,Georges,Sylvie
+FEE_INQUIRY-050,frais,1,Frais ya retrait a ne tang ya ?,Georges,Sylvie
+FEE_INQUIRY-051,frais,1,Ba nyoñ abui moni ya frais ye ?,Georges,Sylvie
+FEE_INQUIRY-052,frais,1,Frais ya compte ma ne tang ya ?,Georges,Sylvie
+FEE_INQUIRY-053,frais,1,Lite ma frais,Georges,Sylvie
+FEE_INQUIRY-054,frais,1,Pourcentage a ne tang ya ?,Georges,Sylvie
+FEE_INQUIRY-055,frais,1,Frais ya transfert,Georges,Sylvie
+FEE_INQUIRY-056,frais,1,Ye frais a ne abui ?,Georges,Sylvie
+FEE_INQUIRY-057,frais,1,Frais ya kuli moné,Georges,Sylvie
+FEE_INQUIRY-058,frais,1,Ma komo yem frais,Georges,Sylvie
+FEE_INQUIRY-059,frais,1,Frais ya opération nyu a ne tang ya ?,Georges,Sylvie
+FEE_INQUIRY-060,frais,1,Tang ya frais ?,Georges,Sylvie
+FEE_INQUIRY-061,frais,1,Ye transfert a bili frais ?,Georges,Sylvie
+FEE_INQUIRY-062,frais,1,Frais ya banque me ne ya ?,Georges,Sylvie
+FEE_INQUIRY-063,frais,1,Frais ya facture a ne tang ya ?,Georges,Sylvie
+FEE_INQUIRY-064,frais,1,Frais a ne kaa ?,Georges,Sylvie
+FEE_INQUIRY-065,frais,1,Combien ba tyik ?,Georges,Sylvie
+FEE_INQUIRY-066,frais,1,Frais ya lom moni a MTN,Georges,Sylvie
+FEE_INQUIRY-067,frais,1,Frais ya lom moné a Orange,Georges,Sylvie
+FEE_INQUIRY-068,frais,1,Ye ba tyik frais ya solde ?,Georges,Sylvie
+FEE_INQUIRY-069,frais,1,Tang ya ba nyoñ ya virement ?,Georges,Sylvie
+FEE_INQUIRY-070,frais,1,Ve ma frais ya 20000,Georges,Sylvie
+FEE_INQUIRY-071,frais,1,Frais,Georges,Sylvie
+FEE_INQUIRY-072,frais,1,Les frais,Georges,Sylvie
+FEE_INQUIRY-073,frais,1,Ba tyik tang ya ?,Georges,Sylvie
+FEE_INQUIRY-074,frais,1,Combien ?,Georges,Sylvie
+FEE_INQUIRY-075,frais,1,Tarifs,Georges,Sylvie
+FEE_INQUIRY-076,frais,1,Frais transfert,Georges,Sylvie
+FEE_INQUIRY-077,frais,1,Frais retrait,Georges,Sylvie
+FEE_INQUIRY-078,frais,1,"Euh, ba nyoñ tang ya ?",Georges,Sylvie
+FEE_INQUIRY-079,frais,1,Ma komo yem... frais,Georges,Sylvie
+FEE_INQUIRY-080,frais,1,Frais a ne ?,Georges,Sylvie
+FEE_INQUIRY-081,frais,1,Ba tyik ?,Georges,Sylvie
+FEE_INQUIRY-082,frais,1,Tang ya frais,Georges,Sylvie
+FEE_INQUIRY-083,frais,1,Frais 10000,Georges,Sylvie
+FEE_INQUIRY-084,frais,1,Frais SVP,Georges,Sylvie
+FEE_INQUIRY-085,frais,1,Ye frais a ne ?,Georges,Sylvie
+FEE_INQUIRY-086,frais,1,Nda moné ja nyoñ ngap jé a mu ?,Georges,Sylvie
+FEE_INQUIRY-087,frais,1,Ba kpwé tang ya a moné wom ?,Georges,Sylvie
+FEE_INQUIRY-088,frais,1,Ye nda moné ja ja'a moné a opération nyu ?,Georges,Sylvie
+FEE_INQUIRY-089,frais,1,Abim moné jé ba li'i be bo ?,Georges,Sylvie
+FEE_INQUIRY-090,frais,1,Frais ya tenue de compte a ne tang ya ?,Georges,Sylvie
+FEE_INQUIRY-091,frais,1,Ba tyik tang ya a ngondo ?,Georges,Sylvie
+FEE_INQUIRY-092,frais,1,Frais ya carte a ne tang ya ?,Georges,Sylvie
+FEE_INQUIRY-093,frais,1,Lite ma tarifs,Georges,Sylvie
+FEE_INQUIRY-094,frais,1,Frais a ne 0 ye ?,Georges,Sylvie
+FEE_INQUIRY-095,frais,1,"Mfa'a ya frais, ba nyoñ tang ya ?",Georges,Sylvie
+FEE_INQUIRY-096,frais,1,Ye moné wom wo ke wose nge ba tyik ?,Georges,Sylvie
+FEE_INQUIRY-097,frais,1,Ba tyik mfa'a ya banque tang ya ?,Georges,Sylvie
+FEE_INQUIRY-098,frais,1,Ngap ya nda moné e ne tang ya ?,Georges,Sylvie
+FEE_INQUIRY-099,frais,1,Ye ba sili moné ya lom moné ?,Georges,Sylvie
+FEE_INQUIRY-100,frais,1,Liti'i ma moné ba tyik a mfa'a wu,Georges,Sylvie
+TRANSACTION_HISTORY-001,historique,1,Lite ma mam ma nga bo,Georges,Lesly
+TRANSACTION_HISTORY-002,historique,1,Moné wom a nga ke vé ?,Georges,Lesly
+TRANSACTION_HISTORY-003,depenses,1,Ma nga lom moné be za ?,Georges,Lesly
+TRANSACTION_HISTORY-004,historique,1,Lite ma moné a nga kui,Georges,Lesly
+TRANSACTION_HISTORY-005,historique,1,Lite me moni a nga nyiin,Georges,Lesly
+TRANSACTION_HISTORY-006,historique,1,Mam ma nga bo a compte wom,Georges,Lesly
+TRANSACTION_HISTORY-007,historique,1,Moni a nga ke tang ya ?,Georges,Lesly
+TRANSACTION_HISTORY-008,historique,1,Za a nga lom ma moné ?,Georges,Lesly
+TRANSACTION_HISTORY-009,historique,1,Ma nga ya'an jé ?,Georges,Lesly
+TRANSACTION_HISTORY-010,depenses,1,Lite ma mam mese ma nga bo,Georges,Lesly
+TRANSACTION_HISTORY-011,historique,1,Moné wom a nga man ya ?,Georges,Lesly
+TRANSACTION_HISTORY-012,historique,1,Mam me nga boban a compte,Georges,Lesly
+TRANSACTION_HISTORY-013,historique,1,Lite ma moné me nga kuli,Georges,Lesly
+TRANSACTION_HISTORY-014,historique,1,Ma nga nyoñ moné tang ya ?,Georges,Lesly
+TRANSACTION_HISTORY-015,historique,1,Yenek mam ya angoge,Georges,Lesly
+TRANSACTION_HISTORY-016,historique,1,Ma komo yem ne moné wom a nga ke vé,Georges,Lesly
+TRANSACTION_HISTORY-017,depenses,1,Za a nga tindi ma moné ?,Georges,Lesly
+TRANSACTION_HISTORY-018,historique,1,Compte wom a nga bo ya ?,Georges,Lesly
+TRANSACTION_HISTORY-019,historique,1,Moni a nga nyiin dene ye ?,Georges,Lesly
+TRANSACTION_HISTORY-020,historique,1,Lite ma mam ya semaine nyu,Georges,Lesly
+TRANSACTION_HISTORY-021,historique,1,Kele ma yen mam ma nga bo,Georges,Lesly
+TRANSACTION_HISTORY-022,historique,1,Moné a nga kui tang ya ?,Georges,Lesly
+TRANSACTION_HISTORY-023,historique,1,Yenek mam ma nga bo a nda moné,Georges,Lesly
+TRANSACTION_HISTORY-024,depenses,1,Ve ma mam mese ya compte wom,Georges,Lesly
+TRANSACTION_HISTORY-025,historique,1,Ma komo yen ne za a nga lom moné,Georges,Lesly
+TRANSACTION_HISTORY-026,historique,1,"Mbolo, lite ma mam ma nga bo a compte wom",Georges,Lesly
+TRANSACTION_HISTORY-027,historique,1,"Mbolo, ma komo yen ne moné wom a nga ke vé",Georges,Lesly
+TRANSACTION_HISTORY-028,historique,1,"Akiba, lite ma moné a nga nyiin dene",Georges,Lesly
+TRANSACTION_HISTORY-029,historique,1,"Mbolo a mvo'e, za a nga tindi ma moné ?",Georges,Lesly
+TRANSACTION_HISTORY-030,historique,1,"Njok, lite ma mam ya ngondo nyu",Georges,Lesly
+TRANSACTION_HISTORY-031,depenses,1,"A tara, ma komo yem mam ma nga bo a nda moné",Georges,Lesly
+TRANSACTION_HISTORY-032,historique,1,"A nana, lite me moni a nga kui angoge",Georges,Lesly
+TRANSACTION_HISTORY-033,historique,1,"Mbolo, ma sili mam ma nga boban a compte",Georges,Lesly
+TRANSACTION_HISTORY-034,historique,1,Volo me na me yen mam mese me nga bo,Georges,Lesly
+TRANSACTION_HISTORY-035,historique,1,"Me ne mvo'e, lite ma moné ma nga lom",Georges,Lesly
+TRANSACTION_HISTORY-036,historique,1,Akiba ya lite ma mam ya semaine nyu,Georges,Lesly
+TRANSACTION_HISTORY-037,historique,1,"Mbolo, ye o ne lite ma moné a nga nyiin ?",Georges,Lesly
+TRANSACTION_HISTORY-038,depenses,1,"Ma komo la'a mam ma nga bo, akiba",Georges,Lesly
+TRANSACTION_HISTORY-039,historique,1,"Mbolo, ve ma mam ya compte wom",Georges,Lesly
+TRANSACTION_HISTORY-040,historique,1,"Lite ma mam ma nga ya'an, akiba",Georges,Lesly
+TRANSACTION_HISTORY-041,historique,1,"Mbolo, kele yen ne moné a nga ke vé",Georges,Lesly
+TRANSACTION_HISTORY-042,historique,1,"Akiba, yenek mam ma nga kuli",Georges,Lesly
+TRANSACTION_HISTORY-043,historique,1,"Mbolo a mvo'e, lite ma mam ya dene",Georges,Lesly
+TRANSACTION_HISTORY-044,historique,1,Volo me na ma yem za a nga lom moni,Georges,Lesly
+TRANSACTION_HISTORY-045,depenses,1,"Mbolo, ma komo yen mam ya compte",Georges,Lesly
+TRANSACTION_HISTORY-046,historique,1,Ma komo yen relevé wom,Georges,Lesly
+TRANSACTION_HISTORY-047,historique,1,Historique wom,Georges,Lesly
+TRANSACTION_HISTORY-048,historique,1,Lite ma opérations jam,Georges,Lesly
+TRANSACTION_HISTORY-049,historique,1,Yenek historique ya compte wom,Georges,Lesly
+TRANSACTION_HISTORY-050,historique,1,Relevé bancaire,Georges,Lesly
+TRANSACTION_HISTORY-051,historique,1,Ma komo yen transactions jam,Georges,Lesly
+TRANSACTION_HISTORY-052,depenses,1,Ve me historique,Georges,Lesly
+TRANSACTION_HISTORY-053,historique,1,Lite ma derniers mouvements,Georges,Lesly
+TRANSACTION_HISTORY-054,historique,1,Yenek relevé ya ngondo nyu,Georges,Lesly
+TRANSACTION_HISTORY-055,historique,1,Historique ya compte,Georges,Lesly
+TRANSACTION_HISTORY-056,historique,1,Ma komo la'a historique wom,Georges,Lesly
+TRANSACTION_HISTORY-057,historique,1,Lite ma transferts ma nga bo,Georges,Lesly
+TRANSACTION_HISTORY-058,historique,1,Ve ma liste ya opérations,Georges,Lesly
+TRANSACTION_HISTORY-059,historique,1,Ma komo yen activité ya compte,Georges,Lesly
+TRANSACTION_HISTORY-060,historique,1,Historique ya semaine nyu,Georges,Lesly
+TRANSACTION_HISTORY-061,historique,1,Lite me mouvements ya compte,Georges,Lesly
+TRANSACTION_HISTORY-062,historique,1,Ve ma détails ya compte,Georges,Lesly
+TRANSACTION_HISTORY-063,historique,1,Lite ma retraits ma nga bo,Georges,Lesly
+TRANSACTION_HISTORY-064,historique,1,Lite ma bilan ya compte,Georges,Lesly
+TRANSACTION_HISTORY-065,historique,1,Ma komo yen relevé,Georges,Lesly
+TRANSACTION_HISTORY-066,historique,1,Historique ya paiements,Georges,Lesly
+TRANSACTION_HISTORY-067,historique,1,Lite ma 5 dernières opérations,Georges,Lesly
+TRANSACTION_HISTORY-068,historique,1,Yenek dépôt ma nga bo,Georges,Lesly
+TRANSACTION_HISTORY-069,historique,1,Lite ma sortie d'argent,Georges,Lesly
+TRANSACTION_HISTORY-070,historique,1,Entrée d'argent a ne tang ya ?,Georges,Lesly
+TRANSACTION_HISTORY-071,historique,1,Relevé,Georges,Lesly
+TRANSACTION_HISTORY-072,historique,1,Historique,Georges,Lesly
+TRANSACTION_HISTORY-073,historique,1,Opérations jam,Georges,Lesly
+TRANSACTION_HISTORY-074,historique,1,Transactions jam,Georges,Lesly
+TRANSACTION_HISTORY-075,historique,1,Mouvements compte,Georges,Lesly
+TRANSACTION_HISTORY-076,historique,1,Mam ma nga bo,Georges,Lesly
+TRANSACTION_HISTORY-077,historique,1,Moni a nga ke vé ?,Georges,Lesly
+TRANSACTION_HISTORY-078,historique,1,"Euh, lite ma historique",Georges,Lesly
+TRANSACTION_HISTORY-079,historique,1,Ma komo yen... relevé wom,Georges,Lesly
+TRANSACTION_HISTORY-080,historique,1,Relevé compte,Georges,Lesly
+TRANSACTION_HISTORY-081,historique,1,Historique SVP,Georges,Lesly
+TRANSACTION_HISTORY-082,historique,1,Dernières opérations,Georges,Lesly
+TRANSACTION_HISTORY-083,historique,1,Mam ya compte,Georges,Lesly
+TRANSACTION_HISTORY-084,historique,1,Liste opérations,Georges,Lesly
+TRANSACTION_HISTORY-085,historique,1,Relevé bancaire SVP,Georges,Lesly
+TRANSACTION_HISTORY-086,historique,1,Lite ma menkobe ya moné wom,Georges,Lesly
+TRANSACTION_HISTORY-087,historique,1,Moni wom a nga wulu ya ?,Georges,Lesly
+TRANSACTION_HISTORY-088,historique,1,Liti'i ma zen moné wom a nga ke,Georges,Lesly
+TRANSACTION_HISTORY-089,historique,1,Ye moné a nga kpwé a compte wom dene ye ?,Georges,Lesly
+TRANSACTION_HISTORY-090,historique,1,Mam mese ma nga lôt a éba'a moné jam,Georges,Lesly
+TRANSACTION_HISTORY-091,historique,1,Lite ma abim moné ma nga kuli a ngondo,Georges,Lesly
+TRANSACTION_HISTORY-092,historique,1,Za a nga futi moné a compte wom ?,Georges,Lesly
+TRANSACTION_HISTORY-093,historique,1,Ma komo yem mebô’ô mese ya compte wom,Georges,Lesly
+TRANSACTION_HISTORY-094,historique,1,Liti'i ma moné a nga nyiin a nyu a nga kui,Georges,Lesly
+TRANSACTION_HISTORY-095,historique,1,"Mfa'a ya opérations, ma nga bo jé ?",Georges,Lesly
+TRANSACTION_HISTORY-096,historique,1,Ve ma kalate ya mam ma nga bo,Georges,Lesly
+TRANSACTION_HISTORY-097,historique,1,Ye moné a nga kôlô a compte wom ?,Georges,Lesly
+TRANSACTION_HISTORY-098,historique,1,Lite ma biseñ bi moné ma nga lom,Georges,Lesly
+TRANSACTION_HISTORY-099,historique,1,Yenek nge dépôt a nga boban angoge,Georges,Lesly
+TRANSACTION_HISTORY-100,historique,1,Liti'i ma ésaé ése é nga boban a compte,Georges,Lesly
+CORRECTION-001,corriger,1,"Te'e, ma nga kop",Georges,Alexandre et ronald
+CORRECTION-002,corriger,1,Tyeñe tang moné,Georges,Alexandre et ronald
+CORRECTION-003,corriger,1,"Se 5000, ma komo lom 10000",Georges,Alexandre et ronald
+CORRECTION-004,corriger,1,"Te'e, se Jean, lome be Paul",Georges,Alexandre et ronald
+CORRECTION-005,corriger,1,Tyeñe numero,Georges,Alexandre et ronald
+CORRECTION-006,corriger,1,"Ma nga jô 2000, se 20000",Georges,Alexandre et ronald
+CORRECTION-007,corriger,1,Kome mam ma nga jô,Georges,Alexandre et ronald
+CORRECTION-008,corriger,1,"Te'e, tyeñe moni",Georges,Alexandre et ronald
+CORRECTION-009,corriger,1,"Se 10000, bo'o 5000",Georges,Alexandre et ronald
+CORRECTION-010,corriger,1,"Ma nga tyik a kobo, se nale",Georges,Alexandre et ronald
+CORRECTION-011,corriger,1,Tyeñe mot a nyoñ moné,Georges,Alexandre et ronald
+CORRECTION-012,corriger,1,"Te'e, ma komo tyeñe tang",Georges,Alexandre et ronald
+CORRECTION-013,corriger,1,"Se numero wu, lome a nyu mfe",Georges,Alexandre et ronald
+CORRECTION-014,corriger,1,Kome numero,Georges,Alexandre et ronald
+CORRECTION-015,corriger,1,"Te'e, ma nga bo ékop",Georges,Alexandre et ronald
+CORRECTION-016,corriger,1,"Tyeñe 50000, bo'o 5000",Georges,Alexandre et ronald
+CORRECTION-017,corriger,1,"Se Marie, lome be Pierre",Georges,Alexandre et ronald
+CORRECTION-018,corriger,1,"Te'e, ba'ale 10000, lome 15000",Georges,Alexandre et ronald
+CORRECTION-019,corriger,1,Ma komo tyeñe mam mese,Georges,Alexandre et ronald
+CORRECTION-020,corriger,1,"Se nale, tyeñe tang moni",Georges,Alexandre et ronald
+CORRECTION-021,corriger,1,"Te'e, vaa 5000, futi 3000",Georges,Alexandre et ronald
+CORRECTION-022,corriger,1,Kome tang moné,Georges,Alexandre et ronald
+CORRECTION-023,corriger,1,"Se numero ya Jean, lome be mama",Georges,Alexandre et ronald
+CORRECTION-024,corriger,1,"Te'e, ma nga lañ abé",Georges,Alexandre et ronald
+CORRECTION-025,corriger,1,Tyeñe abim moné,Georges,Alexandre et ronald
+CORRECTION-026,corriger,1,"Mbolo, te'e, ma nga bo ékop a tang moné",Georges,Alexandre et ronald
+CORRECTION-027,corriger,1,"Njok, tyeñe 5000, ma komo lom 10000",Georges,Alexandre et ronald
+CORRECTION-028,corriger,1,"Akiba, te'e, se numero wu",Georges,Alexandre et ronald
+CORRECTION-029,corriger,1,Volo ma na ma tyeñe mot a nyoñ moné,Georges,Alexandre et ronald
+CORRECTION-030,corriger,1,"A tara, ma nga kop, lome be Paul",Georges,Alexandre et ronald
+CORRECTION-031,corriger,1,"A nana, te'e, tyeñe tang moné",Georges,Alexandre et ronald
+CORRECTION-032,corriger,1,"Mbolo, ma komo kome ékop jam",Georges,Alexandre et ronald
+CORRECTION-033,corriger,1,"Te'e, akiba, se 20000, bo'o 25000",Georges,Alexandre et ronald
+CORRECTION-034,corriger,1,Volo me na me kome numero nyu,Georges,Alexandre et ronald
+CORRECTION-035,corriger,1,"Njok, ma nga jô abé, tyeñe tang moni",Georges,Alexandre et ronald
+CORRECTION-036,corriger,1,"Mbolo, te'e, ma tyeñe destinataire",Georges,Alexandre et ronald
+CORRECTION-037,corriger,1,"Akiba ya tyeñe 10000, bo'o 5000",Georges,Alexandre et ronald
+CORRECTION-038,corriger,1,"Te'e, ma sili na o tyeñe numero",Georges,Alexandre et ronald
+CORRECTION-039,corriger,1,Volo me na me futi tang mfe,Georges,Alexandre et ronald
+CORRECTION-040,corriger,1,"A mvo'e wom, te'e, se Marie",Georges,Alexandre et ronald
+CORRECTION-041,corriger,1,"Mbolo, kome mam ma nga tindi",Georges,Alexandre et ronald
+CORRECTION-042,corriger,1,"Akiba, tyeñe abim moné te",Georges,Alexandre et ronald
+CORRECTION-043,corriger,1,"Te'e, ma komo tyeñe jé ma nga jô",Georges,Alexandre et ronald
+CORRECTION-044,corriger,1,"Njok, vaa numero wu, futi mfe",Georges,Alexandre et ronald
+CORRECTION-045,corriger,1,"Mbolo, te'e, ma nga kop a numero",Georges,Alexandre et ronald
+CORRECTION-046,corriger,1,"Non, modifier montant",Georges,Alexandre et ronald
+CORRECTION-047,corriger,1,"Te'e, changer tang moné",Georges,Alexandre et ronald
+CORRECTION-048,corriger,1,"Se 5000, modifier a 10000",Georges,Alexandre et ronald
+CORRECTION-049,corriger,1,Changer numero,Georges,Alexandre et ronald
+CORRECTION-050,corriger,1,"Te'e, ma nga faire erreur",Georges,Alexandre et ronald
+CORRECTION-051,corriger,1,Modifier destinataire,Georges,Alexandre et ronald
+CORRECTION-052,corriger,1,Corriger montant,Georges,Alexandre et ronald
+CORRECTION-053,corriger,1,"Te'e, changer nom ya mot",Georges,Alexandre et ronald
+CORRECTION-054,corriger,1,"Se compte wu, changer compte",Georges,Alexandre et ronald
+CORRECTION-055,corriger,1,Modifier transfert,Georges,Alexandre et ronald
+CORRECTION-056,corriger,1,"Te'e, rectifier 20000",Georges,Alexandre et ronald
+CORRECTION-057,corriger,1,Changer 5000 a 15000,Georges,Alexandre et ronald
+CORRECTION-058,corriger,1,"Non, erreur ya numero",Georges,Alexandre et ronald
+CORRECTION-059,corriger,1,"Te'e, ma komo modifier tang",Georges,Alexandre et ronald
+CORRECTION-060,corriger,1,Changer bénéficiaire,Georges,Alexandre et ronald
+CORRECTION-061,corriger,1,Modifier opération,Georges,Alexandre et ronald
+CORRECTION-062,corriger,1,"Te'e, annuler 5000, mettre 10000",Georges,Alexandre et ronald
+CORRECTION-063,corriger,1,Corriger numero,Georges,Alexandre et ronald
+CORRECTION-064,corriger,1,"Se 1000, corriger",Georges,Alexandre et ronald
+CORRECTION-065,corriger,1,"Te'e, changer chiffre",Georges,Alexandre et ronald
+CORRECTION-066,corriger,1,Modifier somme,Georges,Alexandre et ronald
+CORRECTION-067,corriger,1,Changer montant ya transfert,Georges,Alexandre et ronald
+CORRECTION-068,corriger,1,"Te'e, erreur ya montant",Georges,Alexandre et ronald
+CORRECTION-069,corriger,1,Rectifier numero,Georges,Alexandre et ronald
+CORRECTION-070,corriger,1,Modifier avant valider,Georges,Alexandre et ronald
+CORRECTION-071,corriger,1,Te'e,Georges,Alexandre et ronald
+CORRECTION-072,corriger,1,Tyeñe,Georges,Alexandre et ronald
+CORRECTION-073,corriger,1,Modifier,Georges,Alexandre et ronald
+CORRECTION-074,corriger,1,Changer,Georges,Alexandre et ronald
+CORRECTION-075,corriger,1,Se 5000,Georges,Alexandre et ronald
+CORRECTION-076,corriger,1,Erreur,Georges,Alexandre et ronald
+CORRECTION-077,corriger,1,"Euh, te'e, se 10000",Georges,Alexandre et ronald
+CORRECTION-078,corriger,1,Ma nga kop,Georges,Alexandre et ronald
+CORRECTION-079,corriger,1,Tyeñe tang,Georges,Alexandre et ronald
+CORRECTION-080,corriger,1,Tyeñe numero,Georges,Alexandre et ronald
+CORRECTION-081,corriger,1,Changer montant,Georges,Alexandre et ronald
+CORRECTION-082,corriger,1,"Te'e, attends",Georges,Alexandre et ronald
+CORRECTION-083,corriger,1,"Non, 20000",Georges,Alexandre et ronald
+CORRECTION-084,corriger,1,"Se Jean, Paul",Georges,Alexandre et ronald
+CORRECTION-085,corriger,1,Kome,Georges,Alexandre et ronald
+CORRECTION-086,corriger,1,"Te'e, anyu dam e nga dimi",Georges,Alexandre et ronald
+CORRECTION-087,corriger,1,Mo mam ma nga dimi a tili,Georges,Alexandre et ronald
+CORRECTION-088,corriger,1,"Vaa ékop te, futi nya mam",Georges,Alexandre et ronald
+CORRECTION-089,corriger,1,"Te'e, ma nga jô mam mefe",Georges,Alexandre et ronald
+CORRECTION-090,corriger,1,"Tyeñe zen ya moné, a ke be mfe",Georges,Alexandre et ronald
+CORRECTION-091,corriger,1,Bo'o na 5000 a bo 10000,Georges,Alexandre et ronald
+CORRECTION-092,corriger,1,"Te'e, di'i tang te, futi 20000",Georges,Alexandre et ronald
+CORRECTION-093,corriger,1,"Ma nga tili abé, kome dɔ",Georges,Alexandre et ronald
+CORRECTION-094,corriger,1,"Se nya numero, tyeñe nyu mfe",Georges,Alexandre et ronald
+CORRECTION-095,corriger,1,Tyeñe jôé ya mot a nyoñ moné,Georges,Alexandre et ronald
+CORRECTION-096,corriger,1,"Te'e, ma tyeñe ôsimesan wom",Georges,Alexandre et ronald
+CORRECTION-097,corriger,1,"Kulu 5000 a mu, futi 3000",Georges,Alexandre et ronald
+CORRECTION-098,corriger,1,"A nga bo ékop, tyeñe",Georges,Alexandre et ronald
+CORRECTION-099,corriger,1,"Te'e, ma nga kop a lañ",Georges,Alexandre et ronald
+CORRECTION-100,corriger,1,Kome'e mam mese ôsusua na o lom,Georges,Alexandre et ronald
+LANGUAGE_SWITCH-001,langue,1,Kobo bulu,Georges,Lesly
+LANGUAGE_SWITCH-002,langue,1,Kobo fulusi,Georges,Lesly
+LANGUAGE_SWITCH-003,langue,1,Kobo éngelis,Georges,Lesly
+LANGUAGE_SWITCH-004,langue,1,Ma komo kobo bulu,Georges,Lesly
+LANGUAGE_SWITCH-005,langue,1,Ma komo kobo fulusi,Georges,Lesly
+LANGUAGE_SWITCH-006,langue,1,Ma komo kobo éngelis,Georges,Lesly
+LANGUAGE_SWITCH-007,langue,1,"Tyeñe nkobo, futi bulu",Georges,Lesly
+LANGUAGE_SWITCH-008,langue,1,"Tyeñe nkobo, futi fulusi",Georges,Lesly
+LANGUAGE_SWITCH-009,langue,1,"Tyeñe nkobo, futi éngelis",Georges,Lesly
+LANGUAGE_SWITCH-010,langue,1,Kobo'o a me a bulu,Georges,Lesly
+LANGUAGE_SWITCH-011,langue,1,Kobo'o a me a fulusi,Georges,Lesly
+LANGUAGE_SWITCH-012,langue,1,Kobo'o a me a éngelis,Georges,Lesly
+LANGUAGE_SWITCH-013,langue,1,"Di'i fulusi, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-014,langue,1,"Di'i bulu, kobo fulusi",Georges,Lesly
+LANGUAGE_SWITCH-015,langue,1,"Di'i éngelis, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-016,langue,1,"Vaa fulusi, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-017,langue,1,"Vaa bulu, kobo éngelis",Georges,Lesly
+LANGUAGE_SWITCH-018,langue,1,Bo'o na bi kobo bulu,Georges,Lesly
+LANGUAGE_SWITCH-019,langue,1,Bo'o na bi kobo fulusi,Georges,Lesly
+LANGUAGE_SWITCH-020,langue,1,Bo'o na bi kobo éngelis,Georges,Lesly
+LANGUAGE_SWITCH-021,langue,1,"Ma se wô'ô fulusi, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-022,langue,1,"Ma se wô'ô éngelis, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-023,langue,1,"Ma se wô'ô bulu, kobo fulusi",Georges,Lesly
+LANGUAGE_SWITCH-024,langue,1,Kobo'o bulu ve,Georges,Lesly
+LANGUAGE_SWITCH-025,langue,1,Kobo'o fulusi dene,Georges,Lesly
+LANGUAGE_SWITCH-026,langue,1,"Mbolo, kobo'o a me a bulu",Georges,Lesly
+LANGUAGE_SWITCH-027,langue,1,"Mbolo, kobo'o a me a fulusi",Georges,Lesly
+LANGUAGE_SWITCH-028,langue,1,"Mbolo, kobo'o a me a éngelis",Georges,Lesly
+LANGUAGE_SWITCH-029,langue,1,"Njok, ma komo na bi kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-030,langue,1,"Akiba, tyeñe nkobo, kobo fulusi",Georges,Lesly
+LANGUAGE_SWITCH-031,langue,1,"A tara, ma se wô'ô fulusi, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-032,langue,1,"A nana, kobo'o nkobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-033,langue,1,"Mbolo, volo me, kobo éngelis",Georges,Lesly
+LANGUAGE_SWITCH-034,langue,1,Ma sili na bi kobo a nkobo bulu,Georges,Lesly
+LANGUAGE_SWITCH-035,langue,1,"Mbolo a mvo'e, ye o ne kobo fulusi ?",Georges,Lesly
+LANGUAGE_SWITCH-036,langue,1,"Njok, di'i éngelis, kobo'o bulu",Georges,Lesly
+LANGUAGE_SWITCH-037,langue,1,"Mbolo, ma wô'ô bulu, kobo'o de",Georges,Lesly
+LANGUAGE_SWITCH-038,langue,1,Akiba ya kobo a me a fulusi,Georges,Lesly
+LANGUAGE_SWITCH-039,langue,1,"Mbolo, tyeñe nkobo, futi éngelis",Georges,Lesly
+LANGUAGE_SWITCH-040,langue,1,"Volo me na ma wô'ô, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-041,langue,1,"A mvo'e wom, kobo'o fulusi",Georges,Lesly
+LANGUAGE_SWITCH-042,langue,1,"Mbolo, ye o yem nkobo éngelis ?",Georges,Lesly
+LANGUAGE_SWITCH-043,langue,1,"Njok, kobo'o bulu, akiba",Georges,Lesly
+LANGUAGE_SWITCH-044,langue,1,"Mbolo, ma komo kobo fulusi éyoñ nyu",Georges,Lesly
+LANGUAGE_SWITCH-045,langue,1,Ma sili na o kobo a me a éngelis,Georges,Lesly
+LANGUAGE_SWITCH-046,langue,1,Kobo français,Georges,Lesly
+LANGUAGE_SWITCH-047,langue,1,Kobo anglais,Georges,Lesly
+LANGUAGE_SWITCH-048,langue,1,Ma komo parler français a bulu,Georges,Lesly
+LANGUAGE_SWITCH-049,langue,1,"Tyeñe langue, mettre bulu",Georges,Lesly
+LANGUAGE_SWITCH-050,langue,1,"Tyeñe langue, mettre français",Georges,Lesly
+LANGUAGE_SWITCH-051,langue,1,"Tyeñe langue, mettre anglais",Georges,Lesly
+LANGUAGE_SWITCH-052,langue,1,Ma komo changer langue a bulu,Georges,Lesly
+LANGUAGE_SWITCH-053,langue,1,Ma komo changer langue a français,Georges,Lesly
+LANGUAGE_SWITCH-054,langue,1,Ma komo changer langue a anglais,Georges,Lesly
+LANGUAGE_SWITCH-055,langue,1,Passer a bulu,Georges,Lesly
+LANGUAGE_SWITCH-056,langue,1,Passer a fulusi,Georges,Lesly
+LANGUAGE_SWITCH-057,langue,1,Passer a éngelis,Georges,Lesly
+LANGUAGE_SWITCH-058,langue,1,Futi langue française,Georges,Lesly
+LANGUAGE_SWITCH-059,langue,1,Futi langue anglaise,Georges,Lesly
+LANGUAGE_SWITCH-060,langue,1,Futi langue bulu,Georges,Lesly
+LANGUAGE_SWITCH-061,langue,1,"Me comprends pas français, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-062,langue,1,"Me comprends pas anglais, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-063,langue,1,"Me comprends pas bulu, kobo français",Georges,Lesly
+LANGUAGE_SWITCH-064,langue,1,Traduire a bulu,Georges,Lesly
+LANGUAGE_SWITCH-065,langue,1,Traduire a fulusi,Georges,Lesly
+LANGUAGE_SWITCH-066,langue,1,Traduire a éngelis,Georges,Lesly
+LANGUAGE_SWITCH-067,langue,1,Changer nkobo en français,Georges,Lesly
+LANGUAGE_SWITCH-068,langue,1,Changer nkobo en anglais,Georges,Lesly
+LANGUAGE_SWITCH-069,langue,1,Revenir a bulu,Georges,Lesly
+LANGUAGE_SWITCH-070,langue,1,Revenir a fulusi,Georges,Lesly
+LANGUAGE_SWITCH-071,langue,1,Bulu,Georges,Lesly
+LANGUAGE_SWITCH-072,langue,1,Fulusi,Georges,Lesly
+LANGUAGE_SWITCH-073,langue,1,Engelis,Georges,Lesly
+LANGUAGE_SWITCH-074,langue,1,Français,Georges,Lesly
+LANGUAGE_SWITCH-075,langue,1,Anglais,Georges,Lesly
+LANGUAGE_SWITCH-076,langue,1,Nkobo bulu,Georges,Lesly
+LANGUAGE_SWITCH-077,langue,1,Nkobo fulusi,Georges,Lesly
+LANGUAGE_SWITCH-078,langue,1,Nkobo éngelis,Georges,Lesly
+LANGUAGE_SWITCH-079,langue,1,"Euh, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-080,langue,1,"Euh, kobo fulusi",Georges,Lesly
+LANGUAGE_SWITCH-081,langue,1,"Euh, kobo éngelis",Georges,Lesly
+LANGUAGE_SWITCH-082,langue,1,Bulu ve,Georges,Lesly
+LANGUAGE_SWITCH-083,langue,1,Fulusi ve,Georges,Lesly
+LANGUAGE_SWITCH-084,langue,1,Engelis ve,Georges,Lesly
+LANGUAGE_SWITCH-085,langue,1,Tyeñe nkobo,Georges,Lesly
+LANGUAGE_SWITCH-086,langue,1,"Kobo'o nkobo ya nda, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-087,langue,1,"Kobo'o nkobo be tara, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-088,langue,1,"Di'i nkobo mintangan, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-089,langue,1,Kobo'o nkobo mintangan ya fulusi,Georges,Lesly
+LANGUAGE_SWITCH-090,langue,1,Kobo'o nkobo mintangan ya éngelis,Georges,Lesly
+LANGUAGE_SWITCH-091,langue,1,"Fulusi a dimi me, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-092,langue,1,"Engelis a ne adit, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-093,langue,1,"Bulu a dimi me, kobo fulusi",Georges,Lesly
+LANGUAGE_SWITCH-094,langue,1,"Tyeñe anyu, kobo'o bulu",Georges,Lesly
+LANGUAGE_SWITCH-095,langue,1,"Tyeñe anyu, kobo'o fulusi",Georges,Lesly
+LANGUAGE_SWITCH-096,langue,1,"Tyeñe anyu, kobo'o éngelis",Georges,Lesly
+LANGUAGE_SWITCH-097,langue,1,Kobo'o nkobo ya Ebolowa,Georges,Lesly
+LANGUAGE_SWITCH-098,langue,1,"Ma wô'ô ve nkobo ya abum, kobo bulu",Georges,Lesly
+LANGUAGE_SWITCH-099,langue,1,"Vaa nkobo fulusi, futi bulu",Georges,Lesly
+LANGUAGE_SWITCH-100,langue,1,"Kobo'o éngelis, mfa'a ya na ma wô'ô mvo'e",Georges,Lesly
+TERM_EXPLANATION-001,expliquer,1,Frais a ne jé ?,Georges,Lesly
+TERM_EXPLANATION-002,expliquer,1,Plafond a ne jé ?,Georges,Lesly
+TERM_EXPLANATION-003,expliquer,1,Bénéficiaire a ne jé ?,Georges,Lesly
+TERM_EXPLANATION-004,expliquer,1,Timele me jé ba loone na frais,Georges,Lesly
+TERM_EXPLANATION-005,expliquer,1,Atinan ya plafond a ne jé ?,Georges,Lesly
+TERM_EXPLANATION-006,expliquer,1,Bénéficiaire a ne za ?,Georges,Lesly
+TERM_EXPLANATION-007,expliquer,1,Kate me jé a ne frais,Georges,Lesly
+TERM_EXPLANATION-008,expliquer,1,Timele me éfia plafond,Georges,Lesly
+TERM_EXPLANATION-009,expliquer,1,Jé ba jô na bénéficiaire ?,Georges,Lesly
+TERM_EXPLANATION-010,expliquer,1,Frais a tinan jé ?,Georges,Lesly
+TERM_EXPLANATION-011,expliquer,1,Ma se wô'ô jé ba loone na plafond,Georges,Lesly
+TERM_EXPLANATION-012,expliquer,1,Kate me atinan ya bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-013,expliquer,1,Timele me frais a bulu,Georges,Lesly
+TERM_EXPLANATION-014,expliquer,1,Plafond ya transfert a ne jé ?,Georges,Lesly
+TERM_EXPLANATION-015,expliquer,1,Bénéficiaire a ne mot mbé ?,Georges,Lesly
+TERM_EXPLANATION-016,expliquer,1,Jé ba loone na frais a nda moné ?,Georges,Lesly
+TERM_EXPLANATION-017,expliquer,1,Timele me éfia bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-018,expliquer,1,Atinan ya frais a ne jé ?,Georges,Lesly
+TERM_EXPLANATION-019,expliquer,1,Kate me jé ba jô na plafond,Georges,Lesly
+TERM_EXPLANATION-020,expliquer,1,Ma komo yem atinan ya frais,Georges,Lesly
+TERM_EXPLANATION-021,expliquer,1,Bénéficiaire a tinan jé ?,Georges,Lesly
+TERM_EXPLANATION-022,expliquer,1,Timele me plafond a bulu,Georges,Lesly
+TERM_EXPLANATION-023,expliquer,1,Jé a ne bénéficiaire a compte ?,Georges,Lesly
+TERM_EXPLANATION-024,expliquer,1,Frais ba tyik a ne jé ?,Georges,Lesly
+TERM_EXPLANATION-025,expliquer,1,Ma se yem jé a ne plafond,Georges,Lesly
+TERM_EXPLANATION-026,expliquer,1,"Mbolo, timele me atinan ya frais",Georges,Lesly
+TERM_EXPLANATION-027,expliquer,1,"Njok, ma se wô'ô jé ba loone na plafond",Georges,Lesly
+TERM_EXPLANATION-028,expliquer,1,"Akiba, kate me jé a ne bénéficiaire",Georges,Lesly
+TERM_EXPLANATION-029,expliquer,1,"A tara, timele me éfia frais a bulu",Georges,Lesly
+TERM_EXPLANATION-030,expliquer,1,"A nana, jé ba loone na bénéficiaire ?",Georges,Lesly
+TERM_EXPLANATION-031,expliquer,1,"Mbolo, volo me wô'ô atinan ya plafond",Georges,Lesly
+TERM_EXPLANATION-032,expliquer,1,Ma sili atinan ya éfia frais,Georges,Lesly
+TERM_EXPLANATION-033,expliquer,1,"Mbolo a mvo'e, timele me jé a ne bénéficiaire",Georges,Lesly
+TERM_EXPLANATION-034,expliquer,1,"Njok, kate me atinan ya plafond ya opération",Georges,Lesly
+TERM_EXPLANATION-035,expliquer,1,"Mbolo, ma komo yem jé ba jô na frais",Georges,Lesly
+TERM_EXPLANATION-036,expliquer,1,Akiba ya timele me éfia bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-037,expliquer,1,"Mbolo, jé a ne plafond a nda moné ?",Georges,Lesly
+TERM_EXPLANATION-038,expliquer,1,Volo me na ma wô'ô atinan ya frais,Georges,Lesly
+TERM_EXPLANATION-039,expliquer,1,"A mvo'e wom, timele me bénéficiaire a bulu",Georges,Lesly
+TERM_EXPLANATION-040,expliquer,1,"Mbolo, ma se yem jé a ne frais de transfert",Georges,Lesly
+TERM_EXPLANATION-041,expliquer,1,"Njok, kate me atinan ya plafond",Georges,Lesly
+TERM_EXPLANATION-042,expliquer,1,"Mbolo, timele me mam ma tili na bénéficiaire",Georges,Lesly
+TERM_EXPLANATION-043,expliquer,1,"Akiba, jé ba loone na plafond ?",Georges,Lesly
+TERM_EXPLANATION-044,expliquer,1,"Mbolo, volo me yem atinan ya frais",Georges,Lesly
+TERM_EXPLANATION-045,expliquer,1,Ma sili na o timele me éfia bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-046,expliquer,1,C'est quoi frais ?,Georges,Lesly
+TERM_EXPLANATION-047,expliquer,1,C'est quoi plafond ?,Georges,Lesly
+TERM_EXPLANATION-048,expliquer,1,C'est quoi bénéficiaire ?,Georges,Lesly
+TERM_EXPLANATION-049,expliquer,1,Expliquer me frais,Georges,Lesly
+TERM_EXPLANATION-050,expliquer,1,Expliquer me plafond a bulu,Georges,Lesly
+TERM_EXPLANATION-051,expliquer,1,Signification ya bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-052,expliquer,1,Définir frais,Georges,Lesly
+TERM_EXPLANATION-053,expliquer,1,Timele me définition ya plafond,Georges,Lesly
+TERM_EXPLANATION-054,expliquer,1,Expliquer bénéficiaire a bulu,Georges,Lesly
+TERM_EXPLANATION-055,expliquer,1,C'est quoi frais d'opération ?,Georges,Lesly
+TERM_EXPLANATION-056,expliquer,1,Signification ya plafond,Georges,Lesly
+TERM_EXPLANATION-057,expliquer,1,Définir bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-058,expliquer,1,C'est quoi plafond ya transfert ?,Georges,Lesly
+TERM_EXPLANATION-059,expliquer,1,Expliquer me terme frais,Georges,Lesly
+TERM_EXPLANATION-060,expliquer,1,Timele me jé a ne bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-061,expliquer,1,C'est quoi les frais bancaires ?,Georges,Lesly
+TERM_EXPLANATION-062,expliquer,1,Signification ya terme plafond,Georges,Lesly
+TERM_EXPLANATION-063,expliquer,1,Définir le mot bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-064,expliquer,1,Expliquer plafond de retrait,Georges,Lesly
+TERM_EXPLANATION-065,expliquer,1,Timele me différence entre montant et frais,Georges,Lesly
+TERM_EXPLANATION-066,expliquer,1,C'est quoi un bénéficiaire ?,Georges,Lesly
+TERM_EXPLANATION-067,expliquer,1,Expliquer me pourquoi ba dit plafond,Georges,Lesly
+TERM_EXPLANATION-068,expliquer,1,Signification ya frais de transfert,Georges,Lesly
+TERM_EXPLANATION-069,expliquer,1,Timele me mot bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-070,expliquer,1,C'est quoi atteindre le plafond ?,Georges,Lesly
+TERM_EXPLANATION-071,expliquer,1,Frais ?,Georges,Lesly
+TERM_EXPLANATION-072,expliquer,1,Plafond ?,Georges,Lesly
+TERM_EXPLANATION-073,expliquer,1,Bénéficiaire ?,Georges,Lesly
+TERM_EXPLANATION-074,expliquer,1,Atinan frais,Georges,Lesly
+TERM_EXPLANATION-075,expliquer,1,Atinan plafond,Georges,Lesly
+TERM_EXPLANATION-076,expliquer,1,Atinan bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-077,expliquer,1,C'est quoi frais,Georges,Lesly
+TERM_EXPLANATION-078,expliquer,1,C'est quoi plafond,Georges,Lesly
+TERM_EXPLANATION-079,expliquer,1,C'est quoi bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-080,expliquer,1,"Euh, plafond a ne jé ?",Georges,Lesly
+TERM_EXPLANATION-081,expliquer,1,Frais jé ?,Georges,Lesly
+TERM_EXPLANATION-082,expliquer,1,Bénéficiaire za ?,Georges,Lesly
+TERM_EXPLANATION-083,expliquer,1,Définition frais,Georges,Lesly
+TERM_EXPLANATION-084,expliquer,1,Définition plafond,Georges,Lesly
+TERM_EXPLANATION-085,expliquer,1,Définition bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-086,expliquer,1,Efia mintangan ba loone na frais a jô jé a bulu ?,Georges,Lesly
+TERM_EXPLANATION-087,expliquer,1,Jé nda moné ja komo jô nge ja jô na plafond ?,Georges,Lesly
+TERM_EXPLANATION-088,expliquer,1,Za ba loone na bénéficiaire a bulu wongan ?,Georges,Lesly
+TERM_EXPLANATION-089,expliquer,1,"Efia plafond a dimi me, kate me atinan",Georges,Lesly
+TERM_EXPLANATION-090,expliquer,1,Timele me jé a ne nné ya moné ba loone na plafond,Georges,Lesly
+TERM_EXPLANATION-091,expliquer,1,"Vaa me dibi a mis, timele me jé a ne bénéficiaire",Georges,Lesly
+TERM_EXPLANATION-092,expliquer,1,Moné ba tyik ba loone na frais a ne jé ?,Georges,Lesly
+TERM_EXPLANATION-093,expliquer,1,Mot a nyoñ moné ba loone nye na bénéficiaire ye ?,Georges,Lesly
+TERM_EXPLANATION-094,expliquer,1,Kobo'o me atinan ya plafond ne me wô'ô,Georges,Lesly
+TERM_EXPLANATION-095,expliquer,1,Jé a ne mfi ya éfia bénéficiaire a transfert ?,Georges,Lesly
+TERM_EXPLANATION-096,expliquer,1,"Efia frais nyu a ne adit, timele me",Georges,Lesly
+TERM_EXPLANATION-097,expliquer,1,"Ma nga lañ na plafond a messages, a tinan jé ?",Georges,Lesly
+TERM_EXPLANATION-098,expliquer,1,Kate me nya atinan ya frais a bulu,Georges,Lesly
+TERM_EXPLANATION-099,expliquer,1,Bo'o na me wô'ô jé ba jô na bénéficiaire,Georges,Lesly
+TERM_EXPLANATION-100,expliquer,1,"Liti'i me atinan ya bifia bi : frais, plafond, bénéficiaire",Georges,Lesly

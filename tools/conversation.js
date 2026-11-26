@@ -119,7 +119,9 @@ export function donneesDuContexte(code = choisirLangue(), { provisoire = false, 
   const francais = lexiqueFrancais(pack.nom);
   const locuteurs = lexiqueDesLocuteurs(code, { provisoire });
   // Les textes validés de la langue disent quels mots sont courants : ils pèsent peu dans la comparaison des demandes
-  if (locuteurs) locuteurs.textes = textesValides(pack);
+  // Les demandes mêlent souvent les deux langues : un mot courant en français (« c'est », « le ») ne dit pas plus
+  // dans une phrase de la langue nationale, donc les phrases françaises du pack comptent aussi
+  if (locuteurs) locuteurs.textes = [...textesValides(pack), ...pack.phrases.map((p) => p.fr), ...modeles.map((m) => m.fr)];
   return {
     pack,
     modeles,

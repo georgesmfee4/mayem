@@ -207,11 +207,26 @@ function avecCaseTerme(normal: string, termes: Terme[]): string {
 // c'est à la personne de dire laquelle
 const ECART_PROCHE = 0.1;
 
+// « oui », « non », « merci » sont à eux seuls une réponse, dont le vocabulaire validé fixe le sens : ils ne disent
+// rien de la façon de demander, et ne rapprochent donc pas une demande d'une formulation
+const dialogueParLexiques = new WeakMap<Lexique[], Set<string>>();
+function motsDeDialogue(lexiques: Lexique[]): Set<string> {
+  let mots = dialogueParLexiques.get(lexiques);
+  if (!mots) {
+    const secondaires = new Set(lexiques.flatMap((l) => l.secondaires || []));
+    mots = new Set(lexiques.flatMap((l) => [...secondaires].flatMap((s) => Object.keys(l.intentions[s] || {})))
+      .map((m) => normaliser(m)).filter((m) => !m.includes(' ')));
+    dialogueParLexiques.set(lexiques, mots);
+  }
+  return mots;
+}
+
 // La formulation validée la plus proche de la demande, si elle l'est assez et sans rivale d'une autre intention
 export function plusProche(normal: string, lexiques: Lexique[], ignores: Set<string>, termes: Terme[] = []) {
   const parIntention = new Map<string, { ref: string; intention: string; texte: string; proximite: number }>();
   // Seulement si la demande nomme elle-même un terme : sans terme, une formulation d'explication privée du sien ne
   // garde que de petits mots, qui ressembleraient à n'importe quoi
+  const dialogue = motsDeDialogue(lexiques);
   const remplacee = termes.length ? avecCaseTerme(normal, termes) : normal;
   const avecCase = remplacee.includes(CASE_TERME) ? motsDe(remplacee, ignores) : null;
   for (const lexique of lexiques) {
@@ -221,7 +236,10 @@ export function plusProche(normal: string, lexiques: Lexique[], ignores: Set<str
       const explication = f.intention === 'expliquer' && avecCase;
       const demande = explication ? avecCase : motsDe(normal, ignores);
       const mots = explication ? motsDe(avecCaseTerme(normaliser(f.texte), termes), ignores) : motsDe(f.texte, ignores);
-      const communs = new Set([...mots].filter((m) => demande.has(m)));
+      // Un mot seul (« Te'e », « Frais ? », « Non, 20000 ») n'est pas une façon de demander : ce qu'il veut dire
+      // seul est l'affaire du vocabulaire validé, pas d'une ressemblance
+      if ((explication ? mots : motsDe(f.texte, new Set())).size < 2) continue;
+      const communs = new Set([...mots].filter((m) => demande.has(m) && !dialogue.has(m)));
       if (!communs.size) continue;
       const proximite = (2 * masse(communs)) / (masse(mots) + masse(demande));
       if (proximite > (parIntention.get(f.intention)?.proximite ?? 0)) parIntention.set(f.intention, { ...f, proximite });
