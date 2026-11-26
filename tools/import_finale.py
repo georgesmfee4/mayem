@@ -12,6 +12,8 @@ Chaque tableur est reconnu à ses onglets :
 - test à l'aveugle : rangé pour mesurer la compréhension (un seul nom suffit, ces phrases ne s'affichent jamais) ;
 - scénarios du jury (kit_finale.py --jury) : quinze façons par situation et vocabulaire, rangés pour comprendre ;
   une phrase d'un test à l'aveugle est refusée ;
+- collecte (kit_finale.py --collecte) : cent façons par scénario, rangées pour comprendre avec l'intention de leur
+  ligne (hors sujet à part) ; la réponse du haut, corrigée ou traduite et signée de deux noms, entre au corpus ;
 - termes revus (kit_finale.py --termes-revus) : après un changement de terme, la nouvelle traduction signée de deux
   noms remplace l'ancienne ; un terme abandonné (finale/termes-abandonnes.csv) est refusé partout ;
 - écriture sur l'USSD des lettres absentes du téléphone (kit_finale.py --gsm7) : deux noms, lettres de l'alphabet du
@@ -602,6 +604,46 @@ def importer_scenarios(wb):
         fusionner('formulations.csv', ['ref', 'intention', 'facon', 'texte', 'ecrit_par', 'verifie_par'], lignes)
 
 
+def importer_collecte(wb):
+    """Tableur de collecte (kit_finale.py --collecte) : un onglet par scénario, reconnu à sa case A1. La réponse du
+    haut entre au corpus si elle est signée de deux noms ; chaque façon signée entre aux formulations avec l'intention
+    de sa ligne, une demande hors sujet à part (finale/hors-sujet.csv), jamais une phrase d'un test à l'aveugle."""
+    modeles = sources('reponses.csv')
+    tests, simple = phrases_de_test()
+    entetes, lignes = lire_csv(DOSSIER / 'corpus.csv')
+    i = {e: n for n, e in enumerate(entetes)}
+    # Une réponse déjà validée revient pré-remplie : seule une correction est une nouvelle traduction
+    valides = {l[i[cle]].strip(): l[i['cible']].strip() for l in lignes for cle in ('id', 'fr')}
+    corpus, formulations, hors_sujet = {}, [], []
+    for ws in wb.worksheets:
+        if texte(ws['A1'].value) != 'ID Scénario':
+            continue
+        scenario, ref = texte(ws['B1'].value), texte(ws['H1'].value)
+        reponse = texte(ws['B4'].value)
+        francais = francais_de(modeles[ref]['fr']) if ref in modeles else ''
+        deja = valides.get(ref) or valides.get(francais.strip())
+        if francais and reponse and reponse != deja and deux_noms(ws['B5'].value, ws['D5'].value):
+            cible = preparer(ref, 'complète', francais, reponse)
+            if cible:
+                corpus[ref] = {'fr': francais, 'cible': cible, 'critique': modeles[ref]['critique'], 'element': modeles[ref]['intention'],
+                               'priorite': modeles[ref]['priorite'], 'valide_par': f'{texte(ws["B5"].value)} / relu par {texte(ws["D5"].value)}'}
+        for r in ws.iter_rows(min_row=8, values_only=True):
+            numero, phrase, intention = texte(r[0]), texte(r[3]), texte(r[7])
+            if not numero or not phrase:
+                continue
+            if simple(phrase) in tests:
+                R.refus.append(f'{scenario} {numero} : phrase d\'un test à l\'aveugle, jamais apprise | {phrase}')
+                continue
+            ligne = [f'{scenario}-{int(float(numero)):03d}', intention, '1', phrase, texte(r[4]), texte(r[5])]
+            (hors_sujet if intention == 'inconnue' else formulations).append(ligne)
+    entetes = ['ref', 'intention', 'facon', 'texte', 'ecrit_par', 'verifie_par']
+    if formulations:
+        fusionner('formulations.csv', entetes, formulations)
+    if hors_sujet:
+        fusionner('hors-sujet.csv', entetes, hors_sujet)
+    return corpus
+
+
 def importer_vocabulaire(wb):
     """Vocabulaire des scénarios : jusqu'à trois façons par mot ; son intention (finale/vocabulaire.csv) le rend parlant"""
     lignes = [[texte(r[0]), texte(r[3]), str(n), texte(r[5 + n]), texte(r[9]), texte(r[10])]
@@ -763,7 +805,10 @@ def main():
             importer_vocabulaire(wb)
         if 'Termes revus' in onglets:
             importer_termes_revus(wb)
-        if not onglets & {'Réponses', 'Demandes', 'Nombres', 'Termes à expliquer', 'Test', 'Test 2', 'Écriture USSD', 'Scénarios', 'Vocabulaire', 'Termes revus'}:
+        if 'Instructions_Locuteurs' in onglets:
+            corpus.update(importer_collecte(wb))
+        if not onglets & {'Réponses', 'Demandes', 'Nombres', 'Termes à expliquer', 'Test', 'Test 2', 'Écriture USSD', 'Scénarios',
+                          'Vocabulaire', 'Termes revus', 'Instructions_Locuteurs'}:
             print(f'{chemin} : tableur non reconnu, ignoré')
     if corpus:
         ajouter_corpus(corpus)
