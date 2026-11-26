@@ -614,6 +614,9 @@ def importer_collecte(wb):
     i = {e: n for n, e in enumerate(entetes)}
     # Une réponse déjà validée revient pré-remplie : seule une correction est une nouvelle traduction
     valides = {l[i[cle]].strip(): l[i['cible']].strip() for l in lignes for cle in ('id', 'fr')}
+    # Tableur de reprise (--collecte-revue) : le sens choisi dans la liste, en français simple, donne l'intention
+    chemin_choix = DOSSIER / 'finale' / 'collecte-choix.csv'
+    choix = {l['libelle']: l['intention'] for l in csv.DictReader(open(chemin_choix, encoding='utf-8'))} if chemin_choix.exists() else {}
     corpus, formulations, hors_sujet = {}, [], []
     for ws in wb.worksheets:
         if texte(ws['A1'].value) != 'ID Scénario':
@@ -629,7 +632,8 @@ def importer_collecte(wb):
                                'priorite': modeles[ref]['priorite'], 'valide_par': f'{texte(ws["B5"].value)} / relu par {texte(ws["D5"].value)}'}
         for r in ws.iter_rows(min_row=8, values_only=True):
             numero, phrase, intention = texte(r[0]), texte(r[3]), texte(r[7])
-            if not numero or not phrase:
+            intention = choix.get(intention, intention)
+            if not numero or not phrase or not intention:
                 continue
             if simple(phrase) in tests:
                 R.refus.append(f'{scenario} {numero} : phrase d\'un test à l\'aveugle, jamais apprise | {phrase}')

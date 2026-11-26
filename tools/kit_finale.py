@@ -9,6 +9,8 @@
   python3 tools/kit_finale.py --jury     -> finale-jury-<langue>.xlsx : les dix scénarios du jury, 15 façons par situation
   python3 tools/kit_finale.py --termes-revus -> termes-revus-<langue>.xlsx : phrases qui emploient encore un terme abandonné
   python3 tools/kit_finale.py --collecte -> collecte_corpus_<langue>_bancaire.xlsx : 100 façons par scénario, en cinq registres
+  python3 tools/kit_finale.py --collecte-revue <tableur rempli> -> collecte-revue-<langue>.xlsx : onglets mis de côté,
+      chaque phrase des locuteurs à rattacher à ce qu'elle veut dire
   python3 tools/kit_finale.py --langue X -> s'il y a plusieurs langues
 
 Les textes français viennent de packs/<langue>/finale/*.csv. Une phrase déjà validée du corpus
@@ -20,6 +22,7 @@ try:
 except ImportError:
     sys.exit("openpyxl manque. L'installer une fois : python -m pip install openpyxl")
 from openpyxl.formatting.rule import FormulaRule
+from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
@@ -805,6 +808,98 @@ def classeur_test(source='test.csv', onglet='Test'):
     return wb
 
 
+# Onglets de collecte mis de côté : l'intention pré-remplie ne correspondait pas à ce que les locuteurs ont écrit. Leurs
+# phrases reviennent telles quelles ; ce sont eux qui disent ce que chacune veut dire, dans une liste en français simple
+REVUES = {
+    'CLARIFICATION_NEEDED': "Le client demande quelque chose d'incomplet ou de flou. Choisissez ce que veut dire chaque phrase. "
+                            "Une demande d'envoi sans montant ni personne reste « Envoyer de l'argent » : la machine demandera "
+                            "ce qui manque. Si on ne peut pas savoir ce que la personne veut (« Allo », « Euh »), choisissez "
+                            "« Phrase floue ».",
+    'INSUFFICIENT_FUNDS': "La machine vient de dire que l'argent ne suffit pas pour l'envoi. Choisissez ce que le client veut "
+                          "dire : envoyer moins (Corriger), laisser tomber (Annuler), connaître son solde, ou insister pour "
+                          "envoyer. Une phrase qui ne demande rien (un simple constat) : « Phrase floue ».",
+    'OMNICHANNEL_FLOW': "Le client commence une opération sur un canal (téléphone, application, site) et la continue sur un "
+                        "autre. Choisissez ce que veut dire chaque phrase. Recevoir un reçu par SMS, passer en appel ou "
+                        "parler à un agent : « Autre demande que la machine ne fait pas ».",
+}
+
+
+def entete_revue(ws, scenario, francais):
+    for col, largeur in enumerate([8, 30, 46, 48, 12, 12, 28, 34], 1):
+        ws.column_dimensions[get_column_letter(col)].width = largeur
+    bloc_reponse(ws, scenario, francais)
+    ws.cell(6, 1, 'La situation').font = Font(bold=True)
+    ws.merge_cells(start_row=6, start_column=2, end_row=6, end_column=8)
+    ws.cell(6, 2, REVUES[scenario['id']]).alignment = Alignment(wrap_text=True, vertical='top')
+    ws.cell(6, 2).fill = DEJA
+    ws.row_dimensions[6].height = 60
+    entetes = ['N°', 'Registre', 'Situation donnée (aide)', f'Votre phrase en {LANGUE} (à garder ou corriger)',
+               'Écrit par', 'Vérifié par', 'Notes', 'Que veut dire cette phrase ? (à choisir)']
+    for col, titre in enumerate(entetes, 1):
+        c = ws.cell(7, col, titre)
+        c.fill, c.font, c.alignment = ENTETE, Font(bold=True, color='FFFFFF'), Alignment(wrap_text=True, vertical='center')
+
+
+def phrases_revues(ws, ancien, liste):
+    """Les phrases des locuteurs, sans signature ni intention : ils les signent de nouveau avec le sens qu'ils choisissent"""
+    rang = 8
+    for r in ancien.iter_rows(min_row=8, max_row=107, values_only=True):
+        if not r[3] or not str(r[3]).strip():
+            continue
+        for col, valeur in enumerate([r[0], r[1], r[2], str(r[3]).strip(), None, None, r[6], None], 1):
+            c = ws.cell(rang, col, valeur)
+            c.alignment = Alignment(wrap_text=True, vertical='top')
+            if col in (4, 5, 6, 8):
+                c.fill = A_REMPLIR
+        liste.add(ws.cell(rang, 8))
+        ws.row_dimensions[rang].height = 25
+        rang += 1
+    ws.freeze_panes = 'A8'
+    return rang - 8
+
+
+def classeur_revue_collecte(source):
+    from openpyxl import load_workbook
+    rempli = load_workbook(source, data_only=True)
+    modeles = {r['ref']: r['fr'] for r in lire('reponses.csv')}
+    choix = [r['libelle'] for r in lire('collecte-choix.csv')]
+    wb = Workbook()
+    mode_emploi(wb, "Trois onglets à reprendre : dites ce que veut dire chaque phrase", [
+        "POURQUOI CE TABLEUR",
+        "Merci pour vos phrases. Dans ces trois onglets, la colonne « Intention » que nous avions pré-remplie était fausse : "
+        "elle disait « envoyer de l'argent » pour des phrases qui veulent dire autre chose. Ce n'est pas votre erreur. "
+        "Pour ne rien apprendre de faux à la machine, nous ne les avons pas encore utilisées.",
+        "CE QU'ON VOUS DEMANDE",
+        "• Vos phrases sont en colonne D, telles que vous les avez écrites. Vous pouvez les corriger ou les réécrire.",
+        "• Colonne H (jaune) : choisissez dans la liste ce que la phrase veut dire. C'est le plus important.",
+        "• Si une phrase ne correspond à aucune demande claire, choisissez « Phrase floue » : elle servira à vérifier "
+        "que la machine pose une question au lieu de deviner.",
+        "• En haut de chaque onglet, ligne 6 : ce qu'il faut savoir sur la situation.",
+        "• « Écrit par » et « Vérifié par » : signez de nouveau, deux personnes différentes. Une ligne sans choix en "
+        "colonne H ou sans deux noms n'est pas utilisée.",
+        "• La réponse de la machine (case verte) est déjà validée : ne la changez que si elle ne convient pas, en signant de deux noms.",
+        *REGLES_COMMUNES,
+    ])
+    wb.active.title = 'Instructions_Locuteurs'
+    # Une liste écrite dans la règle est limitée à 255 signes par Excel : les choix vivent dans leur onglet
+    sens = wb.create_sheet('Choix')
+    for n, libelle in enumerate(choix, 1):
+        sens.cell(n, 1, libelle)
+    sens.column_dimensions['A'].width = 52
+    sens.sheet_state = 'hidden'
+    comptes = {}
+    for scenario in lire('collecte-scenarios.csv'):
+        if scenario['id'] not in REVUES or scenario['onglet'] not in rempli.sheetnames:
+            continue
+        ws = wb.create_sheet(scenario['onglet'])
+        liste = DataValidation(type='list', formula1=f'Choix!$A$1:$A${len(choix)}', allow_blank=True)
+        ws.add_data_validation(liste)
+        entete_revue(ws, scenario, modeles.get(scenario['reponse'], ''))
+        comptes[scenario['onglet']] = (phrases_revues(ws, rempli[scenario['onglet']], liste), 0, 'collecte')
+    recapitulatif(wb, comptes)
+    return wb
+
+
 def main():
     autres = {'--complement': ('finale-1b-demandes', lambda: classeur_demandes(complement=True)),
               '--test2': ('finale-4b-test-aveugle-2', lambda: classeur_test('test-2.csv', 'Test 2')),
@@ -816,6 +911,11 @@ def main():
             fabriquer().save(chemin)
             print(chemin.name)
             return
+    if '--collecte-revue' in sys.argv:
+        chemin = racine / f'collecte-revue-{LANGUE}.xlsx'
+        classeur_revue_collecte(sys.argv[sys.argv.index('--collecte-revue') + 1]).save(chemin)
+        print(chemin.name)
+        return
     if '--collecte' in sys.argv:
         chemin = racine / f'collecte_corpus_{LANGUE}_bancaire.xlsx'
         classeur_collecte().save(chemin)

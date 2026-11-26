@@ -228,14 +228,17 @@ export function plusProche(normal: string, lexiques: Lexique[], ignores: Set<str
   // garde que de petits mots, qui ressembleraient à n'importe quoi
   const dialogue = motsDeDialogue(lexiques);
   const remplacee = termes.length ? avecCaseTerme(normal, termes) : normal;
-  const avecCase = remplacee.includes(CASE_TERME) ? motsDe(remplacee, ignores) : null;
+  // La case elle-même ne compte pas, comme un nom du carnet : le terme est repéré à part (bonus d'explication), et
+  // seule la façon de demander rapproche (« Frais jé ? » ne garde que « jé », un mot seul, qui ne décide pas)
+  const sansCase = new Set([...ignores, CASE_TERME]);
+  const avecCase = remplacee.includes(CASE_TERME) ? motsDe(remplacee, sansCase) : null;
   for (const lexique of lexiques) {
     const poids = poidsDes(lexique);
     const masse = (mots: Set<string>) => [...mots].reduce((t, m) => t + (poids.get(m) ?? Math.log(2)), 0);
     for (const f of lexique.formulations || []) {
       const explication = f.intention === 'expliquer' && avecCase;
       const demande = explication ? avecCase : motsDe(normal, ignores);
-      const mots = explication ? motsDe(avecCaseTerme(normaliser(f.texte), termes), ignores) : motsDe(f.texte, ignores);
+      const mots = explication ? motsDe(avecCaseTerme(normaliser(f.texte), termes), sansCase) : motsDe(f.texte, ignores);
       // Un mot seul (« Te'e », « Frais ? », « Non, 20000 ») n'est pas une façon de demander : ce qu'il veut dire
       // seul est l'affaire du vocabulaire validé, pas d'une ressemblance
       if ((explication ? mots : motsDe(f.texte, new Set())).size < 2) continue;
@@ -294,6 +297,15 @@ function noter(normal: string, lexiques: Lexique[], bonus: Record<string, number
   return [...notes.values()].filter((n) => n.score > 0).sort((a, b) => b.score - a.score);
 }
 
+// Une salutation ou un merci ouvre ou ferme une demande : ce n'est l'intention que si la phrase ne dit presque rien
+// d'autre (« Mbolo a mvo'e »). Sinon le reste n'a pas été compris (« Mbolo, lite ma mam ya dene ») : une question
+const POLITESSE = new Set(['saluer', 'terminer']);
+function politesseSeule(normal: string, notes: Note[], ignores: Set<string>): boolean {
+  // Une formulation reconnue (« proche de D34 « Mbamba tyié » ») compte par ses mots
+  const reconnus = new Set(notes.flatMap((n) => n.mots.flatMap((m) => normaliser(m.match(/« (.*) »$/)?.[1] ?? m).split(' '))));
+  return [...motsDe(normal, ignores)].filter((m) => !reconnus.has(m)).length < 2;
+}
+
 function choisir(notes: Note[], secondaires: Set<string>) {
   const fortes = notes.filter((n) => n.score >= SEUIL);
   const principales = fortes.filter((n) => !secondaires.has(n.intention));
@@ -320,9 +332,18 @@ export function comprendre(texte: string, { lexiques, carnet = [], termes = [] }
   const toutes = valeurs(normal, masque, reunis, ecartee);
   const trouve = terme(normal, termes);
   const secondaires = new Set(lexiques.flatMap((l) => l.secondaires));
-  const ignores = new Set(carnet.flatMap((c) => [c.nom, ...c.alias]).flatMap((n) => normaliser(n).split(' ')));
+  // Les petits mots d'un surnom (« ma » de « ma sœur », « mon » de « mon frère ») ne sont pas des noms : ignorés, ils
+  // effaceraient de toutes les demandes des mots courants de la langue
+  const surnoms = carnet.flatMap((c) => c.alias).flatMap((a) => normaliser(a).split(' ')).filter((m) => m.length > 3);
+  const ignores = new Set([...carnet.flatMap((c) => normaliser(c.nom).split(' ')), ...surnoms]);
   const notes = noter(normal, lexiques, trouve ? { expliquer: 2 } : {}, ignores, termes);
-  const { note, hesitation } = choisir(notes, secondaires);
+  const choix = choisir(notes, secondaires);
+  // Un mot d'explication du vocabulaire validé (« explique », « c'est quoi ») devant un terme du glossaire : c'est le
+  // terme qu'on demande d'expliquer, même s'il ressemble à une autre demande (« explique-moi les frais »)
+  const explication = trouve ? notes.find((n) => n.intention === 'expliquer' && n.mots.some((m) => !m.startsWith('proche de'))) : undefined;
+  const retenue = explication && explication.score >= SEUIL ? explication : choix.note;
+  const note = retenue && POLITESSE.has(retenue.intention) && !politesseSeule(normal, notes, ignores) ? null : retenue;
+  const hesitation = explication && explication.score >= SEUIL ? [] : choix.hesitation;
   const montants = toutes.filter((v) => v.monnaie);
   const mentions = contacts(normal, carnet, ecartee);
   // « 10 000 à Pierre » : une somme et un bénéficiaire, sans verbe, ne peuvent vouloir dire qu'un envoi.
