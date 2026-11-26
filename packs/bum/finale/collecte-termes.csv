@@ -1,0 +1,301 @@
+ref,terme,numero,contexte
+E02,frais,1,"Vous découvrez le service et voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous demandez un exemple pour comprendre."
+E02,frais,2,"Commerçant au marché, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez ce que ce mot veut dire."
+E02,frais,3,"Planteur de cacao, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez qui prend les frais et pourquoi."
+E02,frais,4,Vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez à la machine de répéter l'explication plus simplement.
+E02,frais,5,Vous découvrez le service et voyez le mot « frais » dans un message de la banque. Vous demandez à la machine de répéter l'explication plus simplement.
+E02,frais,6,"Commerçant au marché, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez un exemple pour comprendre."
+E02,frais,7,"Commerçant au marché, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez ce que c'est, dans votre langue."
+E02,frais,8,Vous découvrez le service et voyez le mot « frais » sur l'affiche de l'agence. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E02,frais,9,Vous découvrez le service et voyez le mot « frais » dans le SMS reçu après un envoi. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E02,frais,10,"Commerçant au marché, vous voyez le mot « frais » sur le reçu du guichet. Vous demandez qui prend les frais et pourquoi."
+E02,frais,11,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous demandez qui prend les frais et pourquoi."
+E02,frais,12,"Planteur de cacao, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez à la machine de répéter l'explication plus simplement."
+E02,frais,13,Vous voyez le mot « frais » sur le reçu du guichet. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E02,frais,14,"Commerçant au marché, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E02,frais,15,"Personne âgée du village, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez si les frais s'ajoutent à ce que vous envoyez."
+E02,frais,16,"Commerçant au marché, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez à la machine de répéter l'explication plus simplement."
+E02,frais,17,"Planteur de cacao, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez à la machine de répéter l'explication plus simplement."
+E02,frais,18,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez ce que c'est, dans votre langue."
+E02,frais,19,"Planteur de cacao, vous voyez le mot « frais » sur le reçu du guichet. Vous demandez à la machine de répéter l'explication plus simplement."
+E02,frais,20,"Personne âgée du village, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez une explication simple."
+E02,frais,21,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez un exemple pour comprendre."
+E02,frais,22,Vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez une explication simple.
+E02,frais,23,"Personne âgée du village, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez qui prend les frais et pourquoi."
+E02,frais,24,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » sur le reçu du guichet. Vous demandez un exemple pour comprendre."
+E02,frais,25,"Commerçant au marché, vous voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous demandez qui prend les frais et pourquoi."
+E02,frais,26,"Personne âgée du village, vous voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous demandez à la machine de répéter l'explication plus simplement."
+E02,frais,27,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » sur le reçu du guichet. Vous demandez ce que c'est, dans votre langue."
+E02,frais,28,"Commerçant au marché, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez ce que c'est, dans votre langue."
+E02,frais,29,"Commerçant au marché, vous voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous demandez à la machine de répéter l'explication plus simplement."
+E02,frais,30,"Vous découvrez le service et voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E02,frais,31,"Planteur de cacao, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez qui prend les frais et pourquoi."
+E02,frais,32,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous demandez un exemple pour comprendre."
+E02,frais,33,"Planteur de cacao, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez un exemple pour comprendre."
+E02,frais,34,"Vous découvrez le service et voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez ce que c'est, dans votre langue."
+E02,frais,35,"Personne âgée du village, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez un exemple pour comprendre."
+E02,frais,36,Vous découvrez le service et voyez le mot « frais » dans un message de la banque. Vous demandez ce que ce mot veut dire.
+E02,frais,37,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » sur le reçu du guichet. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E02,frais,38,"Personne âgée du village, vous voyez le mot « frais » sur le reçu du guichet. Vous demandez une explication simple."
+E02,frais,39,"Planteur de cacao, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez si les frais s'ajoutent à ce que vous envoyez."
+E02,frais,40,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez à la machine de répéter l'explication plus simplement."
+E02,frais,41,Vous découvrez le service et voyez le mot « frais » sur le reçu du guichet. Vous demandez un exemple pour comprendre.
+E02,frais,42,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez une explication simple."
+E02,frais,43,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez à la machine de répéter l'explication plus simplement."
+E02,frais,44,"Personne âgée du village, vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez à la machine de répéter l'explication plus simplement."
+E02,frais,45,"Planteur de cacao, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez si les frais s'ajoutent à ce que vous envoyez."
+E02,frais,46,Vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez un exemple pour comprendre.
+E02,frais,47,"Personne âgée du village, vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez ce que ce mot veut dire."
+E02,frais,48,Vous voyez le mot « frais » sur le reçu du guichet. Vous demandez si les frais s'ajoutent à ce que vous envoyez.
+E02,frais,49,"Vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez ce que c'est, dans votre langue."
+E02,frais,50,"Planteur de cacao, vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez si les frais s'ajoutent à ce que vous envoyez."
+E02,frais,51,"Vous voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous demandez qui prend les frais et pourquoi."
+E02,frais,52,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » dans un message de la banque. Vous demandez une explication simple."
+E02,frais,53,Vous découvrez le service et voyez le mot « frais » dans le récapitulatif de la machine. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E02,frais,54,"Vous voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E02,frais,55,Vous découvrez le service et voyez le mot « frais » sur le reçu du guichet. Vous demandez une explication simple.
+E02,frais,56,"Commerçant au marché, vous voyez le mot « frais » dans un message de la banque. Vous demandez un exemple pour comprendre."
+E02,frais,57,"Personne âgée du village, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez ce que ce mot veut dire."
+E02,frais,58,"Personne âgée du village, vous voyez le mot « frais » dans un message de la banque. Vous demandez ce que ce mot veut dire."
+E02,frais,59,Vous découvrez le service et voyez le mot « frais » dans un message de la banque. Vous demandez si les frais s'ajoutent à ce que vous envoyez.
+E02,frais,60,"Personne âgée du village, vous voyez le mot « frais » sur le reçu du guichet. Vous demandez ce que ce mot veut dire."
+E02,frais,61,Vous découvrez le service et voyez le mot « frais » sur l'affiche de l'agence. Vous demandez une explication simple.
+E02,frais,62,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez si les frais s'ajoutent à ce que vous envoyez."
+E02,frais,63,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez une explication simple."
+E02,frais,64,Vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez ce que ce mot veut dire.
+E02,frais,65,"Planteur de cacao, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez ce que ce mot veut dire."
+E02,frais,66,"Planteur de cacao, vous voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous demandez qui prend les frais et pourquoi."
+E02,frais,67,"Planteur de cacao, vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez ce que c'est, dans votre langue."
+E02,frais,68,"Vous voyez le mot « frais » sur le reçu du guichet. Vous demandez ce que c'est, dans votre langue."
+E02,frais,69,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez un exemple pour comprendre."
+E02,frais,70,"Vous découvrez le service et voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous demandez ce que c'est, dans votre langue."
+E02,frais,71,Vous découvrez le service et voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez une explication simple.
+E02,frais,72,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez un exemple pour comprendre."
+E02,frais,73,"Personne âgée du village, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous demandez à la machine de répéter l'explication plus simplement."
+E02,frais,74,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » sur le reçu du guichet. Vous demandez si les frais s'ajoutent à ce que vous envoyez."
+E02,frais,75,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » sur le reçu du guichet. Vous demandez ce que ce mot veut dire."
+E02,frais,76,"Vous découvrez le service et voyez le mot « frais » dans un message de la banque. Vous demandez ce que c'est, dans votre langue."
+E02,frais,77,"Commerçant au marché, vous voyez le mot « frais » dans un message de la banque. Vous demandez ce que c'est, dans votre langue."
+E02,frais,78,"Commerçant au marché, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez ce que ce mot veut dire."
+E02,frais,79,"Commerçant au marché, vous voyez le mot « frais » sur le reçu du guichet. Vous demandez si les frais s'ajoutent à ce que vous envoyez."
+E02,frais,80,Vous découvrez le service et voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez un exemple pour comprendre.
+E02,frais,81,Vous découvrez le service et voyez le mot « frais » sur le reçu du guichet. Vous demandez si les frais s'ajoutent à ce que vous envoyez.
+E02,frais,82,"Commerçant au marché, vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez qui prend les frais et pourquoi."
+E02,frais,83,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « frais » dans un message de la banque. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E02,frais,84,"Commerçant au marché, vous voyez le mot « frais » dans un message de la banque. Vous demandez une explication simple."
+E02,frais,85,"Commerçant au marché, vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez ce que ce mot veut dire."
+E02,frais,86,"Personne âgée du village, vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez une explication simple."
+E02,frais,87,"Planteur de cacao, vous voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous demandez une explication simple."
+E02,frais,88,Vous découvrez le service et voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez qui prend les frais et pourquoi.
+E02,frais,89,Vous découvrez le service et voyez le mot « frais » sur l'affiche de l'agence. Vous demandez ce que ce mot veut dire.
+E02,frais,90,"Commerçant au marché, vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez si les frais s'ajoutent à ce que vous envoyez."
+E02,frais,91,Vous découvrez le service et voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez ce que ce mot veut dire.
+E02,frais,92,"Personne âgée du village, vous voyez le mot « frais » dans le récapitulatif de la machine. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E02,frais,93,"Vous découvrez le service et voyez le mot « frais » sur l'écran, avant d'envoyer de l'argent. Vous demandez une explication simple."
+E02,frais,94,"Personne âgée du village, vous voyez le mot « frais » dans un message de la banque. Vous demandez ce que c'est, dans votre langue."
+E02,frais,95,"Vous découvrez le service et voyez le mot « frais » sur le reçu du guichet. Vous demandez ce que c'est, dans votre langue."
+E02,frais,96,"Personne âgée du village, vous voyez le mot « frais » sur l'affiche de l'agence. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E02,frais,97,"Commerçant au marché, vous voyez le mot « frais » sur l'affiche de l'agence. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E02,frais,98,Vous découvrez le service et voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez si les frais s'ajoutent à ce que vous envoyez.
+E02,frais,99,"Planteur de cacao, vous voyez le mot « frais » sur l'affiche de l'agence. Vous demandez qui prend les frais et pourquoi."
+E02,frais,100,"Personne âgée du village, vous voyez le mot « frais » dans le SMS reçu après un envoi. Vous demandez qui prend les frais et pourquoi."
+E05,bénéficiaire,1,"Personne âgée du village, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez un exemple pour comprendre."
+E05,bénéficiaire,2,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez une explication simple."
+E05,bénéficiaire,3,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,4,"Personne âgée du village, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,5,Vous découvrez le service et voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez une explication simple.
+E05,bénéficiaire,6,Vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez ce que ce mot veut dire.
+E05,bénéficiaire,7,"Planteur de cacao, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez qui est le bénéficiaire quand on envoie de l'argent."
+E05,bénéficiaire,8,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez qui est le bénéficiaire quand on envoie de l'argent."
+E05,bénéficiaire,9,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,10,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez une explication simple."
+E05,bénéficiaire,11,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez qui est le bénéficiaire quand on envoie de l'argent."
+E05,bénéficiaire,12,"Planteur de cacao, vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez un exemple pour comprendre."
+E05,bénéficiaire,13,Vous découvrez le service et voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez qui est le bénéficiaire quand on envoie de l'argent.
+E05,bénéficiaire,14,"Vous découvrez le service et voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,15,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E05,bénéficiaire,16,"Commerçant au marché, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E05,bénéficiaire,17,"Planteur de cacao, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez à la machine de répéter l'explication plus simplement."
+E05,bénéficiaire,18,Vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E05,bénéficiaire,19,Vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez à la machine de répéter l'explication plus simplement.
+E05,bénéficiaire,20,Vous découvrez le service et voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez ce que ce mot veut dire.
+E05,bénéficiaire,21,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez ce que ce mot veut dire."
+E05,bénéficiaire,22,Vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez qui est le bénéficiaire quand on envoie de l'argent.
+E05,bénéficiaire,23,"Personne âgée du village, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez qui est le bénéficiaire quand on envoie de l'argent."
+E05,bénéficiaire,24,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez à la machine de répéter l'explication plus simplement."
+E05,bénéficiaire,25,"Planteur de cacao, vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez ce que ce mot veut dire."
+E05,bénéficiaire,26,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez ce que ce mot veut dire."
+E05,bénéficiaire,27,Vous découvrez le service et voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez un exemple pour comprendre.
+E05,bénéficiaire,28,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez un exemple pour comprendre."
+E05,bénéficiaire,29,"Planteur de cacao, vous voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez un exemple pour comprendre."
+E05,bénéficiaire,30,"Planteur de cacao, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez à la machine de répéter l'explication plus simplement."
+E05,bénéficiaire,31,"Planteur de cacao, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,32,Vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez un exemple pour comprendre.
+E05,bénéficiaire,33,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez qui est le bénéficiaire quand on envoie de l'argent."
+E05,bénéficiaire,34,Vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez une explication simple.
+E05,bénéficiaire,35,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez ce que ce mot veut dire."
+E05,bénéficiaire,36,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez une explication simple."
+E05,bénéficiaire,37,"Personne âgée du village, vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez à la machine de répéter l'explication plus simplement."
+E05,bénéficiaire,38,"Planteur de cacao, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,39,Vous découvrez le service et voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez à la machine de répéter l'explication plus simplement.
+E05,bénéficiaire,40,"Personne âgée du village, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez qui est le bénéficiaire quand on envoie de l'argent."
+E05,bénéficiaire,41,"Vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,42,"Planteur de cacao, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez qui est le bénéficiaire quand on envoie de l'argent."
+E05,bénéficiaire,43,"Commerçant au marché, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez un exemple pour comprendre."
+E05,bénéficiaire,44,Vous découvrez le service et voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez ce que ce mot veut dire.
+E05,bénéficiaire,45,Vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E05,bénéficiaire,46,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez une explication simple."
+E05,bénéficiaire,47,"Personne âgée du village, vous voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez ce que ce mot veut dire."
+E05,bénéficiaire,48,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,49,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez une explication simple."
+E05,bénéficiaire,50,"Commerçant au marché, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez ce que ce mot veut dire."
+E05,bénéficiaire,51,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,52,"Planteur de cacao, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,53,Vous découvrez le service et voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez ce que ce mot veut dire.
+E05,bénéficiaire,54,Vous découvrez le service et voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez qui est le bénéficiaire quand on envoie de l'argent.
+E05,bénéficiaire,55,"Personne âgée du village, vous voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,56,"Planteur de cacao, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,57,"Personne âgée du village, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,58,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez ce que ce mot veut dire."
+E05,bénéficiaire,59,Vous découvrez le service et voyez le mot « bénéficiaire » dans le menu de l'application. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E05,bénéficiaire,60,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,61,"Planteur de cacao, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez un exemple pour comprendre."
+E05,bénéficiaire,62,"Personne âgée du village, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez à la machine de répéter l'explication plus simplement."
+E05,bénéficiaire,63,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,64,"Vous voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,65,"Personne âgée du village, vous voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez un exemple pour comprendre."
+E05,bénéficiaire,66,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,67,"Vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,68,"Commerçant au marché, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,69,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,70,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez à la machine de répéter l'explication plus simplement."
+E05,bénéficiaire,71,Vous découvrez le service et voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez ce que ce mot veut dire.
+E05,bénéficiaire,72,Vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E05,bénéficiaire,73,Vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez une explication simple.
+E05,bénéficiaire,74,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans le menu de l'application. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E05,bénéficiaire,75,"Vous découvrez le service et voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,76,"Personne âgée du village, vous voyez le mot « bénéficiaire » dans le menu de l'application. Vous demandez qui est le bénéficiaire quand on envoie de l'argent."
+E05,bénéficiaire,77,Vous découvrez le service et voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E05,bénéficiaire,78,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,79,Vous découvrez le service et voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez une explication simple.
+E05,bénéficiaire,80,Vous découvrez le service et voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez un exemple pour comprendre.
+E05,bénéficiaire,81,"Planteur de cacao, vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez à la machine de répéter l'explication plus simplement."
+E05,bénéficiaire,82,"Planteur de cacao, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez à la machine de répéter l'explication plus simplement."
+E05,bénéficiaire,83,"Vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez ce que c'est, dans votre langue."
+E05,bénéficiaire,84,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E05,bénéficiaire,85,"Commerçant au marché, vous voyez le mot « bénéficiaire » sur l'écran, quand la machine demande à qui envoyer. Vous demandez une explication simple."
+E05,bénéficiaire,86,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez une explication simple."
+E05,bénéficiaire,87,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez un exemple pour comprendre."
+E05,bénéficiaire,88,"Planteur de cacao, vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez qui est le bénéficiaire quand on envoie de l'argent."
+E05,bénéficiaire,89,"Personne âgée du village, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez à la machine de répéter l'explication plus simplement."
+E05,bénéficiaire,90,"Personne âgée du village, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E05,bénéficiaire,91,"Planteur de cacao, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez un exemple pour comprendre."
+E05,bénéficiaire,92,"Personne âgée du village, vous voyez le mot « bénéficiaire » sur le formulaire du guichet. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,93,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez un exemple pour comprendre."
+E05,bénéficiaire,94,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E05,bénéficiaire,95,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez si le bénéficiaire, c'est vous ou la personne qui reçoit."
+E05,bénéficiaire,96,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le récapitulatif de la machine. Vous demandez une explication simple."
+E05,bénéficiaire,97,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez à la machine de répéter l'explication plus simplement."
+E05,bénéficiaire,98,"Commerçant au marché, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous demandez ce que ce mot veut dire."
+E05,bénéficiaire,99,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans le SMS reçu après un envoi. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E05,bénéficiaire,100,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « bénéficiaire » dans un message de la banque. Vous demandez une explication simple."
+E15,plafond,1,Vous découvrez le service et voyez le mot « plafond » dans le menu de l'application. Vous demandez ce que ce mot veut dire.
+E15,plafond,2,"Vous voyez le mot « plafond » dans le contrat du compte. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,3,"Personne âgée du village, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."
+E15,plafond,4,"Planteur de cacao, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez ce que ce mot veut dire."
+E15,plafond,5,"Commerçant au marché, vous voyez le mot « plafond » dans un SMS de la banque. Vous demandez une explication simple."
+E15,plafond,6,"Planteur de cacao, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."
+E15,plafond,7,"Commerçant au marché, vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez une explication simple."
+E15,plafond,8,"Vous découvrez le service et voyez le mot « plafond » dans un SMS de la banque. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,9,"Vous découvrez le service et voyez le mot « plafond » dans un message qui refuse un envoi. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,10,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » dans un SMS de la banque. Vous demandez ce que ce mot veut dire."
+E15,plafond,11,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez à la machine de répéter l'explication plus simplement."
+E15,plafond,12,Vous découvrez le service et voyez le mot « plafond » dans le menu de l'application. Vous demandez à la machine de répéter l'explication plus simplement.
+E15,plafond,13,"Commerçant au marché, vous voyez le mot « plafond » dans un message qui refuse un envoi. Vous demandez à la machine de répéter l'explication plus simplement."
+E15,plafond,14,"Planteur de cacao, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez ce que ce mot veut dire."
+E15,plafond,15,"Personne âgée du village, vous voyez le mot « plafond » dans un SMS de la banque. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."
+E15,plafond,16,Vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez une explication simple.
+E15,plafond,17,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez à la machine de répéter l'explication plus simplement."
+E15,plafond,18,"Commerçant au marché, vous voyez le mot « plafond » dans le menu de l'application. Vous demandez à la machine de répéter l'explication plus simplement."
+E15,plafond,19,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez un exemple pour comprendre."
+E15,plafond,20,"Commerçant au marché, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E15,plafond,21,"Vous voyez le mot « plafond » dans le contrat du compte. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,22,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,23,"Planteur de cacao, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,24,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » dans un message qui refuse un envoi. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."
+E15,plafond,25,"Vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,26,"Planteur de cacao, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez un exemple pour comprendre."
+E15,plafond,27,"Vous voyez le mot « plafond » dans le menu de l'application. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,28,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."
+E15,plafond,29,"Vous découvrez le service et voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."
+E15,plafond,30,"Commerçant au marché, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez une explication simple."
+E15,plafond,31,Vous découvrez le service et voyez le mot « plafond » sur l'affiche de l'agence. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E15,plafond,32,Vous voyez le mot « plafond » dans le menu de l'application. Vous demandez une explication simple.
+E15,plafond,33,"Commerçant au marché, vous voyez le mot « plafond » dans un message qui refuse un envoi. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E15,plafond,34,"Personne âgée du village, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."
+E15,plafond,35,"Vous découvrez le service et voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,36,"Personne âgée du village, vous voyez le mot « plafond » dans un SMS de la banque. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E15,plafond,37,"Vous découvrez le service et voyez le mot « plafond » dans le menu de l'application. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,38,"Planteur de cacao, vous voyez le mot « plafond » dans le menu de l'application. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,39,"Commerçant au marché, vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,40,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez ce que ce mot veut dire."
+E15,plafond,41,Vous voyez le mot « plafond » dans un SMS de la banque. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E15,plafond,42,"Commerçant au marché, vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez à la machine de répéter l'explication plus simplement."
+E15,plafond,43,Vous découvrez le service et voyez le mot « plafond » dans un SMS de la banque. Vous demandez ce que ce mot veut dire.
+E15,plafond,44,Vous voyez le mot « plafond » dans le menu de l'application. Vous demandez à la machine de répéter l'explication plus simplement.
+E15,plafond,45,"Planteur de cacao, vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,46,"Commerçant au marché, vous voyez le mot « plafond » dans le menu de l'application. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,47,"Vous voyez le mot « plafond » dans un SMS de la banque. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,48,"Planteur de cacao, vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez un exemple pour comprendre."
+E15,plafond,49,Vous voyez le mot « plafond » dans le contrat du compte. Vous demandez une explication simple.
+E15,plafond,50,"Vous découvrez le service et voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez une explication simple."
+E15,plafond,51,"Vous voyez le mot « plafond » dans un message qui refuse un envoi. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."
+E15,plafond,52,Vous voyez le mot « plafond » dans un message qui refuse un envoi. Vous demandez ce que ce mot veut dire.
+E15,plafond,53,"Planteur de cacao, vous voyez le mot « plafond » dans le menu de l'application. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E15,plafond,54,"Commerçant au marché, vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez ce que ce mot veut dire."
+E15,plafond,55,Vous découvrez le service et voyez le mot « plafond » dans un SMS de la banque. Vous demandez une explication simple.
+E15,plafond,56,Vous découvrez le service et voyez le mot « plafond » dans un SMS de la banque. Vous demandez un exemple pour comprendre.
+E15,plafond,57,"Personne âgée du village, vous voyez le mot « plafond » dans un message qui refuse un envoi. Vous demandez une explication simple."
+E15,plafond,58,"Commerçant au marché, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez une explication simple."
+E15,plafond,59,Vous découvrez le service et voyez le mot « plafond » dans un SMS de la banque. Vous demandez à la machine de répéter l'explication plus simplement.
+E15,plafond,60,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » dans un message qui refuse un envoi. Vous demandez un exemple pour comprendre."
+E15,plafond,61,"Planteur de cacao, vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez une explication simple."
+E15,plafond,62,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » dans le menu de l'application. Vous demandez une explication simple."
+E15,plafond,63,"Vous découvrez le service et voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez ce que ce mot veut dire."
+E15,plafond,64,Vous voyez le mot « plafond » dans le menu de l'application. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E15,plafond,65,"Planteur de cacao, vous voyez le mot « plafond » dans le menu de l'application. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,66,"Planteur de cacao, vous voyez le mot « plafond » dans un SMS de la banque. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,67,"Planteur de cacao, vous voyez le mot « plafond » dans le contrat du compte. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E15,plafond,68,"Commerçant au marché, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."
+E15,plafond,69,"Planteur de cacao, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E15,plafond,70,"Personne âgée du village, vous voyez le mot « plafond » dans le menu de l'application. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,71,Vous découvrez le service et voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez un exemple pour comprendre.
+E15,plafond,72,Vous voyez le mot « plafond » dans un message qui refuse un envoi. Vous demandez à la machine de répéter l'explication plus simplement.
+E15,plafond,73,"Vous découvrez le service et voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,74,"Vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez un exemple pour comprendre."
+E15,plafond,75,"Vous voyez le mot « plafond » dans le contrat du compte. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."
+E15,plafond,76,"Commerçant au marché, vous voyez le mot « plafond » dans le menu de l'application. Vous demandez un exemple pour comprendre."
+E15,plafond,77,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez à la machine de répéter l'explication plus simplement."
+E15,plafond,78,Vous voyez le mot « plafond » dans un SMS de la banque. Vous demandez ce que ce mot veut dire.
+E15,plafond,79,"Planteur de cacao, vous voyez le mot « plafond » dans un SMS de la banque. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E15,plafond,80,"Personne âgée du village, vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,81,"Commerçant au marché, vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,82,"Commerçant au marché, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,83,Vous voyez le mot « plafond » sur l'affiche de l'agence. Vous demandez un exemple pour comprendre.
+E15,plafond,84,"Personne âgée du village, vous voyez le mot « plafond » dans un SMS de la banque. Vous demandez un exemple pour comprendre."
+E15,plafond,85,"Commerçant au marché, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez à la machine de répéter l'explication plus simplement."
+E15,plafond,86,"Personne âgée du village, vous voyez le mot « plafond » dans le menu de l'application. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,87,"Personne âgée du village, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez ce que c'est, dans votre langue."
+E15,plafond,88,Vous voyez le mot « plafond » dans le menu de l'application. Vous demandez ce que ce mot veut dire.
+E15,plafond,89,"Personne âgée du village, vous voyez le mot « plafond » dans le menu de l'application. Vous demandez un exemple pour comprendre."
+E15,plafond,90,Vous découvrez le service et voyez le mot « plafond » dans le contrat du compte. Vous demandez ce que ce mot veut dire.
+E15,plafond,91,"Jeune client qui vient d'ouvrir son compte, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez ce que ce mot veut dire."
+E15,plafond,92,"Planteur de cacao, vous voyez le mot « plafond » dans un message qui refuse un envoi. Vous demandez une explication simple."
+E15,plafond,93,"Commerçant au marché, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez un exemple pour comprendre."
+E15,plafond,94,"Vous découvrez le service et voyez le mot « plafond » dans un message qui refuse un envoi. Vous demandez ce que veut dire « plafond » quand on parle d'argent, pas de maison."
+E15,plafond,95,"Commerçant au marché, vous voyez le mot « plafond » dans le contrat du compte. Vous demandez à la machine de répéter l'explication plus simplement."
+E15,plafond,96,"Vous découvrez le service et voyez le mot « plafond » dans le menu de l'application. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."
+E15,plafond,97,"Commerçant au marché, vous voyez le mot « plafond » dans le contrat du compte. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide."
+E15,plafond,98,"Planteur de cacao, vous voyez le mot « plafond » sur l'écran, avant d'envoyer une grosse somme. Vous demandez un exemple pour comprendre."
+E15,plafond,99,Vous découvrez le service et voyez le mot « plafond » dans le menu de l'application. Vous dites que vous ne connaissez pas ce mot et demandez de l'aide.
+E15,plafond,100,"Vous découvrez le service et voyez le mot « plafond » dans le contrat du compte. Vous demandez si le plafond, c'est la plus grande somme qu'on peut envoyer."

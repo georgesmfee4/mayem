@@ -9,6 +9,8 @@
   python3 tools/kit_finale.py --jury     -> finale-jury-<langue>.xlsx : les dix scénarios du jury, 15 façons par situation
   python3 tools/kit_finale.py --termes-revus -> termes-revus-<langue>.xlsx : phrases qui emploient encore un terme abandonné
   python3 tools/kit_finale.py --collecte -> collecte_corpus_<langue>_bancaire.xlsx : 100 façons par scénario, en cinq registres
+  python3 tools/kit_finale.py --collecte-termes -> collecte-termes-<langue>.xlsx : 100 façons de demander chaque terme
+      (frais, bénéficiaire, plafond : finale/collecte-termes.csv), un onglet par terme
   python3 tools/kit_finale.py --collecte-revue <tableur rempli> -> collecte-revue-<langue>.xlsx : onglets mis de côté,
       chaque phrase des locuteurs à rattacher à ce qu'elle veut dire
   python3 tools/kit_finale.py --langue X -> s'il y a plusieurs langues
@@ -808,6 +810,80 @@ def classeur_test(source='test.csv', onglet='Test'):
     return wb
 
 
+# Expliquer un terme : 100 façons de demander un seul terme, un onglet par terme (situations de finale/collecte-termes.csv)
+def bloc_terme(ws, terme, explication, recue):
+    traduit, relu = (recue.get('traduit_par', ''), recue.get('relu_par', '')) if recue else ('', '')
+    national = GLOSSAIRE.get(terme['terme'].lower(), '')
+    lignes = [(ID_SCENARIO, f"TERM_EXPLANATION-{terme['ref']}"), ('Terme à faire expliquer', terme['terme'] + (f'  ({LANGUE} validé : {national})' if national else '')),
+              ('Explication de la machine en français', f"{explication['explication_fr']} {explication['exemple']}".strip()),
+              (f'Explication validée en {LANGUE} (linguiste)', recue.get('explication', '') if recue else '')]
+    for n, (titre, valeur) in enumerate(lignes, 1):
+        ws.cell(n, 1, titre).font = Font(bold=True)
+        ws.merge_cells(start_row=n, start_column=2, end_row=n, end_column=7)
+        ws.cell(n, 2, valeur).alignment = Alignment(wrap_text=True, vertical='center')
+    ws.cell(1, 8, terme['ref']).font = Font(color='7A7A7A')
+    for c in range(2, 8):
+        ws.cell(4, c).border, ws.cell(4, c).fill = EPAIS, VERT
+    ws.row_dimensions[3].height = ws.row_dimensions[4].height = 48
+    etat = (f'Déjà validée par {traduit} et {relu}. Elle sert de réponse : ce tableur ne recueille que les façons de demander.'
+            if traduit and relu else "Pas encore validée : elle se traduit dans le tableur des explications, pas ici.")
+    for col, valeur in ((1, 'Traduit par'), (2, traduit), (3, 'Relu par'), (4, relu), (5, etat)):
+        ws.cell(5, col, valeur).font = Font(bold=col in (1, 3))
+    ws.merge_cells(start_row=5, start_column=5, end_row=5, end_column=8)
+    ws.cell(5, 5).alignment = Alignment(wrap_text=True)
+    ws.row_dimensions[5].height = 32
+
+
+def demandes_du_terme(terme):
+    """Les demandes d'explication déjà recueillies qui nomment ce terme, en français ou dans la langue"""
+    formes = [sans_accents(f.strip().lower()) for f in terme.split('/')]
+    national = GLOSSAIRE.get(terme.lower(), '')
+    formes += [sans_accents(re.sub(r'\(.*?\)', '', national).strip().lower())] if national else []
+    vues = [r['texte'] for r in lire('formulations.csv')
+            if r['intention'] == 'expliquer' and any(f and f in sans_accents(r['texte'].lower()) for f in formes)]
+    return ' | '.join(dict.fromkeys(v for v in vues if not anciens_termes(v)))
+
+
+def classeur_termes_collecte():
+    wb = Workbook()
+    explications = {r['ref']: r for r in lire('termes.csv')}
+    recues = {r['ref']: r for r in lire('explications-recues.csv')} if (DOSSIER / 'finale' / 'explications-recues.csv').exists() else {}
+    situations = collections.defaultdict(list)
+    for r in lire('collecte-termes.csv'):
+        situations[(r['ref'], r['terme'])].append({'contexte': r['contexte'], 'intention': 'expliquer'})
+    mode_emploi(wb, f"Demander ce que veut dire un mot de la banque, en {LANGUE} : 100 façons par mot", [
+        "POURQUOI CE TABLEUR",
+        "Devant le jury, quelqu'un demandera à la machine d'expliquer un mot : « frais », « bénéficiaire » ou « plafond ». "
+        "Il faut que la machine comprenne la question, quelle que soit la façon de la poser.",
+        "CE QU'ON VOUS DEMANDE",
+        "• Un onglet par mot. En haut : le mot, l'explication que donne la machine (en français, puis en "
+        f"{LANGUE} dans la case verte, déjà validée). Vous n'avez pas à la changer.",
+        "• Ligne 6 (grise) : les façons déjà recueillies pour ce mot. Ne les recopiez pas.",
+        "• Lignes 8 à 107 : 100 façons de DEMANDER ce que veut dire ce mot, une par ligne, dans le registre de la colonne B :",
+        *[f"   {sum(n for n, _ in REGISTRES[:i]) + 1} à {sum(n for n, _ in REGISTRES[:i + 1])} : {r}" for i, (_, r) in enumerate(REGISTRES)],
+        "• On écrit la question du client, jamais l'explication.",
+        "• Chaque question doit nommer le mot (en français ou dans notre langue), sinon la machine ne sait pas lequel expliquer.",
+        "• Chaque façon doit être vraiment différente : un autre mot, un autre ordre, une autre façon de s'adresser.",
+        "• « Écrit par » : celui qui écrit. « Vérifié par » : une autre personne. Une ligne ne sert que si elle porte ces deux noms.",
+        "• La colonne grise « Intention » sert à la machine : ne la changez pas.",
+        "• Ne reprenez jamais une phrase écrite pour un test à l'aveugle.",
+        *REGLES_COMMUNES,
+    ])
+    wb.active.title = 'Instructions_Locuteurs'
+    comptes = {}
+    for (ref, terme), lignes in situations.items():
+        onglet = f"{ref} {terme}"[:31]
+        ws = wb.create_sheet(onglet)
+        for col, largeur in enumerate([30, 34, 46, 48, 12, 12, 28, 14], 1):
+            ws.column_dimensions[get_column_letter(col)].width = largeur
+        bloc_terme(ws, {'ref': ref, 'terme': terme}, explications[ref], recues.get(ref))
+        tableau_formulations(ws, {'id': f'TERM_EXPLANATION-{ref}'}, lignes)
+        ws.cell(6, 2, demandes_du_terme(terme) or 'Rien encore.')
+        comptes[onglet] = (len(lignes), 0, 'collecte')
+    recapitulatif(wb, comptes)
+    return wb
+
+
 # Onglets de collecte mis de côté : l'intention pré-remplie ne correspondait pas à ce que les locuteurs ont écrit. Leurs
 # phrases reviennent telles quelles ; ce sont eux qui disent ce que chacune veut dire, dans une liste en français simple
 REVUES = {
@@ -911,6 +987,11 @@ def main():
             fabriquer().save(chemin)
             print(chemin.name)
             return
+    if '--collecte-termes' in sys.argv:
+        chemin = racine / f'collecte-termes-{LANGUE}.xlsx'
+        classeur_termes_collecte().save(chemin)
+        print(chemin.name)
+        return
     if '--collecte-revue' in sys.argv:
         chemin = racine / f'collecte-revue-{LANGUE}.xlsx'
         classeur_revue_collecte(sys.argv[sys.argv.index('--collecte-revue') + 1]).save(chemin)
