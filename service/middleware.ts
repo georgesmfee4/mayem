@@ -117,7 +117,9 @@ export function creerMiddleware(o: OptionsMiddleware) {
   // Corps de réponse au contrat du profil
   const corps = (s: Session, texte: string, cle: string, extra: { fin?: boolean; parametres?: Record<string, unknown>; tx?: Transaction | null } = {}) => ({
     response: { text: texte, end_session: extra.fin || false, options: [] },
-    interpretation: { intent: p.intentions[cle] || cle, parameters: extra.parametres || {}, language: versService[s.langue] || s.langue },
+    // Une intention du noyau que le profil ne nomme pas (« dépôt » compris, que le service ne propose pas) reste
+    // dans la liste du service : celle de l'inconnue
+    interpretation: { intent: p.intentions[cle] || p.intentions.inconnue || cle, parameters: extra.parametres || {}, language: versService[s.langue] || s.langue },
     transaction: extra.tx ? { id: extra.tx.id, status: p.statuts[extra.tx.etat] } : { id: null, status: p.statuts.aucune },
   });
 

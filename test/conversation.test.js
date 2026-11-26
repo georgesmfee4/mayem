@@ -69,7 +69,7 @@ test('« non » au récapitulatif annule ; un nouveau « oui » ensuite n\'exéc
   assert.equal((await traiter(ctx, s, 'non')).journal.statut, 'annulee');
   const apres = await traiter(ctx, s, 'oui');
   assert.equal(apres.journal.statut, 'information');
-  assert.deepEqual(apres.journal.reponses.map((x) => x.ref), ['RF068']);
+  assert.deepEqual(apres.journal.reponses.map((x) => x.ref), ['RF068', 'RF110']);
   assert.equal(await ctx.banque.solde(), donnees.solde);
 });
 

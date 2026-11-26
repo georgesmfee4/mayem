@@ -21,7 +21,13 @@
       "annuler": "CANCEL",
       "corriger": "CORRECTION",
       "question": "CLARIFICATION_NEEDED",
-      "inconnue": "UNKNOWN"
+      "inconnue": "UNKNOWN",
+      "saluer": "UNKNOWN",
+      "terminer": "UNKNOWN",
+      "aide": "CLARIFICATION_NEEDED",
+      "oui": "CLARIFICATION_NEEDED",
+      "non": "CLARIFICATION_NEEDED",
+      "repeter": "CLARIFICATION_NEEDED"
     },
     "statuts": { "aucune": "none", "attente": "pending", "executee": "completed", "annulee": "cancelled" },
     "banque": {

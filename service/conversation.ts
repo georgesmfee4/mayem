@@ -470,19 +470,31 @@ async function nouvelleDemande(ctx: Contexte, s: Session, c: Comprehension): Pro
     // Chaque langue s'annonce sous son propre nom, qui ne se traduit pas : c'est l'usage de tout choix de langue
     case 'langue': return question([r('RF102'), { fait: '1. Français' }, { fait: `2. ${ctx.nationale.nom}` }], 'choix de la langue demandé');
     case 'repeter': return info([...annonces(s, [r('RF111')]), ...s.derniere], 'dernière réponse répétée');
-    case 'saluer': return info([r('RF001', { name: (await ctx.banque.client()).prenom })]);
+    case 'saluer': return saluer(ctx);
     case 'terminer': return info([r('RF112')]);
-    case 'oui': case 'non': case 'corriger': return info([r('RF068')]);
+    case 'oui': case 'non': case 'corriger': return info([r('RF068'), r('RF110')]);
   }
   // Une intention comprise que la banque branchée ne propose pas : le dire, plutôt que « je n'ai pas compris »
   if (intention) return info([r('RF120')], `intention comprise sans opération correspondante ici : ${intention}`);
   if (c.hesitation.includes('transfert') && c.hesitation.includes('credit')) return question([r('RF053')], `hésitation : ${c.hesitation.join(' ou ')}`);
-  return question([r('RF056')], c.hesitation.length ? `hésitation : ${c.hesitation.join(' ou ')}` : 'demande non comprise');
+  // Une intention qui ne ressort pas clairement : on le dit, et on rappelle ce que Mayem sait faire, pour que la
+  // personne ait toujours de quoi répondre
+  return question([r('RF056'), r('RF110')], c.hesitation.length ? `hésitation : ${c.hesitation.join(' ou ')}` : 'demande non comprise');
+}
+
+// Saluer et demander ce que la personne veut. Sans le prénom (banque injoignable), le même accueil sans nom : une
+// salutation ne doit jamais devenir une panne
+async function saluer(ctx: Contexte): Promise<Decision> {
+  const prenom = await ctx.banque.client().then((c) => c.prenom, () => '');
+  return info(prenom ? [r('RF001', { name: prenom })] : [r('RF003'), r('RF002')], 'salutation');
 }
 
 export async function traiter(ctx: Contexte, s: Session, texte: string): Promise<Tour> {
   const debut = performance.now();
-  const c = comprendre(texte, { lexiques: ctx.lexiques, carnet: await ctx.banque.carnet(), termes: ctx.termes });
+  // Comprendre ne dépend pas de la banque : sans carnet, on comprend sans les contacts, et seule une opération qui a
+  // besoin de la banque dira qu'elle ne répond pas
+  const carnet = await ctx.banque.carnet().catch(() => []);
+  const c = comprendre(texte, { lexiques: ctx.lexiques, carnet, termes: ctx.termes });
   let decision: Decision;
   const erreurs: string[] = [];
   const enCours = s.brouillon?.transaction;

@@ -1,6 +1,7 @@
 ref,intention,priorite,critique,fr,canaux,max_ussd,reprise,a_noter
 RF001,accueil,P1,0,Bonjour {name}. Que voulez-vous faire ?,"complet,ussd,sms,voix",80,,
 RF002,accueil,P1,0,Dites ou tapez ce que vous voulez faire.,"complet,voix",0,,
+RF003,accueil,P1,0,Bonjour,"complet,ussd,sms,voix",30,A03,
 RF010,solde,P1,1,Votre solde est de {amount},"complet,ussd,sms,voix",80,X08,
 RF011,solde,P1,1,Votre solde disponible au {date} est de {amount}.,"complet,ussd,sms,voix",90,,
 RF012,solde,P1,1,"Après cette opération, il vous restera {amount}.","complet,ussd,sms,voix",80,,

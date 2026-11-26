@@ -307,3 +307,31 @@ test('banque injoignable ou tour mal formé : toujours une réponse valide, rien
   conforme(mal, CONTRAINTES.web);
   assert.equal(mal.interpretation.intent, 'UNKNOWN');
 });
+
+test('tout message reçoit une réponse : une intention qui ne ressort pas clairement est une demande ambiguë, une salutation salue et demande', async () => {
+  const { tour } = monter();
+  const bizarres = ['allo', 'euh', '?', 'asdfgh', '5000', 'je veux de l\'argent', 'mama a ne ôkon', 'aide moi', 'oui', 'non', 'répète'];
+  for (const [i, texte] of bizarres.entries()) {
+    const r = await tour(texte, { langue: null, telephone: `23769100${1000 + i}` });
+    assert.ok(r.response.text.trim(), `« ${texte} » sans réponse`);
+    assert.equal(r.interpretation.intent, 'CLARIFICATION_NEEDED', texte);
+    assert.equal(r.transaction.status, 'none', texte);
+  }
+  for (const texte of ['bonjour', 'Mbolo']) {
+    const r = await tour(texte, { langue: null, telephone: '237691002000' });
+    assert.equal(r.interpretation.intent, 'UNKNOWN', 'une salutation est hors des demandes bancaires');
+    assert.ok(r.response.text.includes('\n') || /\?/.test(r.response.text), 'saluer puis demander ce que la personne veut');
+  }
+  const r = await tour('quel temps fait-il', { langue: 'fr' });
+  assert.match(r.response.text, /Je n'ai pas compris votre demande[^]*Vous pouvez consulter votre solde/);
+});
+
+test('banque injoignable : comprendre ne dépend pas d\'elle ; une demande floue reçoit sa question, une salutation son accueil sans nom', async () => {
+  const { tour } = monter({ appeler: async () => { throw new Error('connexion refusée'); } });
+  const floue = await tour('euh', { langue: 'fr' });
+  assert.equal(floue.interpretation.intent, 'CLARIFICATION_NEEDED');
+  assert.match(floue.response.text, /Je n'ai pas compris/);
+  const salut = await tour('bonjour', { langue: 'fr', telephone: '237691002001' });
+  assert.equal(salut.interpretation.intent, 'UNKNOWN');
+  assert.equal(salut.response.text, 'Bonjour\nDites ou tapez ce que vous voulez faire.');
+});
