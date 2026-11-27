@@ -190,7 +190,7 @@ export function creerMiddleware(o: OptionsMiddleware) {
       return corps(s, ecran(s.derniere.map((m) => ctx.reponses.rendre(m, s.langue, 'ussd').texte).join('\n'), tour, 182), 'question', { tx: tx ? { id: tx, etat: 'attente' } : null });
     }
     const accueil = menu(etat, ctx);
-    return corps(s, ecran(accueil.texte, tour, 182), 'inconnue', { options: accueil.options });
+    return corps(s, ecran(accueil.texte, tour, 182), 'inconnue', { options: accueil.options.map((t) => ecran(t, tour, 182)) });
   }
 
   // La réponse à l'écran de choix : le numéro ou le nom d'une langue la choisit ; une phrase le referme et sera comprise
@@ -202,7 +202,7 @@ export function creerMiddleware(o: OptionsMiddleware) {
     etat.session.langue = code;
     await o.preferences.ecrire(tour.phone, code);
     const accueil = menu(etat, ctx);
-    return corps(etat.session, ecran(accueil.texte, tour, 182), 'langue', { options: accueil.options });
+    return corps(etat.session, ecran(accueil.texte, tour, 182), 'langue', { options: accueil.options.map((t) => ecran(t, tour, 182)) });
   }
 
   async function comprendreEtRepondre(etat: Etat, ctx: Contexte, tour: TourRecu, texte: string, langueDebut: string) {
