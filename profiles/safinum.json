@@ -83,6 +83,7 @@
       ]
     }
   },
+  "assistant": { "origines": [] },
   "ussd": {
     "code": "*123#",
     "menu": [

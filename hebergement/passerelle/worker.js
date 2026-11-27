@@ -7,6 +7,8 @@
 
 import { DurableObject } from 'cloudflare:workers';
 import donnees from './donnees.json';
+import assistant from './assistant.js';
+import demo from './demo.html';
 import { contexteDepuis } from '../../service/contexte.ts';
 import { creerMiddleware } from '../../service/middleware.ts';
 import { empreinteNumero } from '../../service/preferences.ts';
@@ -52,9 +54,28 @@ export class Conversation extends DurableObject {
   }
 }
 
+// L'assistant flottant n'appelle la couche que depuis cette adresse, ou depuis une page bancaire que le profil autorise
+const autorisee = (origine, url) => origine === url.origin || (donnees.profil.assistant?.origines || []).includes(origine);
+const croisement = (requete, url) => {
+  const origine = requete.headers.get('origin');
+  return origine && autorisee(origine, url) ? { 'access-control-allow-origin': origine, vary: 'origin' } : {};
+};
+const page = (corps, type) => new Response(corps, { headers: { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-cache',
+  'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer',
+  ...(type === 'text/html' ? { 'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'" } : {}) } });
+
 export default {
   async fetch(requete, env) {
     const url = new URL(requete.url);
+    if (requete.method === 'GET' && url.pathname === '/assistant.js') return page(assistant, 'text/javascript');
+    if (requete.method === 'GET' && (url.pathname === '/demo' || url.pathname === '/')) return page(demo, 'text/html');
+    if (requete.method === 'OPTIONS' && url.pathname === '/v1/middleware') {
+      const entetes = croisement(requete, url);
+      return new Response(null, { status: entetes['access-control-allow-origin'] ? 204 : 403,
+        headers: { ...entetes, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '600' } });
+    }
+    const origine = requete.headers.get('origin');
+    if (origine && !autorisee(origine, url)) return json({ erreur: 'origine non autorisée' }, 403);
     if (requete.method === 'GET' && url.pathname === '/sante') {
       return json({ service: 'Mayem', mode: 'couche intermédiaire', profil: donnees.profil.nom, pack: donnees.contexte.pack.version, langues: donnees.langues });
     }
@@ -64,6 +85,7 @@ export default {
     let telephone = '';
     try { telephone = String(JSON.parse(corps).phone || ''); } catch { /* tour mal formé : la couche répond quand même */ }
     const objet = env.CONVERSATIONS.get(env.CONVERSATIONS.idFromName(telephone ? await empreinteNumero(telephone) : 'sans-numero'));
-    return objet.fetch(new Request(requete.url, { method: 'POST', body: corps, headers: { 'content-type': 'application/json' } }));
+    const reponse = await objet.fetch(new Request(requete.url, { method: 'POST', body: corps, headers: { 'content-type': 'application/json' } }));
+    return new Response(reponse.body, { status: reponse.status, headers: { ...Object.fromEntries(reponse.headers), ...croisement(requete, url) } });
   },
 };

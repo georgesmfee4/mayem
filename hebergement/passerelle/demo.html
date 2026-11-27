@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr" class="vert">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayem, assistant bancaire</title>
+<style>
+  :root{--marque:#1f7a5a;--fond:#f4f6f8;--carte:#fff;--texte:#1b1d21;--rayon:14px}
+  html.bleu{--marque:#1d4ed8;--rayon:6px}
+  html.sombre{--marque:#f59e0b;--fond:#111418;--carte:#1c2026;--texte:#eef0f3;--rayon:20px}
+  *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fond);color:var(--texte)}
+  header{background:var(--marque);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header strong{font-size:18px}
+  main{max-width:880px;margin:0 auto;padding:24px 16px;display:grid;gap:16px}
+  .carte{background:var(--carte);border-radius:var(--rayon);padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  button,select{font:inherit;border-radius:var(--rayon);border:0;padding:10px 14px}
+  button{background:var(--marque);color:#fff;cursor:pointer}
+  .themes button{background:rgba(255,255,255,.18)}
+  label{display:grid;gap:6px;font-size:14px}
+  p{line-height:1.5;margin:.4em 0}
+</style>
+</head>
+<body>
+<header>
+  <strong>Banque de démonstration</strong>
+  <div class="themes" role="group" aria-label="Thème de la page">
+    <button type="button" data-theme-choix="vert">Vert</button>
+    <button type="button" data-theme-choix="bleu">Bleu</button>
+    <button type="button" data-theme-choix="sombre">Sombre</button>
+  </div>
+</header>
+<main>
+  <section class="carte">
+    <h1 style="margin-top:0;font-size:22px">L'assistant Mayem</h1>
+    <p>Le bouton rond en bas à droite ouvre l'assistant : écrivez votre demande (solde, envoi, frais, historique, crédit, facture, retrait), en français ou dans la langue nationale prise en charge. Il comprend, interroge la banque du bac à sable et fait confirmer avant tout mouvement d'argent.</p>
+    <p>Changez le thème de la page : le bouton prend sa couleur et sa forme. La conversation continue sur l'USSD avec le même numéro.</p>
+  </section>
+  <section class="carte grille">
+    <label>Compte de test (numéro)
+      <select id="compte"><option value="237698316905">237698316905</option><option value="237655409018">237655409018</option><option value="237691694862">237691694862</option></select>
+    </label>
+    <div style="align-self:end"><button type="button" id="appliquer">Utiliser ce compte</button></div>
+  </section>
+</main>
+<script>
+  const params = new URLSearchParams(location.search);
+  const compte = document.getElementById('compte');
+  if (params.get('tel')) compte.value = params.get('tel');
+  document.getElementById('appliquer').addEventListener('click', () => { location.search = '?tel=' + encodeURIComponent(compte.value); });
+  for (const b of document.querySelectorAll('[data-theme-choix]')) b.addEventListener('click', () => { document.documentElement.className = b.dataset.themeChoix; });
+  const s = document.createElement('script');
+  s.src = 'assistant.js'; s.dataset.telephone = compte.value;
+  document.body.append(s);
+</script>
+</body>
+</html>
