@@ -21,8 +21,9 @@ export interface ProfilBanque {
   champs: Record<string, string[]>;
   // Valeurs du sens d'une opération qui disent qu'elle est entrée sur le compte
   entrant: string[];
-  // États d'une opération qui n'a rien fait sur le compte (annulée, échouée)
+  // États d'une opération qui n'a rien fait sur le compte (annulée, échouée), et de celle qui a été exécutée
   ecartes?: string[];
+  executes?: string[];
   // Facturiers que la documentation du service annonce, avec le genre de facture : la liste de la banque passe
   // avant, celle-ci sert quand la banque ne la donne pas
   facturiers?: Facturier[];
@@ -93,6 +94,11 @@ export function banqueApi({ profil: p, cle, trace, telephone, appeler = fetch }:
     return { ok: true, id: texte(donnees, 'id') || id || '', frais, total };
   };
 
+  const dejaExecutee = async (id: string) => {
+    const operations = liste((await appel('historique', { phone: moi })).donnees);
+    return operations.some((o) => texte(o, 'id') === id && (p.executes || []).includes(texte(o, 'statut')));
+  };
+
   return {
     aujourdhui: async () => new Date().toISOString().slice(0, 10),
     async client() {
@@ -122,7 +128,17 @@ export function banqueApi({ profil: p, cle, trace, telephone, appeler = fetch }:
       return preparation(donnees, refus, demande, id);
     },
     async confirmer(id) {
-      const { donnees, refus } = await appel('confirmer', { id });
+      let reponse;
+      try {
+        reponse = await appel('confirmer', { id });
+      } catch (panne) {
+        // La confirmation est partie mais sa réponse s'est perdue (délai, réseau) : la banque a peut-être exécuté.
+        // On relit l'historique avant de dire quoi que ce soit, pour ne jamais faire payer deux fois
+        const faite = await dejaExecutee(id);
+        if (!faite) throw panne;
+        return { ok: true, reference: id, solde: nombre(await compte(), 'solde') };
+      }
+      const { donnees, refus } = reponse;
       if (refus) return { ok: false, refus };
       const solde = Number.isFinite(nombre(donnees, 'solde')) ? nombre(donnees, 'solde') : nombre(await compte(), 'solde');
       return { ok: true, reference: texte(donnees, 'reference') || id, solde };

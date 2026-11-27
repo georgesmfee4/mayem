@@ -618,3 +618,22 @@ test('empreinte du numéro : avec le sel de l\'hébergeur, un HMAC stable, diff�
   assert.notEqual(avec, await empreinteNumero('677123456'));
   assert.notEqual(avec, await empreinteNumero('677123456', 'autre-sel'));
 });
+
+test('confirmation dont la réponse se perd : la banque a exécuté, Mayem le retrouve dans l\'historique et ne fait pas payer deux fois', async () => {
+  const banque = banqueDistante({ cle: CLE });
+  const base = profil.middleware.banque.base;
+  let perdre = false;
+  const appeler = async (url, init) => {
+    const reponse = await banque.traiter(new Request(String(url).replace(base, 'http://banque.test/api/v1'), init));
+    // La banque exécute, mais la réponse n'arrive jamais
+    if (perdre && /\/confirm$/.test(String(url))) throw new Error('délai dépassé');
+    return reponse;
+  };
+  const { tour } = monter({ appeler });
+  const recap = await tour('Envoie 5 000 à Pierre');
+  perdre = true;
+  const fait = await tour('oui');
+  assert.equal(fait.transaction.status, 'confirmed');
+  assert.match(fait.response.text, /Pierre Owona a reçu 5 000 FCFA/);
+  assert.equal(banque.operations.get(recap.transaction.id).status, 'completed');
+});

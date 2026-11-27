@@ -78,6 +78,7 @@
       },
       "entrant": ["in", "incoming", "credit"],
       "ecartes": ["cancelled", "failed"],
+      "executes": ["confirmed", "completed"],
       "facturiers": [
         { "code": "ENEO", "type": "electricite" }, { "code": "CAMWATER", "type": "eau" },
         { "code": "CANAL", "type": "television" }, { "code": "CAMTEL", "type": "internet" }

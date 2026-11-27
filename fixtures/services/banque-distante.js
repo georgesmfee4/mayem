@@ -85,7 +85,9 @@ export function banqueDistante({ cle = 'sbx_essai_fictive' } = {}) {
     const corps = requete.method === 'POST' ? await requete.json().catch(() => ({})) : {};
     let m;
     if ((m = chemin.match(/^accounts\/(\d+)\/transactions$/))) {
-      return json({ transactions: d.historique.slice(0, Math.min(50, Number(url.searchParams.get('limit') || 10))) });
+      // Comme le vrai bac à sable : les opérations de l'équipe, les plus récentes d'abord, avec leur état
+      const faites = [...operations.values()].reverse().map((op) => ({ id: op.id, type: op.type, from: op.from, to: op.to, amount: op.amount, status: op.status === 'completed' ? 'confirmed' : op.status }));
+      return json({ transactions: [...faites, ...d.historique].slice(0, Math.min(50, Number(url.searchParams.get('limit') || 10))) });
     }
     if ((m = chemin.match(/^accounts\/(\d+)$/))) {
       const compte = d.comptes[local(m[1])];
