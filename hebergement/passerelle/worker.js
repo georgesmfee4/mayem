@@ -29,7 +29,7 @@ export class Conversation extends DurableObject {
     const { profil } = donnees;
     this.tour ??= creerMiddleware({
       ctx: contexteEmbarque(), profil: profil.middleware, cle: this.env[profil.middleware.cle_env] || '',
-      langueParDefaut: profil.langue || 'fr', langues: donnees.langues, menu: profil.ussd?.menu || [],
+      langueParDefaut: profil.langue || 'fr', langues: donnees.langues, menu: profil.ussd?.menu || [], menuVoix: profil.ivr?.menu,
       // Cet objet est celui d'un seul numéro : langue, mots appris et conversation y sont rangés sans le numéro
       preferences: {
         lire: async () => (await stockage.get('langue')) || null, ecrire: async (_, code) => { await stockage.put('langue', code); },

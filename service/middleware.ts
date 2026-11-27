@@ -35,7 +35,7 @@ interface TourRecu {
   channel: string;
   phone: string;
   language: string | null;
-  input?: { type?: string; text?: string };
+  input?: { type?: string; text?: string | null };
   constraints?: { max_chars?: number; charset?: string };
 }
 
@@ -67,6 +67,8 @@ export interface OptionsMiddleware {
   // Langues prises en charge, chacune sous son propre nom (écran de choix)
   langues: Langue[];
   menu: { ref: string; demande: string }[];
+  // Menu du serveur vocal : phrases validées qui disent la touche (« Pour connaître votre solde, tapez 1. »)
+  menuVoix?: { ref: string; demande: string }[];
   preferences: Preferences;
   etats?: Memoire;
   noter: (ligne: LigneJournal) => void;
@@ -168,26 +170,38 @@ export function creerMiddleware(o: OptionsMiddleware) {
     return comprendre(texte, { lexiques: ctx.lexiques, carnet, termes: ctx.termes }).intention ? nationale : null;
   }
 
+  // Canaux en session avec un menu : l'USSD (écran de 182 signes) et le serveur vocal (texte lu, 400 signes, phrases
+  // « pour…, tapez 1 » au lieu d'une liste). Le SMS, sans session, tient en trois segments
+  const vocal = (tour: TourRecu) => tour.channel === 'ivr';
+  const appel = (tour: TourRecu) => tour.channel === 'ussd' || vocal(tour);
+  const canalDe = (tour: TourRecu) => (vocal(tour) ? 'voix' : tour.channel);
+  const LONGUEURS: Record<string, number> = { ussd: 182, ivr: 400, sms: 459 };
+  const longueur = (tour: TourRecu) => LONGUEURS[tour.channel] || tour.constraints?.max_chars || 2000;
+  const menuDe = (tour: TourRecu) => (vocal(tour) ? o.menuVoix || [] : o.menu);
+
   // L'accueil : les opérations que la banque du service propose, numérotées, rendues aussi comme choix (options).
-  // Aucun appel à la banque : l'écran doit venir dans le délai de l'USSD, même quand la banque est lente
-  function menu(etat: Etat, ctx: Contexte): { texte: string; options: string[] } {
+  // Aucun appel à la banque : l'écran doit venir dans le délai du canal, même quand la banque est lente
+  function menu(etat: Etat, ctx: Contexte, tour: TourRecu): { texte: string; options: string[] } {
     const langue = etat.session.langue;
     etat.accueil = true;
-    const options = o.menu.map((m) => ctx.reponses.rendre({ ref: m.ref }, langue, 'ussd').texte);
-    return { texte: [ctx.reponses.rendre({ ref: 'RF003' }, langue, 'ussd').texte, ...options.map((t, i) => `${i + 1}. ${t}`)].join('\n'), options };
+    const canal = canalDe(tour);
+    const lignes = menuDe(tour).map((m) => ctx.reponses.rendre({ ref: m.ref }, langue, canal).texte);
+    const accueil = ctx.reponses.rendre({ ref: 'RF003' }, langue, canal).texte;
+    if (vocal(tour)) return { texte: [accueil, ...lignes].join('\n'), options: [] };
+    return { texte: [accueil, ...lignes.map((t, i) => `${i + 1}. ${t}`)].join('\n'), options: lignes };
   }
 
-  // Un appel USSD qui commence : le choix de la langue pour un numéro jamais vu dont la passerelle ne dit pas la langue ;
-  // l'opération en attente s'il y en a une (commencée sur un autre canal) ; sinon le menu
-  async function debutUssd(etat: Etat, ctx: Contexte, tour: TourRecu, canalAvant: string) {
+  // Un appel qui commence (USSD, serveur vocal) : le choix de la langue pour un numéro jamais vu sur l'USSD ;
+  // l'opération en attente si elle a été commencée sur un autre canal ; sinon le menu
+  async function debutAppel(etat: Etat, ctx: Contexte, tour: TourRecu, canalAvant: string) {
     const s = etat.session;
-    if (!tour.language && !etat.decidee && !(await o.preferences.lire(tour.phone))) {
+    if (!vocal(tour) && !tour.language && !etat.decidee && !(await o.preferences.lire(tour.phone))) {
       etat.choix = true;
       return corps(s, ecran(ecranDeChoix(ctx.reponses, o.langues, null), tour, 182), 'question');
     }
-    // Un nouvel appel USSD après un appel USSD interrompu : nouvelle session, et l'opération laissée en attente est
-    // annulée à la banque. Seule une opération commencée sur un autre canal se poursuit ici
-    if (s.brouillon && canalAvant === 'ussd') {
+    // Un nouvel appel après un appel interrompu sur le même canal : nouvelle session, et l'opération laissée en
+    // attente est annulée à la banque. Seule une opération commencée sur un autre canal se poursuit ici
+    if (s.brouillon && canalAvant === canalDe(tour)) {
       const tx = s.brouillon.transaction;
       Object.assign(s, { attente: null, brouillon: null, candidats: [], essais: 0, derniere: [] });
       etat.carnet = undefined;
@@ -195,10 +209,9 @@ export function creerMiddleware(o: OptionsMiddleware) {
     }
     if (s.attente) {
       const tx = s.brouillon?.transaction;
-      return corps(s, ecran(s.derniere.map((m) => ctx.reponses.rendre(m, s.langue, 'ussd').texte).join('\n'), tour, 182), 'question', { tx: tx ? { id: tx, etat: 'attente' } : null });
+      return corps(s, ecran(s.derniere.map((m) => ctx.reponses.rendre(m, s.langue, canalDe(tour)).texte).join('\n'), tour, longueur(tour)), 'question', { tx: tx ? { id: tx, etat: 'attente' } : null });
     }
-    const accueil = menu(etat, ctx);
-    return corps(s, ecran(accueil.texte, tour, 182), 'inconnue', { options: accueil.options.map((t) => ecran(t, tour, 182)) });
+    return versAccueil(etat, ctx, tour, [], 'inconnue', true);
   }
 
   // La réponse à l'écran de choix : le numéro ou le nom d'une langue la choisit ; une phrase le referme et sera comprise
@@ -209,13 +222,12 @@ export function creerMiddleware(o: OptionsMiddleware) {
     etat.decidee = true;
     etat.session.langue = code;
     await o.preferences.ecrire(tour.phone, code);
-    const accueil = menu(etat, ctx);
-    return corps(etat.session, ecran(accueil.texte, tour, 182), 'langue', { options: accueil.options.map((t) => ecran(t, tour, 182)) });
+    return versAccueil(etat, ctx, tour, [], 'langue', true);
   }
 
   async function comprendreEtRepondre(etat: Etat, ctx: Contexte, tour: TourRecu, texte: string, langueDebut: string) {
     const s = etat.session;
-    const ussd = tour.channel === 'ussd';
+    const enAppel = appel(tour);
     const avant = s.brouillon?.intention;
     const appris = JSON.stringify(s.habitudes || []);
     let t: Tour;
@@ -223,21 +235,21 @@ export function creerMiddleware(o: OptionsMiddleware) {
       t = await traiter(ctx, s, texte);
     } catch {
       // Banque injoignable avant même de comprendre (carnet) : une réponse valide, rien n'est fait, et on le dit
-      if (ussd) return versAccueil(etat, ctx, tour, [ctx.reponses.rendre({ ref: 'RF140' }, s.langue, 'ussd').texte], 'inconnue');
-      return corps(s, ctx.reponses.rendre({ ref: 'RF064' }, s.langue, tour.channel).texte, 'inconnue', { fin: ussd });
+      if (enAppel) return versAccueil(etat, ctx, tour, [ctx.reponses.rendre({ ref: 'RF140' }, s.langue, canalDe(tour)).texte], 'inconnue');
+      return corps(s, ecran(ctx.reponses.rendre({ ref: 'RF064' }, s.langue, canalDe(tour)).texte, tour, longueur(tour)), 'inconnue');
     }
     if (s.langue !== langueDebut) { etat.decidee = true; await o.preferences.ecrire(tour.phone, s.langue); }
     // Sans numéro, personne à qui rattacher un mot appris : il ne survit pas au tour
     if (!numeroValable(tour.phone)) s.habitudes = [];
     else if (JSON.stringify(s.habitudes || []) !== appris) await o.preferences.ecrireHabitudes?.(tour.phone, s.habitudes || []);
     const j = t.journal;
-    const reponse = ecran(t.texte, tour, ussd ? 182 : 2000);
+    const reponse = ecran(t.texte, tour, longueur(tour));
     const operation = avant || s.brouillon?.intention || (ARGENT.has(j.intention || '') ? j.intention || undefined : undefined);
-    const fin = ussd && (j.statut === 'executee' || j.intention === 'terminer' || (j.statut === 'annulee' && !/sans suite/.test(j.validation)));
+    const fin = enAppel && (j.statut === 'executee' || j.intention === 'terminer' || (j.statut === 'annulee' && !/sans suite/.test(j.validation)));
     o.noter({ ...j, requete: texte, reponse });
-    // Sur l'USSD, une panne ou une demande sans suite ramène à l'accueil : les opérations de la banque, numérotées
-    if (ussd && !s.attente && (j.statut === 'erreur' || t.rendus.some((x) => x.ref === 'RF110'))) {
-      const garde = j.statut === 'erreur' ? [ctx.reponses.rendre({ ref: 'RF140' }, s.langue, 'ussd').texte]
+    // En appel, une panne ou une demande sans suite ramène à l'accueil : les opérations de la banque
+    if (enAppel && !s.attente && (j.statut === 'erreur' || t.rendus.some((x) => x.ref === 'RF110'))) {
+      const garde = j.statut === 'erreur' ? [ctx.reponses.rendre({ ref: 'RF140' }, s.langue, canalDe(tour)).texte]
         : t.rendus.filter((x) => x.ref !== 'RF110').map((x) => x.texte);
       return versAccueil(etat, ctx, tour, garde, cleIntention(t, operation));
     }
@@ -247,32 +259,34 @@ export function creerMiddleware(o: OptionsMiddleware) {
     });
   }
 
-  function versAccueil(etat: Etat, ctx: Contexte, tour: TourRecu, avant: string[], cle: string) {
-    const accueil = menu(etat, ctx);
-    const lignes = accueil.texte.split('\n').slice(1);
-    return corps(etat.session, ecran([...avant, ...lignes].join('\n'), tour, 182), cle, { options: accueil.options.map((t) => ecran(t, tour, 182)) });
+  function versAccueil(etat: Etat, ctx: Contexte, tour: TourRecu, avant: string[], cle: string, salutation = false) {
+    const accueil = menu(etat, ctx, tour);
+    const lignes = salutation ? accueil.texte.split('\n') : accueil.texte.split('\n').slice(1);
+    return corps(etat.session, ecran([...avant, ...lignes].join('\n'), tour, longueur(tour)), cle, { options: accueil.options.map((t) => ecran(t, tour, longueur(tour))) });
   }
 
   async function repondre(etat: Etat, tour: TourRecu) {
     const s = etat.session;
     const canalAvant = s.canal;
-    s.canal = tour.channel;
+    s.canal = canalDe(tour);
     etat.vu = Date.now();
     const langueDebut = s.langue;
     langueRecue(etat, tour.language ?? null);
     const brute = banqueApi({ profil: p.banque, cle: o.cle, trace: tour.trace_id, telephone: tour.phone, appeler: o.appeler });
     const ctx: Contexte = { ...o.ctx, banque: { ...brute, carnet: async () => (etat.carnet ??= await brute.carnet()) } };
-    const ussd = tour.channel === 'ussd';
     let texte = (tour.input?.text || '').trim();
-    // Le code court lui-même (« *123# ») ouvre la session, comme une saisie vide
-    if (ussd && (!texte || /^\*[\d*]+#$/.test(texte))) return debutUssd(etat, ctx, tour, canalAvant);
+    // La parole n'est pas reconnue ici (aucun service tiers, aucun modèle de voix de la langue) : on le dit, et le
+    // menu propose les touches du clavier
+    if (tour.input?.type === 'audio') return versAccueil(etat, ctx, tour, [ctx.reponses.rendre({ ref: 'RF056' }, s.langue, canalDe(tour)).texte], 'question');
+    // Le code court (« *123# ») ou l'appel qui décroche (touche vide) ouvre la session
+    if (appel(tour) && (!texte || /^\*[\d*]+#$/.test(texte))) return debutAppel(etat, ctx, tour, canalAvant);
     if (etat.choix) {
       const choisie = await choixDeLangue(etat, ctx, tour, texte);
       if (choisie) return choisie;
     }
     // La langue se lit dans ce que la personne a tapé, jamais dans la demande interne d'une ligne du menu
     await reconnaitre(etat, ctx, texte);
-    if (ussd && etat.accueil && !s.attente && /^\d$/.test(texte)) texte = o.menu[Number(texte) - 1]?.demande || texte;
+    if (appel(tour) && etat.accueil && !s.attente && /^\d$/.test(texte)) texte = menuDe(tour)[Number(texte) - 1]?.demande || texte;
     etat.accueil = false;
     return comprendreEtRepondre(etat, ctx, tour, texte, langueDebut);
   }

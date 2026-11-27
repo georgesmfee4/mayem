@@ -4,7 +4,7 @@
   "langue": "bum",
   "middleware": {
     "cle_env": "MAYEM_CLE_BANQUE",
-    "declaration": { "chemin": "sandbox/endpoint", "canaux": ["ussd", "mobile", "web"] },
+    "declaration": { "chemin": "sandbox/endpoint", "canaux": ["ussd", "mobile", "web", "sms", "atm", "ivr"] },
     "devise": "XAF",
     "langues": { "fr": "fr", "bum": "bum" },
     "intentions": {
@@ -84,6 +84,11 @@
     }
   },
   "assistant": { "origines": ["https://safinum.cm", "https://www.safinum.cm"] },
+  "ivr": { "menu": [
+    { "ref": "V01", "demande": "Quel est mon solde ?" }, { "ref": "V02", "demande": "Je veux envoyer de l'argent" },
+    { "ref": "V03", "demande": "Mes dernières opérations" }, { "ref": "V04", "demande": "Je veux acheter du crédit" },
+    { "ref": "V05", "demande": "Je veux payer une facture" }
+  ] },
   "ussd": {
     "code": "*123#",
     "menu": [

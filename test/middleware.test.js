@@ -21,6 +21,8 @@ const CONTRAINTES = {
   ussd: { max_chars: 182, charset: 'gsm7', mode: 'menu', timeout_ms: 3000 },
   mobile: { max_chars: 1000, charset: 'utf8', mode: 'free', timeout_ms: 10000 },
   web: { max_chars: 2000, charset: 'utf8', mode: 'free', timeout_ms: 10000 },
+  sms: { max_chars: 459, charset: 'gsm7', mode: 'free', timeout_ms: 10000 },
+  ivr: { max_chars: 400, charset: 'utf8', mode: 'voice', timeout_ms: 8000 },
 };
 
 function conforme(r, contraintes) {
@@ -45,11 +47,11 @@ function monter({ appeler } = {}) {
   const passerelle = creerPasserelle({ ctx, pack, profil, appeler: versBanque, cleBanque: CLE });
   let n = 0;
   // Un tour de la passerelle des canaux : un nouvel identifiant à chaque tour, comme la leur
-  async function tour(texte, { canal = 'web', langue = 'fr', telephone = '237690000001' } = {}) {
+  async function tour(texte, { canal = 'web', langue = 'fr', telephone = '237690000001', type } = {}) {
     const trace = `trace-${++n}`;
     const corps = {
       trace_id: trace, team_id: 'mayem', channel: canal, session_id: `session-${canal}`, phone: telephone, language: langue,
-      input: { type: canal === 'ussd' ? 'menu' : 'text', text: texte, ussd_text: texte }, constraints: CONTRAINTES[canal],
+      input: { type: type || (canal === 'ussd' ? 'menu' : 'text'), text: texte, ussd_text: texte }, constraints: CONTRAINTES[canal],
       bank_api: { base_url: 'https://ailleurs.example/api/v1' },
     };
     const reponse = await passerelle.traiter(new Request('http://mayem.test/v1/middleware', { method: 'POST', body: JSON.stringify(corps) }));
@@ -565,4 +567,34 @@ test('USSD : un nouvel appel après un appel interrompu repart de l\'accueil, et
   assert.equal(banque.operations.get(recap.transaction.id).status, 'cancelled');
   const flou = await tour('euh quoi', { canal: 'ussd' });
   assert.match(flou.response.text, /\n1\. [\s\S]*\n7\. /, 'une demande sans suite ramène aux choix de la banque');
+});
+
+test('SMS : sans session, le contexte suit le numéro ; trois segments au plus, alphabet GSM-7', async () => {
+  const { tour } = monter();
+  const recap = await tour('Envoie 5 000 à Pierre', { canal: 'sms' });
+  assert.equal(recap.transaction.status, 'pending');
+  assert.ok(septets(recap.response.text) <= 459);
+  assert.equal((await tour('oui', { canal: 'sms' })).transaction.status, 'completed');
+});
+
+test('serveur vocal : l\'appel décroche sur le menu dit, une touche choisit, la parole renvoie aux touches', async () => {
+  const { tour } = monter();
+  const accueil = await tour('', { canal: 'ivr', type: 'dtmf' });
+  assert.match(accueil.response.text, /tapez 1[\s\S]*tapez 5/);
+  assert.doesNotMatch(accueil.response.text, /^\d\. /m, 'pas de liste numérotée à lire');
+  assert.equal((await tour('1', { canal: 'ivr', type: 'dtmf' })).interpretation.intent, 'BALANCE_INQUIRY');
+  const parole = await tour(null, { canal: 'ivr', type: 'audio' });
+  assert.equal(parole.interpretation.intent, 'CLARIFICATION_NEEDED');
+  assert.match(parole.response.text, /tapez 1/);
+});
+
+test('guichet : écran d\'application à traduire (atm), toutes les clés, place des touches respectée', async () => {
+  const { ctx } = monter();
+  const passerelle = creerPasserelle({ ctx, pack, profil, appeler: async () => { throw new Error('aucun appel bancaire'); }, cleBanque: CLE });
+  const strings = { 'atm.menu.withdraw': { text: 'Retrait', max_chars: 18 }, 'atm.cancel': { text: 'Annuler', max_chars: 18 }, 'atm.amount': { text: 'Autre montant', max_chars: 18 } };
+  const r = await (await passerelle.traiter(new Request('http://mayem.test/v1/middleware', { method: 'POST',
+    body: JSON.stringify({ trace_id: 't', team_id: 'mayem', channel: 'atm', type: 'ui_translation', screen: 'atm_menu', phone: '237692007000', language: 'bum', strings }) }))).json();
+  assert.equal(r.language, 'bum');
+  assert.deepEqual(Object.keys(r.strings).sort(), Object.keys(strings).sort());
+  for (const [cle, texte] of Object.entries(r.strings)) assert.ok([...texte].length <= 18, cle);
 });
