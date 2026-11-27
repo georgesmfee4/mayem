@@ -236,6 +236,10 @@ export function plusProche(normal: string, lexiques: Lexique[], ignores: Set<str
   // seule la façon de demander rapproche (« Frais jé ? » ne garde que « jé », un mot seul, qui ne décide pas)
   const sansCase = new Set([...ignores, CASE_TERME]);
   const avecCase = remplacee.includes(CASE_TERME) ? motsDe(remplacee, sansCase) : null;
+  // Une demande d'un seul mot (« retrait ») n'a pas de façon de demander à comparer : ce qu'elle veut dire est
+  // l'affaire du vocabulaire validé, pas d'une ressemblance avec « Frais retrait »
+  // Les noms et les montants comptent : « lôm Pierre 3 000 F » dit plus qu'un mot
+  if (motsDe(normal, new Set()).size + (/\d/.test(normal) ? 1 : 0) < 2) return null;
   for (const lexique of lexiques) {
     const poids = poidsDes(lexique);
     const masse = (mots: Set<string>) => [...mots].reduce((t, m) => t + (poids.get(m) ?? Math.log(2)), 0);

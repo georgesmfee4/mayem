@@ -38,7 +38,8 @@ export function banqueDistante({ cle = 'sbx_essai_fictive' } = {}) {
   let numero = 0;
 
   const json = (corps, statut = 200) => new Response(JSON.stringify(corps), { status: statut, headers: { 'content-type': 'application/json' } });
-  const refus = (code, statut, extra = {}) => json({ error: { code, message: code, ...extra } }, statut);
+  // Le format d'erreur du vrai bac à sable : le code en texte, et un message
+  const refus = (code, statut, extra = {}) => json({ error: code, message: code, ...extra }, statut);
 
   function verifier(type, from, to, amount) {
     if (!Number.isInteger(amount) || amount <= 0) return refus('INVALID_AMOUNT', 422);
@@ -53,7 +54,7 @@ export function banqueDistante({ cle = 'sbx_essai_fictive' } = {}) {
     return null;
   }
 
-  const vue = (op) => ({ id: op.id, status: op.status, type: op.type, from: op.from, to: op.to, amount: op.amount, fee: op.fee, total: op.total });
+  const vue = (op) => ({ id: op.id, status: op.status, type: op.type, from: op.from, to: op.to, biller: op.biller, amount: op.amount, fee: op.fee, total: op.total });
 
   function operation(id, action, corps, trace) {
     const op = operations.get(id);
@@ -94,6 +95,9 @@ export function banqueDistante({ cle = 'sbx_essai_fictive' } = {}) {
       const q = (url.searchParams.get('q') || '').toLowerCase();
       return json({ beneficiaries: d.beneficiaires.filter((b) => !q || b.name.toLowerCase().includes(q) || local(b.phone) === local(q)) });
     }
+    if (chemin === 'billers') {
+      return json({ billers: [{ code: 'ENEO', name: 'Électricité' }, { code: 'CAMWATER', name: 'Eau' }, { code: 'CANAL', name: 'Télévision' }, { code: 'CAMTEL', name: 'Internet' }] });
+    }
     if (chemin === 'fees') {
       const amount = Number(url.searchParams.get('amount'));
       if (!Number.isInteger(amount) || amount <= 0) return refus('INVALID_AMOUNT', 422);
@@ -101,10 +105,11 @@ export function banqueDistante({ cle = 'sbx_essai_fictive' } = {}) {
       return json({ type, amount, fee: fraisDe(type, amount), total: amount + fraisDe(type, amount) });
     }
     if (chemin === 'transactions' && requete.method === 'POST') {
-      const { type, from, to, amount } = corps;
+      const { type, from, to, amount, biller } = corps;
+      if (type === 'bill' && !['ENEO', 'CAMWATER', 'CANAL', 'CAMTEL'].includes(biller)) return refus('UNKNOWN_BILLER', 404);
       const probleme = verifier(type, from, to, amount);
       if (probleme) return probleme;
-      const op = { id: `TRX-${String(++numero).padStart(4, '0')}`, status: 'pending', type, from, to, amount, fee: fraisDe(type, amount), total: amount + fraisDe(type, amount), creeeAvec: trace };
+      const op = { id: `TRX-${String(++numero).padStart(4, '0')}`, status: 'pending', type, from, to, biller, amount, fee: fraisDe(type, amount), total: amount + fraisDe(type, amount), creeeAvec: trace };
       operations.set(op.id, op);
       return json(vue(op), 201);
     }

@@ -74,7 +74,7 @@ export interface OptionsMiddleware {
 }
 
 const DUREE_SESSION = 5 * 60_000;
-const ARGENT = new Set(['transfert', 'credit', 'facture']);
+const ARGENT = new Set(['transfert', 'credit', 'facture', 'retrait']);
 const json = (corps: unknown) => new Response(JSON.stringify(corps), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
 function lireTour(brut: string): TourRecu | null {
@@ -123,8 +123,8 @@ export function creerMiddleware(o: OptionsMiddleware) {
     ajuster(tour.constraints?.charset === 'gsm7' ? versGsm7(texte, p.garder_accents ? new Map() : o.ctx.gsm7, o.ctx.gsm7Gardes) : texte, tour.constraints?.max_chars || defaut);
 
   // Corps de réponse au contrat du profil
-  const corps = (s: Session, texte: string, cle: string, extra: { fin?: boolean; parametres?: Record<string, unknown>; tx?: Transaction | null } = {}) => ({
-    response: { text: texte, end_session: extra.fin || false, options: [] },
+  const corps = (s: Session, texte: string, cle: string, extra: { fin?: boolean; parametres?: Record<string, unknown>; tx?: Transaction | null; options?: string[] } = {}) => ({
+    response: { text: texte, end_session: extra.fin || false, options: extra.options || [] },
     // Une intention du noyau que le profil ne nomme pas (« dépôt » compris, que le service ne propose pas) reste
     // dans la liste du service : celle de l'inconnue
     interpretation: { intent: p.intentions[cle] || p.intentions.inconnue || cle, parameters: extra.parametres || {}, language: versService[s.langue] || s.langue },
@@ -168,12 +168,13 @@ export function creerMiddleware(o: OptionsMiddleware) {
     return comprendre(texte, { lexiques: ctx.lexiques, carnet, termes: ctx.termes }).intention ? nationale : null;
   }
 
-  async function menu(etat: Etat, ctx: Contexte): Promise<string> {
+  // L'accueil : les opérations que la banque du service propose, numérotées, rendues aussi comme choix (options).
+  // Aucun appel à la banque : l'écran doit venir dans le délai de l'USSD, même quand la banque est lente
+  function menu(etat: Etat, ctx: Contexte): { texte: string; options: string[] } {
     const langue = etat.session.langue;
     etat.accueil = true;
-    const client = await ctx.banque.client();
-    return [ctx.reponses.rendre({ ref: 'RF001', valeurs: { name: client.prenom } }, langue, 'ussd').texte,
-      ...o.menu.map((m, i) => ctx.reponses.rendre({ ref: m.ref, prefixe: `${i + 1}. ` }, langue, 'ussd').texte)].join('\n');
+    const options = o.menu.map((m) => ctx.reponses.rendre({ ref: m.ref }, langue, 'ussd').texte);
+    return { texte: [ctx.reponses.rendre({ ref: 'RF003' }, langue, 'ussd').texte, ...options.map((t, i) => `${i + 1}. ${t}`)].join('\n'), options };
   }
 
   // Un appel USSD qui commence : le choix de la langue pour un numéro jamais vu dont la passerelle ne dit pas la langue ;
@@ -188,8 +189,8 @@ export function creerMiddleware(o: OptionsMiddleware) {
       const tx = s.brouillon?.transaction;
       return corps(s, ecran(s.derniere.map((m) => ctx.reponses.rendre(m, s.langue, 'ussd').texte).join('\n'), tour, 182), 'question', { tx: tx ? { id: tx, etat: 'attente' } : null });
     }
-    const menuOuPanne = await menu(etat, ctx).catch(() => ctx.reponses.rendre({ ref: 'RF064' }, s.langue, 'ussd').texte);
-    return corps(s, ecran(menuOuPanne, tour, 182), 'inconnue');
+    const accueil = menu(etat, ctx);
+    return corps(s, ecran(accueil.texte, tour, 182), 'inconnue', { options: accueil.options });
   }
 
   // La réponse à l'écran de choix : le numéro ou le nom d'une langue la choisit ; une phrase le referme et sera comprise
@@ -200,8 +201,8 @@ export function creerMiddleware(o: OptionsMiddleware) {
     etat.decidee = true;
     etat.session.langue = code;
     await o.preferences.ecrire(tour.phone, code);
-    const menuOuPanne = await menu(etat, ctx).catch(() => ctx.reponses.rendre({ ref: 'RF064' }, code, 'ussd').texte);
-    return corps(etat.session, ecran(menuOuPanne, tour, 182), 'langue');
+    const accueil = menu(etat, ctx);
+    return corps(etat.session, ecran(accueil.texte, tour, 182), 'langue', { options: accueil.options });
   }
 
   async function comprendreEtRepondre(etat: Etat, ctx: Contexte, tour: TourRecu, texte: string, langueDebut: string) {
@@ -241,7 +242,8 @@ export function creerMiddleware(o: OptionsMiddleware) {
     const ctx: Contexte = { ...o.ctx, banque: { ...brute, carnet: async () => (etat.carnet ??= await brute.carnet()) } };
     const ussd = tour.channel === 'ussd';
     let texte = (tour.input?.text || '').trim();
-    if (ussd && !texte) return debutUssd(etat, ctx, tour);
+    // Le code court lui-même (« *123# ») ouvre la session, comme une saisie vide
+    if (ussd && (!texte || /^\*[\d*]+#$/.test(texte))) return debutUssd(etat, ctx, tour);
     if (etat.choix) {
       const choisie = await choixDeLangue(etat, ctx, tour, texte);
       if (choisie) return choisie;

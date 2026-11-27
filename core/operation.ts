@@ -3,7 +3,7 @@
 // le destinataire (numéro ou facture). Ni le canal, ni la langue, ni l'heure, ni la façon de le dire n'y
 // entrent : une même demande faite sur trois canaux donne trois fois la même empreinte.
 
-export type Intention = 'transfert' | 'credit' | 'facture';
+export type Intention = 'transfert' | 'credit' | 'facture' | 'retrait';
 
 export interface Operation {
   intention: Intention;

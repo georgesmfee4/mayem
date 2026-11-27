@@ -19,7 +19,7 @@ import { date, montant, pourcentage, telephone, type Morceau, type Rendu, type R
 import { ligneJournal, type LigneJournal, type Statut } from './journal.ts';
 
 type Attente = 'montant' | 'beneficiaire' | 'choix_contact' | 'confirmation' | 'type_facture' | 'correction';
-type IntentionArgent = 'transfert' | 'credit' | 'facture';
+type IntentionArgent = 'transfert' | 'credit' | 'facture' | 'retrait';
 
 interface Brouillon {
   intention: IntentionArgent;
@@ -29,6 +29,8 @@ interface Brouillon {
   type?: TypeEnvoi;
   facture?: string;
   typeFacture?: string;
+  // Codes des facturiers proposés en liste, pour une réponse par son numéro
+  facturiers?: string[];
   frais?: number;
   // L'opération que la banque garde en attente depuis le récapitulatif
   transaction?: string;
@@ -89,7 +91,7 @@ interface Decision {
   transaction?: Transaction;
 }
 
-const ARGENT = new Set(['transfert', 'credit', 'facture']);
+const ARGENT = new Set(['transfert', 'credit', 'facture', 'retrait']);
 // Intentions qu'un mot appris peut porter, et le libellé validé du menu qui les dit. Jamais « oui » ni une
 // correction : confirmer reste l'affaire du vocabulaire validé
 const APPRENABLES: Record<string, string> = { solde: 'U01', transfert: 'U02', historique: 'U03', credit: 'U04', facture: 'U05', frais: 'U06' };
@@ -167,7 +169,11 @@ async function completer(ctx: Contexte, s: Session, b: Brouillon, c: Comprehensi
   }
   if (c.facture) b.facture = c.facture;
   if (c.typeFacture) b.typeFacture = c.typeFacture;
-  if (s.attente === 'type_facture' && c.touche) b.typeFacture = ctx.typesFacture[Number(c.touche) - 1]?.type;
+  if (s.attente === 'type_facture' && b.facturiers) {
+    // Facturiers de la banque : la réponse donne son numéro dans la liste, ou son nom
+    const nomme = b.facturiers.find((code) => normaliser(texte).split(' ').includes(normaliser(code)));
+    b.facture = c.touche ? b.facturiers[Number(c.touche) - 1] || b.facture : nomme || b.facture;
+  } else if (s.attente === 'type_facture' && c.touche) b.typeFacture = ctx.typesFacture[Number(c.touche) - 1]?.type;
   return annonces;
 }
 
@@ -270,7 +276,49 @@ async function avancerCredit(ctx: Contexte, s: Session, b: Brouillon): Promise<D
   };
 }
 
+// Une banque qui encaisse par facturier et montant : le facturier (choisi dans sa liste, ou reconnu au genre de
+// facture dit), puis le montant, puis le récapitulatif avec les frais et le total de la banque
+async function avancerFacturier(ctx: Contexte, s: Session, b: Brouillon): Promise<Decision> {
+  const liste = await ctx.banque.facturiers!();
+  if (!b.facture && b.typeFacture) b.facture = liste.find((f) => f.type === b.typeFacture)?.code;
+  if (!b.facture) {
+    s.attente = 'type_facture';
+    b.facturiers = liste.map((f) => f.code);
+    // Les noms des facturiers sont des noms propres : ils ne se traduisent pas
+    return question([r('RF090'), ...liste.map((f, i): Morceau => ({ fait: `${i + 1}. ${f.code}` }))], 'facturier demandé');
+  }
+  if (b.montant === undefined) { s.attente = 'montant'; return question([r('U18')], 'montant de la facture demandé'); }
+  const parametres = { facture: b.facture, montant: b.montant };
+  const p = await preparer(ctx, b, { intention: 'facture', montant: b.montant, facture: b.facture });
+  if (!p.ok) return refuser(ctx, s, p.refus, b, parametres);
+  s.attente = 'confirmation';
+  return {
+    morceaux: [r('RF092', { ref: b.facture, amount: montant(b.montant) }), r('RF133', { amount: montant(p.frais) }), r('RF134', { amount: montant(p.total) }), ...confirmer(s)],
+    statut: 'en_attente_confirmation', validation: 'récapitulatif présenté, confirmation demandée',
+    operation: { intention: 'facture', montant: b.montant, facture: b.facture }, parametres: { ...parametres, frais: p.frais, total: p.total },
+    transaction: enAttente(b, p.id),
+  };
+}
+
+// Un retrait : le montant, puis le récapitulatif (montant, frais et total de la banque), confirmé au tour suivant
+async function avancerRetrait(ctx: Contexte, s: Session, b: Brouillon): Promise<Decision> {
+  if (b.montant === undefined) { s.attente = 'montant'; return question([r('U18')], 'montant du retrait demandé'); }
+  const parametres = { montant: b.montant };
+  const p = await preparer(ctx, b, { intention: 'retrait', montant: b.montant });
+  if (!p.ok) return refuser(ctx, s, p.refus, b, parametres);
+  s.attente = 'confirmation';
+  // Tant que la phrase n'a pas de traduction validée : « Retrait » et « Montant », deux lignes validées
+  const annonce: Morceau = { ...r('RF138', { amount: montant(b.montant) }), repli: [r('G03'), r('RF131', { amount: montant(b.montant) })] };
+  return {
+    morceaux: [annonce, r('RF133', { amount: montant(p.frais) }), r('RF134', { amount: montant(p.total) }), ...confirmer(s)],
+    statut: 'en_attente_confirmation', validation: 'récapitulatif présenté, confirmation demandée',
+    operation: { intention: 'retrait', montant: b.montant }, parametres: { ...parametres, frais: p.frais, total: p.total },
+    transaction: enAttente(b, p.id),
+  };
+}
+
 async function avancerFacture(ctx: Contexte, s: Session, b: Brouillon): Promise<Decision> {
+  if (ctx.banque.facturiers) return avancerFacturier(ctx, s, b);
   const factures = await ctx.banque.factures();
   const facture = b.facture ? factures.find((f) => f.numero === b.facture)
     : b.typeFacture ? factures.find((f) => f.type === b.typeFacture && !f.payee) : undefined;
@@ -295,7 +343,7 @@ async function avancerFacture(ctx: Contexte, s: Session, b: Brouillon): Promise<
   };
 }
 
-const AVANCER = { transfert: avancerTransfert, credit: avancerCredit, facture: avancerFacture };
+const AVANCER = { transfert: avancerTransfert, credit: avancerCredit, facture: avancerFacture, retrait: avancerRetrait };
 
 // Service relayé : l'opération complète part au service, qui récapitule, fait confirmer et exécute avec ses écrans
 function pret(s: Session, operation: Operation, parametres: Record<string, unknown>): Decision {
@@ -344,6 +392,7 @@ async function executer(ctx: Contexte, s: Session): Promise<Decision> {
   if (!resultat.ok) return { ...(await refuser(ctx, s, resultat.refus, b, parametres)), operation };
   const fin = r('RF035', { amount: montant(resultat.solde) });
   const morceaux = b.intention === 'transfert' ? [transfertFait(b, resultat.reference), fin]
+    : b.intention === 'retrait' ? [r('RF139', { amount: montant(b.montant!), fee: montant(b.frais ?? 0), amount_2: montant(resultat.solde) })]
     : b.intention === 'credit' ? [r('RF082', { amount: montant(b.montant!), phone: telephone(b.telephone!) }), fin]
       : [r('RF093', { amount: montant(b.montant!), ref: resultat.reference }), fin];
   oublier(s);

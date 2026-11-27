@@ -188,7 +188,10 @@ test('parcours multicanal : commencé dans l\'application, retrouvé à l\'appel
 test('USSD : le menu à l\'appel, une touche du menu devient la demande', async () => {
   const { tour } = monter();
   const accueil = await tour('', { canal: 'ussd', telephone: '237690000001' });
-  assert.match(accueil.response.text, /Awa[\s\S]*\n1\. /);
+  assert.match(accueil.response.text, /\n1\. [\s\S]*\n7\. /);
+  assert.equal(accueil.response.options.length, 7, 'les mêmes choix, rendus comme options');
+  assert.equal(accueil.appels.length, 0, 'l\'accueil ne dépend pas de la banque');
+  assert.match((await tour('*123#', { canal: 'ussd' })).response.text, /\n7\. /, 'le code court ouvre la session');
   const solde = await tour('1', { canal: 'ussd' });
   assert.equal(solde.interpretation.intent, 'BALANCE_INQUIRY');
   assert.match(solde.response.text, /85 000 FCFA/);
@@ -512,4 +515,42 @@ test('écran d\'application reconnu à ses textes : avant confirmation « Total 
   const r = await ecran(avecEcrans, { voir: { text: 'Tout voir', max_chars: 20 }, onglet: { text: 'Historique', max_chars: 12 } });
   assert.equal(r.voir, signee);
   assert.equal(r.onglet, 'Historique', 'trop long pour la place : le français');
+});
+
+test('retrait : une vraie opération de la banque (withdrawal), récapitulatif avec ses frais, confirmée au tour suivant, déclarée TRANSFER', async () => {
+  const { tour } = monter();
+  const q = await tour('retrait');
+  assert.equal(q.interpretation.intent, 'CLARIFICATION_NEEDED', 'le montant manque');
+  const recap = await tour('10000');
+  assert.equal(recap.interpretation.intent, 'TRANSFER');
+  assert.equal(recap.transaction.status, 'pending');
+  assert.ok(appelle(recap, 'POST', 'transactions'));
+  assert.match(recap.response.text, /10 000 FCFA[\s\S]*150 FCFA[\s\S]*10 150 FCFA/);
+  const fait = await tour('oui');
+  assert.equal(fait.transaction.status, 'completed');
+  assert.ok(appelle(fait, 'POST', /^transactions\/[\w-]+\/confirm$/));
+  assert.match(fait.response.text, /Retrait de 10 000 FCFA effectué/);
+});
+
+test('facture : facturiers de la banque (GET billers), choix par numéro, montant, frais de la banque, puis confirmation', async () => {
+  const { tour, banque } = monter();
+  const liste = await tour('je veux payer une facture');
+  assert.ok(appelle(liste, 'GET', 'billers'));
+  assert.match(liste.response.text, /1\. ENEO[\s\S]*2\. CAMWATER/);
+  assert.match((await tour('1')).response.text, /Entrez le montant/);
+  const recap = await tour('15000');
+  assert.equal(recap.interpretation.intent, 'BILL_PAYMENT');
+  assert.match(recap.response.text, /ENEO[\s\S]*15 000 FCFA[\s\S]*100 FCFA[\s\S]*15 100 FCFA/);
+  assert.equal([...banque.operations.values()].at(-1).biller, 'ENEO');
+  assert.equal((await tour('oui')).transaction.status, 'completed');
+  const courant = monter();
+  await courant.tour('payer ma facture d\'électricité');
+  assert.match((await courant.tour('5000')).response.text, /ENEO/, 'le genre de facture dit trouve son facturier');
+});
+
+test('un refus de la banque au format du bac à sable (error en texte) est un refus expliqué, jamais une panne', async () => {
+  const { tour } = monter();
+  const r = await tour('Envoie 400 000 à Pierre');
+  assert.doesNotMatch(r.response.text, /ne répond pas/);
+  assert.match(r.response.text, /insuffisant/);
 });

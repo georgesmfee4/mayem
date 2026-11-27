@@ -18,7 +18,10 @@ export type Resultat = { ok: true; reference: string; solde: number } | { ok: fa
 export type Demande =
   | { intention: 'transfert'; montant: number; telephone: string; nom: string; type: TypeEnvoi }
   | { intention: 'credit'; montant: number; telephone: string }
-  | { intention: 'facture'; montant: number; facture: string };
+  | { intention: 'facture'; montant: number; facture: string }
+  | { intention: 'retrait'; montant: number };
+// Un facturier de la banque (son code, un nom propre qui ne se traduit pas) et le genre de facture qu'il encaisse
+export interface Facturier { code: string; type: string }
 // Une opération préparée : la banque la garde en attente, sans rien débiter, jusqu'à sa confirmation ou son annulation
 export type Preparation = { ok: true; id: string; frais: number; total: number } | { ok: false; refus: Refus };
 
@@ -33,6 +36,8 @@ export interface Banque {
   frais(montant: number, type: TypeEnvoi): Promise<number>;
   plafond(): Promise<number>;
   factures(): Promise<Facture[]>;
+  // Une banque qui encaisse par facturier et montant (sans numéro de facture) les donne ici
+  facturiers?(): Promise<Facturier[]>;
   preparer(demande: Demande): Promise<Preparation>;
   // Une correction (montant, bénéficiaire) garde la même opération en attente
   modifier(id: string, demande: Demande): Promise<Preparation>;
@@ -86,7 +91,8 @@ export function banqueSimulee(source: Donnees): BanqueSimulee {
     }
     if (!Number.isFinite(demande.montant) || demande.montant <= 0) return 'montant_invalide';
     if (demande.montant > d.plafond) return 'plafond_depasse';
-    const frais = demande.intention === 'transfert' ? calculerFrais(demande.montant, d.bareme[demande.type]) : 0;
+    const frais = demande.intention === 'transfert' ? calculerFrais(demande.montant, d.bareme[demande.type])
+      : demande.intention === 'retrait' ? calculerFrais(demande.montant, d.bareme.mobile) : 0;
     return demande.montant + frais > d.solde ? 'solde_insuffisant' : { frais, total: demande.montant + frais };
   }
 
@@ -132,6 +138,9 @@ export function banqueSimulee(source: Donnees): BanqueSimulee {
       if (!demande) return { ok: false, refus: 'operation_expiree' };
       enAttente.delete(id);
       if (demande.intention === 'transfert') return transferer(demande);
+      if (demande.intention === 'retrait') {
+        return debiter(demande.montant + calculerFrais(demande.montant, d.bareme.mobile), demande.montant, { type: 'envoi', montant: demande.montant, nom: 'retrait' });
+      }
       return demande.intention === 'credit' ? acheterCredit(demande) : payerFacture(demande.facture);
     },
     annuler: async (id) => { enAttente.delete(id); },

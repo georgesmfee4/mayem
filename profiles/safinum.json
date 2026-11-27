@@ -10,6 +10,7 @@
     "intentions": {
       "solde": "BALANCE_INQUIRY",
       "transfert": "TRANSFER",
+      "retrait": "TRANSFER",
       "frais": "FEE_INQUIRY",
       "historique": "TRANSACTION_HISTORY",
       "depenses": "TRANSACTION_HISTORY",
@@ -35,7 +36,7 @@
     "banque": {
       "base": "https://safinum.cm/api/v1",
       "entetes": { "cle": "X-Team-Key", "trace": "X-Trace-Id" },
-      "delai_ms": 2000,
+      "delai_ms": 2500,
       "plafond": 500000,
       "chemins": {
         "compte": "accounts/{phone}",
@@ -45,9 +46,10 @@
         "preparer": "transactions",
         "modifier": "transactions/{id}/update",
         "confirmer": "transactions/{id}/confirm",
-        "annuler": "transactions/{id}/cancel"
+        "annuler": "transactions/{id}/cancel",
+        "facturiers": "billers"
       },
-      "types": { "transfert": "transfer", "credit": "airtime", "facture": "bill" },
+      "types": { "transfert": "transfer", "credit": "airtime", "facture": "bill", "retrait": "withdrawal" },
       "refus": {
         "INSUFFICIENT_FUNDS": "solde_insuffisant",
         "LIMIT_EXCEEDED": "plafond_depasse",
@@ -60,7 +62,7 @@
       "champs": {
         "titulaire": ["holder", "name", "owner"],
         "solde": ["balance", "new_balance"],
-        "liste": ["transactions", "beneficiaries", "items", "data"],
+        "liste": ["transactions", "beneficiaries", "billers", "items", "data"],
         "nom": ["name", "counterparty", "beneficiary_name"],
         "telephone": ["phone", "msisdn", "to"],
         "montant": ["amount"],
@@ -71,9 +73,14 @@
         "total": ["total"],
         "id": ["id", "transaction_id"],
         "reference": ["reference", "id"],
-        "code": ["error.code", "code"]
+        "code": ["error.code", "error", "code"],
+        "facturier": ["code", "id", "name"]
       },
-      "entrant": ["in", "incoming", "credit"]
+      "entrant": ["in", "incoming", "credit"],
+      "facturiers": [
+        { "code": "ENEO", "type": "electricite" }, { "code": "CAMWATER", "type": "eau" },
+        { "code": "CANAL", "type": "television" }, { "code": "CAMTEL", "type": "internet" }
+      ]
     }
   },
   "ussd": {
@@ -84,7 +91,8 @@
       { "ref": "U03", "demande": "Mes dernières opérations" },
       { "ref": "U04", "demande": "Je veux acheter du crédit" },
       { "ref": "U05", "demande": "Je veux payer une facture" },
-      { "ref": "U06", "demande": "Quels sont les frais ?" }
+      { "ref": "U06", "demande": "Quels sont les frais ?" },
+      { "ref": "G03", "demande": "Je veux faire un retrait" }
     ]
   }
 }

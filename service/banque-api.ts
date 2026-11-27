@@ -4,9 +4,9 @@
 // L'adresse de la banque vient du profil, jamais de la requête reçue : la clé ne part que vers elle.
 
 import type { Contact } from '../core/comprendre.ts';
-import type { Banque, Demande, Mouvement, Preparation, Refus } from './banque.ts';
+import type { Banque, Demande, Facturier, Mouvement, Preparation, Refus } from './banque.ts';
 
-type Appel = 'compte' | 'historique' | 'beneficiaires' | 'frais' | 'preparer' | 'modifier' | 'confirmer' | 'annuler';
+type Appel = 'compte' | 'historique' | 'beneficiaires' | 'frais' | 'facturiers' | 'preparer' | 'modifier' | 'confirmer' | 'annuler';
 
 export interface ProfilBanque {
   base: string;
@@ -21,6 +21,9 @@ export interface ProfilBanque {
   champs: Record<string, string[]>;
   // Valeurs du sens d'une opération qui disent qu'elle est entrée sur le compte
   entrant: string[];
+  // Facturiers que la documentation du service annonce, avec le genre de facture : la liste de la banque passe
+  // avant, celle-ci sert quand la banque ne la donne pas
+  facturiers?: Facturier[];
 }
 
 export interface Acces { profil: ProfilBanque; cle: string; trace: string; telephone: string; appeler?: typeof fetch }
@@ -69,7 +72,13 @@ export function banqueApi({ profil: p, cle, trace, telephone, appeler = fetch }:
     const genre = type === p.types.credit ? 'credit' : type === p.types.facture ? 'facture' : p.entrant.includes(texte(o, 'sens').toLowerCase()) ? 'recu' : 'envoi';
     return { date: texte(o, 'date').slice(0, 10), type: genre, montant: Math.abs(nombre(o, 'montant')), nom: texte(o, 'nom') || texte(o, 'telephone') };
   };
-  const corpsDe = (d: Demande) => ({ type: p.types[d.intention], from: moi, amount: d.montant, ...(d.intention === 'facture' ? { biller: d.facture } : { to: numeroLocal(d.telephone) }) });
+  const corpsDe = (d: Demande) => ({ type: p.types[d.intention], from: moi, amount: d.montant,
+    ...(d.intention === 'facture' ? { biller: d.facture } : d.intention === 'retrait' ? {} : { to: numeroLocal(d.telephone) }) });
+  // Un facturier de la banque : un code seul, ou un objet qui le porte ; son genre vient de la liste du profil
+  const facturier = (o: unknown): Facturier | null => {
+    const code = typeof o === 'string' ? o : texte(o, 'facturier');
+    return code ? { code, type: p.facturiers?.find((f) => f.code === code)?.type || '' } : null;
+  };
   const preparation = (donnees: unknown, refus: Refus | null, demande: Demande, id?: string): Preparation => {
     if (refus) return { ok: false, refus };
     const frais = Number.isFinite(nombre(donnees, 'frais')) ? nombre(donnees, 'frais') : 0;
@@ -90,6 +99,11 @@ export function banqueApi({ profil: p, cle, trace, telephone, appeler = fetch }:
     frais: async (montant) => nombre((await appel('frais', { amount: montant })).donnees, 'frais'),
     plafond: async () => p.plafond,
     factures: async () => [],
+    async facturiers() {
+      const lus = p.chemins.facturiers ? await appel('facturiers').then((r) => liste(r.donnees), () => []) : [];
+      const venus = lus.map(facturier).filter((f): f is Facturier => Boolean(f));
+      return venus.length ? venus : p.facturiers || [];
+    },
     async preparer(demande) {
       const { donnees, refus } = await appel('preparer', {}, corpsDe(demande));
       return preparation(donnees, refus, demande);
