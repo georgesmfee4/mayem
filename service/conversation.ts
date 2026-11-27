@@ -11,6 +11,7 @@
 import { comprendre, normaliser, type Comprehension, type Contact, type Lexique, type Terme } from '../core/comprendre.ts';
 import { apprendre, lexiqueDesHabitudes, motsInconnus, type Habitude } from '../core/habitudes.ts';
 import type { Vocabulaires } from '../core/langue-probable.ts';
+import type { Pack } from '../core/types.ts';
 import { empreinteOperation, type Operation } from '../core/operation.ts';
 import type { Banque, Demande, Preparation, Refus, TypeEnvoi } from './banque.ts';
 import { date, montant, pourcentage, telephone, type Morceau, type Rendu, type Reponses } from './reponses.ts';
@@ -66,6 +67,8 @@ export interface Contexte {
   // Lettre -> son écriture sur un canal à l'alphabet limité (USSD), décidée par les locuteurs
   gsm7?: Map<string, string>;
   gsm7Gardes?: Set<string>;
+  // Le pack validé, pour traduire les écrans d'une application (service/ecrans.ts)
+  pack?: Pack;
 }
 
 // pret : devant un service relayé, l'opération complète à lui transmettre. transaction : l'opération de la banque

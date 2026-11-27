@@ -11,6 +11,7 @@ import { langueProbable, motsDe } from '../core/langue-probable.ts';
 import { banqueApi, type ProfilBanque } from './banque-api.ts';
 import { ecranDeChoix, langueChoisie, type Langue } from './choix-langue.ts';
 import { nouvelleSession, traiter, type Contexte, type Session, type Tour, type Transaction } from './conversation.ts';
+import { traduireEcran, type TexteEcran } from './ecrans.ts';
 import { ajuster, versGsm7 } from './gsm7.ts';
 import type { LigneJournal } from './journal.ts';
 import { empreinteNumero, numeroValable, type Preferences } from './preferences.ts';
@@ -80,6 +81,13 @@ function lireTour(brut: string): TourRecu | null {
   try {
     const t = JSON.parse(brut);
     return t && typeof t.trace_id === 'string' && typeof t.phone === 'string' && typeof t.channel === 'string' ? t : null;
+  } catch { return null; }
+}
+
+function lireEcran(brut: string) {
+  try {
+    const t = JSON.parse(brut);
+    return t && t.type === 'ui_translation' && t.strings && typeof t.strings === 'object' ? t : null;
   } catch { return null; }
 }
 
@@ -245,8 +253,20 @@ export function creerMiddleware(o: OptionsMiddleware) {
     return comprendreEtRepondre(etat, ctx, tour, texte, langueDebut);
   }
 
+  // Mobile et web : un écran de l'application à traduire, sans conversation ni appel bancaire. La langue demandée,
+  // sinon celle gardée pour ce numéro ; une langue que Mayem ne porte pas reçoit le français, déclaré tel
+  async function traduireApplication(demande: { language?: string | null; phone?: string; strings?: Record<string, TexteEcran> }) {
+    const choisie = demande.language ? p.langues[demande.language] || null : (demande.phone && (await o.preferences.lire(demande.phone))) || o.langueParDefaut;
+    const nationale = choisie === o.ctx.nationale.code;
+    const { strings } = traduireEcran(demande.strings || {}, nationale ? o.ctx.pack || null : null);
+    return { language: nationale ? versService[choisie!] || choisie : versService.fr || 'fr', strings };
+  }
+
   return async function tourDeCanal(requete: Request): Promise<Response> {
-    const tour = lireTour(await requete.text());
+    const brut = await requete.text();
+    const ecranApplication = lireEcran(brut);
+    if (ecranApplication) return json(await traduireApplication(ecranApplication));
+    const tour = lireTour(brut);
     if (!tour) return json(corps(nouvelleSession('', 'web', 'fr'), o.ctx.reponses.rendre({ ref: 'RF056' }, 'fr').texte, 'inconnue', { fin: true }));
     const cle = await empreinteNumero(tour.phone);
     const etat = await etatDe(tour, cle);

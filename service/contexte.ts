@@ -37,5 +37,6 @@ export function contexteDepuis(d: DonneesContexte, banque: Banque): Contexte {
     vocabulaires: new Map(d.vocabulaires.map(([langue, mots]) => [langue, new Set(mots)])),
     gsm7: new Map(d.gsm7 || []),
     gsm7Gardes: new Set(d.gsm7Gardes || []),
+    pack: d.pack,
   };
 }

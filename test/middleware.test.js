@@ -462,3 +462,35 @@ test('expliquer un mot au récapitulatif répond et garde l\'opération ; sur l\
   assert.match(ecran.response.text, /\n3\. Modifier$/);
   assert.match((await ussd.tour('3', { canal: 'ussd' })).response.text, /le montant ou le bénéficiaire/);
 });
+
+test('écran d\'application à traduire (mobile, web) : toutes les clés, traductions validées seulement, emplacements et longueurs gardés, aucun appel bancaire', async () => {
+  const { tour, banque, ctx } = monter();
+  const strings = {
+    'nav.home': { text: 'Accueil', context: 'Onglet', max_chars: 12 },
+    'nav.history': { text: 'Historique', context: 'Onglet', max_chars: 12 },
+    'common.cancel': { text: 'Annuler', context: 'Bouton', max_chars: 20 },
+    'home.balance_label': { text: 'Solde disponible', context: 'Libellé', max_chars: null },
+    'shell.greeting': { text: 'Bonjour {name}', context: 'En-tête', max_chars: null },
+    'home.see_all': { text: 'Tout voir', context: 'Lien', max_chars: 20 },
+  };
+  const passerelle = creerPasserelle({ ctx, pack, profil, appeler: async () => { throw new Error('aucun appel bancaire'); }, cleBanque: CLE });
+  const demander = async (language) => (await passerelle.traiter(new Request('http://mayem.test/v1/middleware', { method: 'POST',
+    body: JSON.stringify({ trace_id: 't', team_id: 'mayem', channel: 'mobile', type: 'ui_translation', session_id: 's', phone: '237692005000', language, source_language: 'fr', screen: 'home', strings, constraints: { max_chars: null, charset: 'utf8', mode: 'ui_translation', timeout_ms: 10000 } }) }))).json();
+  const r = await demander('bum');
+  assert.equal(r.language, 'bum');
+  assert.deepEqual(Object.keys(r.strings).sort(), Object.keys(strings).sort());
+  const valides = new Map(pack.phrases.filter((p) => p.valide && p.cible).map((p) => [p.cible, p.fr]));
+  for (const [cle, texte] of Object.entries(r.strings)) {
+    assert.ok(texte === strings[cle].text || valides.has(texte), `${cle} : traduction validée ou français`);
+    assert.equal((texte.match(/\{[a-z_]+\}/g) || []).join(), (strings[cle].text.match(/\{[a-z_]+\}/g) || []).join(), cle);
+    if (strings[cle].max_chars) assert.ok([...texte].length <= strings[cle].max_chars, cle);
+  }
+  assert.notEqual(r.strings['common.cancel'], 'Annuler');
+  assert.notEqual(r.strings['home.balance_label'], 'Solde disponible');
+  const autre = await demander('dua');
+  assert.equal(autre.language, 'fr', 'une langue que Mayem ne porte pas : le français, déclaré tel');
+  assert.equal(autre.strings['common.cancel'], 'Annuler');
+  assert.equal((await demander(null)).language, 'bum', 'sans langue : celle du profil');
+  assert.equal(banque.appels.length, 0);
+  void tour;
+});
