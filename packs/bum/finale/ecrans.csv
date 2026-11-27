@@ -1,0 +1,85 @@
+cle,fr,cible,ecrit_par,verifie_par
+nav.home,Accueil,page ôsù,Georges,Lesly
+nav.transfer,Envoyer,E lôm moné,Georges,Lesly
+nav.pay,Payer,E yá'án,Georges,Lesly
+shell.greeting,Bonjour {name},Mbamba tyié {name},Georges,Lesly
+shell.logout,Se déconnecter,Ma kólò,Georges,Lesly
+shell.secure,Connexion sécurisée,Ntintan ékamàn,Georges,Lesly
+common.back,Retour,Bulan mvùs,Georges,Lesly
+common.continue,Continuer,Kele ôsú,Georges,Lesly
+common.cancel,Annuler,Feték,Georges,Lesly
+common.loading,Chargement,Yangué mone nté,Georges,Lesly
+common.listen,Écouter,E vó'ólo,Georges,Lesly
+common.stop_listening,Arrêter la lecture,Télé nláñan,Georges,Lesly
+home.balance_label,Solde disponible,abime moné ô bílí,Georges,Lesly
+home.account,Compte {phone},Konnte ya {phone},Georges,Lesly
+home.quick_actions,Que voulez-vous faire ?,Jé wô yi ná wô bô ?,Georges,Carrel
+home.action_transfer,Envoyer de l'argent,E lôm moné,Georges,Lesly
+home.action_bill,Payer une facture,Eya'an faktur,Georges,Lesly
+home.action_airtime,Acheter du crédit,E kùs kredi,Georges,Lesly
+home.action_history,Mes opérations,b'operations bám,Georges,Lesly
+home.recent,Dernières opérations,Nlomane moné ya melú ma,Georges,Lesly
+home.see_all,Tout voir,yene bese,Georges,Lesly
+home.empty,Aucune opération pour le moment.,Teké transaction ézin a bo'obane ya étò ji,Georges,Lesly
+tx.transfer_out,Envoi à {name},Lômók {name},Georges,Lesly
+tx.transfer_in,Reçu de {name},Resu {name},Georges,Lesly
+tx.bill,Facture {biller},Faktur {biller},Georges,Lesly
+tx.withdrawal,Retrait,Mvà'àn,Georges,Lesly
+tx.status.confirmed,Effectuée,a bo'obane ya,Georges,Lesly
+tx.status.pending,En attente,Yangué mone nté,Georges,Lesly
+tx.status.failed,Échouée,a ji bo'obane,Georges,Lesly
+tx.status.cancelled,Annulée,ô nga fét,Georges,Lesly
+transfer.title,Envoyer de l'argent,E lôm moné,Georges,Lesly
+transfer.saved,Mes bénéficiaires,Bôt ma nyôñ moné,Georges,Lesly
+transfer.to_label,Bénéficiaire,Nyô a bi,Georges,Lesly
+transfer.to_hint,Numéro de téléphone ou nom,Nyô a bi,Georges,Lesly
+transfer.amount_label,Montant,Abime moné,Georges,Lesly
+help.beneficiary,Le bénéficiaire est la personne qui reçoit l'argent.,"Bénéficiare áne nyô a bi moné ya wô lôm. Nge ô lôm moné asú kál jôé, bénéficiaire áne kál jôé",Georges,Lesly
+help.limit,Le plafond est le montant maximum que vous pouvez envoyer en une fois.,Planfond áne nnembá'áne abime moné ô ne bi,Georges,Lesly
+pay.title,Payer,E yá'án,Georges,Lesly
+pay.tab_bill,Factures,be faktur,Georges,Lesly
+pay.tab_airtime,Crédit téléphone,Fiále jôm wô bô,Georges,Lesly
+pay.biller_label,Choisissez le service,e kùs kredi,Georges,Lesly
+pay.phone_label,Numéro à recharger,Nombor ya wô lôm kredi,Georges,Lesly
+pay.phone_hint,Le vôtre ou celui d'un proche,ñgô'é nge ki nyô môt mfe,Georges,Lesly
+pay.operator_label,Opérateur,rézo,Georges,Lesly
+pay.amount_label,Montant,Abime moné,Georges,Lesly
+biller.ENEO,Électricité,kouran,Georges,Lesly
+biller.CAMWATER,Eau,mendip,Georges,Lesly
+biller.CANAL,Télévision,Télévision,Georges,Lesly
+biller.CAMTEL,Internet et téléphone,Internet / éwóló nkôbo,Georges,Lesly
+help.fee,Les frais sont la somme que la banque garde pour faire l'opération.,be frais áne moné ya wô yá'án ású nlomane moné,Georges,Lesly
+review.title,Vérifiez avant de confirmer,tuá fómbo ôsusua na wô kañesse,Georges,Lesly
+review.to,Bénéficiaire,Nyô a bi,Georges,Lesly
+review.service,Service,Ésaé,Georges,Lesly
+review.amount,Montant,Abime moné,Georges,Lesly
+review.fee,Frais,Be frais,Georges,Lesly
+review.total,Total à débiter,Abime moné d'azu kôlo,Georges,Lesly
+review.balance_after,Solde après l'opération,moné a lyii ya wô,Georges,Lesly
+review.warning,L'argent part dès que vous confirmez.,Moné a ke éyôñ wô ntiñti,Georges,Lesly
+review.confirm,Confirmer,Ntiñ,Georges,Lesly
+review.edit,Modifier,Tyendé,Georges,Lesly
+receipt.success,Opération réussie,Mam mese ma'ate bo'obane mvôé,Georges,Lesly
+receipt.transfer,{amount} envoyés à {name}.,ô nga lôm {name} {amount},Georges,Lesly
+receipt.airtime,Crédit {operator} de {amount} envoyé au {phone}.,ô nga lôm {phone} kredi {operator} tañ {amount},Georges,Lesly
+receipt.bill,Facture {biller} de {amount} payée.,ô yá'án ya faktur {biller} tañ {amount},Georges,Lesly
+receipt.cancelled,Opération annulée. Rien n'a été débité.,ô ndji mane operation nyô. Moné ézin a'ndji kóló konnte jôé,Georges,Lesly
+receipt.reference,Référence,Mendém,Georges,Lesly
+receipt.new_balance,Nouveau solde,Abime moné y'ate lyi,Georges,Lesly
+receipt.done,Terminer,e ma'ane,Georges,Lesly
+history.title,Historique,Mam ya ô bô ya,Georges,Lesly
+history.filter_all,Tout,jôm ése,Georges,Lesly
+history.filter_in,Reçus,be resu,Georges,Lesly
+history.filter_out,Envoyés,minlomane,Georges,Lesly
+history.col_date,Date,éyôñ,Georges,Lesly
+history.col_label,Opération,operation,Georges,Lesly
+history.col_amount,Montant,Abime moné,Georges,Lesly
+history.col_status,Statut,Étò,Georges,Lesly
+history.empty,Aucune opération pour le moment.,teké jôm ézin étò djii,Georges,Lesly
+error.INSUFFICIENT_FUNDS,Solde insuffisant : il vous manque {missing}.,abime moné dôé é ndji yiane. a sili wô {missing},Georges,Lesly
+error.LIMIT_EXCEEDED,Montant trop élevé : le plafond est de {max} par opération.,moné wô lôm a ne mba abui : nnembá'án abime moné ô ne lôm áne {max},Georges,Lesly
+error.INVALID_AMOUNT,Montant invalide. Entrez un nombre entier.,Biá yen ki môt wô lôm moné,Georges,Lesly
+error.UNKNOWN_BENEFICIARY,Bénéficiaire introuvable. Vérifiez le numéro ou le nom.,Biá yen ki môt a'ate. Futi'i éyolé nge ki mombor wôé,Georges,Lesly
+error.AMBIGUOUS_BENEFICIARY,Plusieurs bénéficiaires portent ce nom. Choisissez le bon.,Abui bôt é bili éyôlé te. Fiále nyô wô lôm,Georges,Lesly
+error.UNKNOWN_BILLER,Service inconnu. Choisissez dans la liste.,Biá yem ki nye. Fiále abeng,Georges,Lesly
+error.GENERIC,L'opération n'a pas abouti. Réessayez.,Operation a ndji bo'obane. Beta'a ve'ele,Georges,Lesly

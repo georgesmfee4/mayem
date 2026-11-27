@@ -479,7 +479,9 @@ test('écran d\'application à traduire (mobile, web) : toutes les clés, traduc
   const r = await demander('bum');
   assert.equal(r.language, 'bum');
   assert.deepEqual(Object.keys(r.strings).sort(), Object.keys(strings).sort());
-  const valides = new Map(pack.phrases.filter((p) => p.valide && p.cible).map((p) => [p.cible, p.fr]));
+  // Validées : phrases du pack, termes du glossaire, traductions d'écran signées des locuteurs
+  const valides = new Map([...pack.phrases.filter((p) => p.valide && p.cible).map((p) => [p.cible, p.fr]),
+    ...pack.glossaire.map((t) => [t.cible.split('/')[0].trim(), t.terme]), ...(ctx.ecrans || []).map((e) => [e.cible, e.fr])]);
   for (const [cle, texte] of Object.entries(r.strings)) {
     assert.ok(texte === strings[cle].text || valides.has(texte), `${cle} : traduction validée ou français`);
     assert.equal((texte.match(/\{[a-z_]+\}/g) || []).join(), (strings[cle].text.match(/\{[a-z_]+\}/g) || []).join(), cle);

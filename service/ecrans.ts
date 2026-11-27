@@ -1,13 +1,14 @@
 // Les écrans d'une application bancaire à traduire (mobile, web) : la passerelle envoie les textes français d'un
 // écran, un par clé, et l'application s'affiche avec ce qu'on lui rend. Mayem reconnaît chaque texte à son français,
 // jamais à la clé de l'application : une traduction validée pour un écran sert à toute application qui dit la même
-// chose. Ordre : traduction d'écran signée des locuteurs (qui tient dans la place), terme validé du glossaire pour un
-// libellé qui en est un, phrase validée du pack (chiffres
-// vérifiés par le moteur), modèle validé aux mêmes emplacements ({name}, {amount}…), que l'application remplit
+// chose. Ordre : traduction d'écran signée des locuteurs (même texte, paraphrase vérifiée ou même sens, et qui tient
+// dans la place), terme validé du glossaire pour un libellé qui en est un, phrase validée du pack (chiffres vérifiés
+// par le moteur), modèle validé aux mêmes emplacements ({name}, {amount}…), que l'application remplit
 // elle-même. Sinon le français. Toutes les clés sont rendues ; une traduction qui perd un emplacement ou dépasse la
 // place du texte (max_chars) cède au français.
 
 import { normaliser, traduire } from '../core/moteur.ts';
+import { forme } from '../core/sens.ts';
 import { traduireTerme } from '../core/termes.ts';
 import type { Pack } from '../core/types.ts';
 
@@ -52,19 +53,54 @@ function exacts(pack: Pack): Map<string, string> {
   return table;
 }
 
-const parTexte = new WeakMap<TraductionEcran[], Map<string, string[]>>();
-function traductionsEcran(ecrans: TraductionEcran[]): Map<string, string[]> {
-  let table = parTexte.get(ecrans);
+// Traductions d'écran signées, retrouvées de trois façons : le même texte ; une paraphrase vérifiée du pack d'un
+// texte traduit (« Mes opérations » et « Historique des opérations », s'ils sont paraphrases de la même phrase) ;
+// le même sens reconnu (mêmes mots porteurs, mêmes traits de négation, temps, personne, argent et valeurs), et
+// seulement si ce sens ne mène qu'à une traduction
+interface IndexEcrans { texte: Map<string, string[]>; sens: Map<string, string | null> }
+const sensDe = (texte: string) => { const f = forme(texte.replace(/\{(\w+?)(?:_\d+)?\}/g, '{$1}')); return f.mots.length < 2 ? '' : `${f.mots.join(' ')}#${f.traits}`; };
+
+const indexParEcrans = new WeakMap<TraductionEcran[], IndexEcrans>();
+function indexEcrans(ecrans: TraductionEcran[]): IndexEcrans {
+  let index = indexParEcrans.get(ecrans);
+  if (!index) {
+    index = { texte: new Map(), sens: new Map() };
+    for (const e of ecrans) {
+      index.texte.set(comparable(e.fr), [...(index.texte.get(comparable(e.fr)) || []), e.cible]);
+      const sens = sensDe(e.fr);
+      if (sens) index.sens.set(sens, index.sens.has(sens) && index.sens.get(sens) !== e.cible ? null : e.cible);
+    }
+    indexParEcrans.set(ecrans, index);
+  }
+  return index;
+}
+
+// Texte -> les autres façons de le dire que le pack donne (la phrase validée et ses paraphrases vérifiées)
+const famillesParPack = new WeakMap<Pack, Map<string, string[]>>();
+function familles(pack: Pack): Map<string, string[]> {
+  let table = famillesParPack.get(pack);
   if (!table) {
     table = new Map();
-    for (const e of ecrans) table.set(comparable(e.fr), [...(table.get(comparable(e.fr)) || []), e.cible]);
-    parTexte.set(ecrans, table);
+    for (const p of pack.phrases.filter((q) => q.valide && q.cible)) {
+      const membres = [p.fr, ...(p.variantes || [])].map(comparable);
+      for (const m of membres) table.set(m, [...(table.get(m) || []), ...membres]);
+    }
+    famillesParPack.set(pack, table);
   }
   return table;
 }
 
+function traductionsEcran(texte: string, ecrans: TraductionEcran[], pack: Pack | null): string[] {
+  const index = indexEcrans(ecrans);
+  const memeTexte = index.texte.get(comparable(texte)) || [];
+  const parFamille = pack ? (familles(pack).get(comparable(texte)) || []).flatMap((m) => index.texte.get(m) || []) : [];
+  const sens = sensDe(texte);
+  const parSens = sens && index.sens.get(sens) ? [index.sens.get(sens)!] : [];
+  return [...new Set([...memeTexte, ...parFamille, ...parSens])];
+}
+
 function candidates(texte: string, { pack, ecrans = [] }: Sources): string[] {
-  const propres = traductionsEcran(ecrans).get(comparable(texte)) || [];
+  const propres = traductionsEcran(texte, ecrans, pack);
   if (!pack) return propres;
   if (/\{\w+\}/.test(texte)) return [...propres, modeles(pack).get(comparable(texte)) || ''].filter(Boolean);
   // Un libellé qui est exactement un terme du glossaire prend ce terme : le glossaire fait référence pour la
