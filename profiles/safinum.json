@@ -32,7 +32,7 @@
       "retenir": "UNKNOWN",
       "oublier": "UNKNOWN"
     },
-    "statuts": { "aucune": "none", "attente": "pending", "executee": "completed", "annulee": "cancelled" },
+    "statuts": { "aucune": "none", "attente": "pending", "executee": "confirmed", "annulee": "cancelled" },
     "banque": {
       "base": "https://safinum.cm/api/v1",
       "entetes": { "cle": "X-Team-Key", "trace": "X-Trace-Id" },

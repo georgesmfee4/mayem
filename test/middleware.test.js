@@ -116,7 +116,7 @@ test('transfert en deux tours : préparé au récapitulatif sans rien débiter, 
   assert.equal(banque.solde(), 85000, 'rien n\'est débité au récapitulatif');
   const fait = await tour('oui');
   assert.equal(fait.interpretation.intent, 'CONFIRM');
-  assert.equal(fait.transaction.status, 'completed');
+  assert.equal(fait.transaction.status, 'confirmed');
   assert.ok(appelle(fait, 'POST', `transactions/${recap.transaction.id}/confirm`));
   const op = banque.operations.get(recap.transaction.id);
   assert.notEqual(op.confirmeeAvec, op.creeeAvec, 'jamais confirmée dans le tour qui l\'a créée');
@@ -127,7 +127,7 @@ test('jamais de confirmation dans le tour qui prépare, même si la phrase dit �
   const { tour, banque } = monter();
   const r = await tour('Envoie 5 000 à Pierre, oui je confirme');
   assert.ok(!appelle(r, 'POST', /\/confirm$/));
-  assert.notEqual(r.transaction.status, 'completed');
+  assert.notEqual(r.transaction.status, 'confirmed');
   assert.equal(banque.solde(), 85000);
 });
 
@@ -414,7 +414,7 @@ test('correction sans nouvelle valeur : la valeur nommée est demandée, sinon l
     assert.equal(recap.transaction.id, id, `${demande} : la même opération est corrigée`);
     for (const [cle, v] of Object.entries(attendu)) assert.equal(recap.interpretation.parameters[cle], v, `${demande} : ${cle}`);
     const fait = await tour('oui');
-    assert.equal(fait.transaction.status, 'completed');
+    assert.equal(fait.transaction.status, 'confirmed');
     assert.equal(fait.interpretation.parameters.amount, attendu.amount);
   }
 });
@@ -435,7 +435,7 @@ test('au récapitulatif : 3 modifie le bénéficiaire, 4 le montant ; « non, 10
   assert.equal(non.interpretation.parameters.amount, 10000);
   m = await auRecapitulatif();
   const refus = await m.tour('n\'envoie pas 10 000');
-  assert.notEqual(refus.transaction.status, 'completed');
+  assert.notEqual(refus.transaction.status, 'confirmed');
   assert.ok(!appelle(refus, 'POST', /confirm/), 'rien n\'est confirmé à la banque');
 });
 
@@ -451,7 +451,7 @@ test('en langue nationale : chaque façon validée de corriger est comprise au r
     assert.equal(r.transaction.status, 'pending', texte);
   }
   let m = await auRecapitulatif({ langue: 'bum' });
-  assert.equal((await m.tour('Owé', { langue: 'bum' })).transaction.status, 'completed');
+  assert.equal((await m.tour('Owé', { langue: 'bum' })).transaction.status, 'confirmed');
   m = await auRecapitulatif({ langue: 'bum' });
   assert.equal((await m.tour('Ma kôlo', { langue: 'bum' })).interpretation.intent, 'CANCEL');
 });
@@ -461,7 +461,7 @@ test('expliquer un mot au récapitulatif répond et garde l\'opération ; sur l\
   const explication = await tour('c\'est quoi le bénéficiaire ?');
   assert.equal(explication.interpretation.intent, 'TERM_EXPLANATION');
   assert.equal(explication.transaction.status, 'pending');
-  assert.equal((await tour('oui')).transaction.status, 'completed');
+  assert.equal((await tour('oui')).transaction.status, 'confirmed');
   const ussd = monter();
   const ecran = await ussd.tour('Envoie 15000 à Paul Essomba', { canal: 'ussd' });
   assert.match(ecran.response.text, /\n3\. Modifier$/);
@@ -529,7 +529,7 @@ test('retrait : une vraie opération de la banque (withdrawal), récapitulatif a
   assert.ok(appelle(recap, 'POST', 'transactions'));
   assert.match(recap.response.text, /10 000 FCFA[\s\S]*150 FCFA[\s\S]*10 150 FCFA/);
   const fait = await tour('oui');
-  assert.equal(fait.transaction.status, 'completed');
+  assert.equal(fait.transaction.status, 'confirmed');
   assert.ok(appelle(fait, 'POST', /^transactions\/[\w-]+\/confirm$/));
   assert.match(fait.response.text, /Retrait de 10 000 FCFA effectué/);
 });
@@ -544,7 +544,7 @@ test('facture : facturiers de la banque (GET billers), choix par numéro, montan
   assert.equal(recap.interpretation.intent, 'BILL_PAYMENT');
   assert.match(recap.response.text, /ENEO[\s\S]*15 000 FCFA[\s\S]*100 FCFA[\s\S]*15 100 FCFA/);
   assert.equal([...banque.operations.values()].at(-1).biller, 'ENEO');
-  assert.equal((await tour('oui')).transaction.status, 'completed');
+  assert.equal((await tour('oui')).transaction.status, 'confirmed');
   const courant = monter();
   await courant.tour('payer ma facture d\'électricité');
   assert.match((await courant.tour('5000')).response.text, /ENEO/, 'le genre de facture dit trouve son facturier');
@@ -574,7 +574,7 @@ test('SMS : sans session, le contexte suit le numéro ; trois segments au plus, 
   const recap = await tour('Envoie 5 000 à Pierre', { canal: 'sms' });
   assert.equal(recap.transaction.status, 'pending');
   assert.ok(septets(recap.response.text) <= 459);
-  assert.equal((await tour('oui', { canal: 'sms' })).transaction.status, 'completed');
+  assert.equal((await tour('oui', { canal: 'sms' })).transaction.status, 'confirmed');
 });
 
 test('serveur vocal : l\'appel décroche sur le menu dit, une touche choisit, la parole renvoie aux touches', async () => {
