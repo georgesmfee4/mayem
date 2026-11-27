@@ -29,8 +29,9 @@ interface Brouillon {
   type?: TypeEnvoi;
   facture?: string;
   typeFacture?: string;
-  // Codes des facturiers proposés en liste, pour une réponse par son numéro
+  // Codes des facturiers proposés en liste, pour une réponse par son numéro ; ce que la personne a dit de sa facture
   facturiers?: string[];
+  dit?: string;
   frais?: number;
   // L'opération que la banque garde en attente depuis le récapitulatif
   transaction?: string;
@@ -147,11 +148,15 @@ function parNom(candidats: Contact[], texte: string): Contact | undefined {
 // Reporte dans le brouillon ce que la demande apporte ; rend les corrections faites, pour les annoncer
 async function completer(ctx: Contexte, s: Session, b: Brouillon, c: Comprehension, texte = ''): Promise<Morceau[]> {
   const annonces: Morceau[] = [];
-  const somme = dernier(c.montants);
+  // Une facture ou un retrait n'a qu'un nombre à dire : un nombre sans devise (« facture ENEO de 15000 ») est son montant,
+  // sauf une touche de menu
+  const nombre = (b.intention === 'facture' || b.intention === 'retrait') && !c.touche ? dernier(c.nombres) : undefined;
+  const somme = dernier(c.montants) || (nombre && nombre.valeur >= 100 ? nombre : undefined);
   if (somme) {
     if (b.montant !== undefined && b.montant !== somme.valeur) annonces.push(r('RF040', { amount: montant(somme.valeur), amount_2: montant(b.montant) }));
     b.montant = somme.valeur;
   }
+  if (b.intention === 'facture') b.dit = [b.dit, texte].filter(Boolean).join(' ');
   const choisi = s.attente !== 'choix_contact' ? undefined : c.touche ? s.candidats[Number(c.touche) - 1] : parNom(s.candidats, texte);
   const mention = dernier(c.contacts);
   const numero = dernier(c.telephones);
@@ -280,6 +285,13 @@ async function avancerCredit(ctx: Contexte, s: Session, b: Brouillon): Promise<D
 // facture dit), puis le montant, puis le récapitulatif avec les frais et le total de la banque
 async function avancerFacturier(ctx: Contexte, s: Session, b: Brouillon): Promise<Decision> {
   const liste = await ctx.banque.facturiers!();
+  // Un « numéro de facture » que la banque ne connaît pas comme facturier est le montant (« facture 15000 »)
+  if (b.facture && !liste.some((f) => f.code === b.facture)) {
+    if (/^\d+$/.test(b.facture) && b.montant === undefined) b.montant = Number(b.facture);
+    b.facture = undefined;
+  }
+  const mots = normaliser(b.dit || '').split(' ');
+  if (!b.facture) b.facture = liste.find((f) => mots.includes(normaliser(f.code)))?.code;
   if (!b.facture && b.typeFacture) b.facture = liste.find((f) => f.type === b.typeFacture)?.code;
   if (!b.facture) {
     s.attente = 'type_facture';
@@ -468,7 +480,7 @@ async function frais(ctx: Contexte, c: Comprehension, court: boolean): Promise<D
 async function nouvelleOperation(ctx: Contexte, s: Session, intention: IntentionArgent, c: Comprehension): Promise<Decision> {
   oublier(s);
   s.brouillon = { intention };
-  await completer(ctx, s, s.brouillon, c);
+  await completer(ctx, s, s.brouillon, c, c.texte);
   return AVANCER[intention](ctx, s, s.brouillon);
 }
 

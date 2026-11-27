@@ -42,7 +42,8 @@ function lire(objet: unknown, noms: string[] = []): unknown {
 export function banqueApi({ profil: p, cle, trace, telephone, appeler = fetch }: Acces): Banque {
   const moi = numeroLocal(telephone);
   const champ = (objet: unknown, nom: string) => lire(objet, p.champs[nom]);
-  const nombre = (objet: unknown, nom: string) => Number(champ(objet, nom) ?? Number.NaN);
+  // Un montant peut venir écrit (« 506 747 », « 1 000,50 ») : espaces retirés, virgule décimale
+  const nombre = (objet: unknown, nom: string) => { const v = champ(objet, nom); return v === undefined ? Number.NaN : Number(String(v).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); };
   const texte = (objet: unknown, nom: string) => String(champ(objet, nom) ?? '');
   const liste = (objet: unknown): unknown[] => (Array.isArray(objet) ? objet : (champ(objet, 'liste') as unknown[]) || []);
 

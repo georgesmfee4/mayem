@@ -598,3 +598,14 @@ test('guichet : écran d\'application à traduire (atm), toutes les clés, place
   assert.deepEqual(Object.keys(r.strings).sort(), Object.keys(strings).sort());
   for (const [cle, texte] of Object.entries(r.strings)) assert.ok([...texte].length <= 18, cle);
 });
+
+test('facture en une phrase : le facturier nommé et le montant sans devise sont repris ; un nombre seul répond au montant', async () => {
+  const { tour } = monter();
+  const recap = await tour('payer ma facture ENEO de 15000');
+  assert.equal(recap.transaction.status, 'pending');
+  assert.match(recap.response.text, /ENEO[\s\S]*15 000 FCFA[\s\S]*15 100 FCFA/);
+  const autre = monter();
+  await autre.tour('je veux payer une facture');
+  await autre.tour('15000');
+  assert.match((await autre.tour('2')).response.text, /CAMWATER[\s\S]*15 000 FCFA/);
+});

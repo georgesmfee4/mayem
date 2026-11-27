@@ -60,8 +60,8 @@
         "TX_NOT_PENDING": "operation_expiree"
       },
       "champs": {
-        "titulaire": ["holder", "name", "owner"],
-        "solde": ["balance", "new_balance"],
+        "titulaire": ["holder", "name", "owner", "holder_name", "full_name", "data.holder", "account.holder"],
+        "solde": ["balance", "new_balance", "available_balance", "data.balance", "account.balance"],
         "liste": ["transactions", "beneficiaries", "billers", "items", "data"],
         "nom": ["name", "counterparty", "beneficiary_name"],
         "telephone": ["phone", "msisdn", "to"],
