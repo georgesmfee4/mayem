@@ -30,3 +30,4 @@ packs/*/reponses-revision.json
 hebergement/passerelle/donnees.json
 /service-*.html
 /traduction-*.html
+dist-assistant/

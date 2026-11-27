@@ -6,13 +6,23 @@
 // couleurs, la police et l'arrondi des boutons sont lus, jamais un texte ni un champ ; le seul appel réseau va à
 // l'adresse Mayem d'où vient ce script ; aucun texte n'est gardé dans le navigateur.
 (() => {
-  const script = document.currentScript;
-  if (!script || window.__mayemAssistant) return;
+  if (window.__mayemAssistant) return;
   window.__mayemAssistant = true;
-  const adresse = new URL('v1/middleware', script.src).href;
-  // Le numéro du compte vient de la page qui intègre le bouton ; à défaut (bouton posé par un favori), on le demande
-  const telephone = script.dataset.telephone || (prompt('Numéro du compte (ex. 2376XXXXXXXX)') || '').replace(/\D/g, '');
-  const session = crypto.randomUUID();
+  // Posé par une balise, le script connaît son adresse ; posé par l'extension ou un favori, c'est celle de Mayem
+  const script = document.currentScript;
+  const adresse = new URL('v1/middleware', script?.src || 'https://mayem-passerelle.mayem.workers.dev/assistant.js').href;
+  // Le numéro du compte vient de la page qui intègre le bouton ; à défaut, on le demande
+  const telephone = script?.dataset.telephone || (prompt('Numéro du compte (ex. 2376XXXXXXXX)') || '').replace(/\D/g, '');
+  let session = crypto.randomUUID();
+  // Un même assistant pour jouer chaque canal : la réponse suit les contraintes du canal choisi
+  const CANAUX = {
+    web: { nom: 'Web', type: 'text', contraintes: { max_chars: 2000, charset: 'utf8', mode: 'free', timeout_ms: 10000 } },
+    mobile: { nom: 'Mobile', type: 'text', contraintes: { max_chars: 1000, charset: 'utf8', mode: 'free', timeout_ms: 10000 } },
+    ussd: { nom: 'USSD', type: 'menu', contraintes: { max_chars: 182, charset: 'gsm7', mode: 'menu', timeout_ms: 3000 }, appel: true },
+    sms: { nom: 'SMS', type: 'text', contraintes: { max_chars: 459, charset: 'gsm7', mode: 'free', timeout_ms: 10000 } },
+    ivr: { nom: 'Vocal (touches)', type: 'dtmf', contraintes: { max_chars: 400, charset: 'utf8', mode: 'voice', timeout_ms: 8000 }, appel: true },
+  };
+  let canal = 'web';
 
   const transparent = (c) => !c || c === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(c);
   const rgb = (c) => (c.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number);
@@ -68,8 +78,9 @@
   const micro = el('button', { class: 'outil', 'aria-label': 'Parler', hidden: '' }, [svg(ICONES.micro)]);
   const envoyer = el('button', { class: 'outil plein', 'aria-label': 'Envoyer' }, [svg(ICONES.envoyer)]);
   const fermer = el('button', { class: 'outil', 'aria-label': 'Fermer l\'assistant' }, [svg(ICONES.fermer)]);
+  const choixCanal = el('select', { class: 'canal', 'aria-label': 'Canal' }, Object.entries(CANAUX).map(([code, c]) => el('option', { value: code, texte: c.nom })));
   const panneau = el('section', { class: 'panneau', role: 'dialog', 'aria-label': 'Assistant Mayem', hidden: '' }, [
-    el('header', {}, [el('span', { class: 'point' }), el('strong', { texte: 'Assistant Mayem' }), fermer]),
+    el('header', {}, [el('span', { class: 'point' }), el('strong', { texte: 'Assistant Mayem' }), choixCanal, fermer]),
     fil,
     el('form', {}, [saisie, micro, envoyer]),
   ]);
@@ -90,6 +101,8 @@
       header{display:flex;align-items:center;gap:10px;padding:14px 14px 14px 18px;background:${t.accent};color:${t.surAccent}}
       header strong{flex:1;font-size:15px}.point{width:9px;height:9px;border-radius:50%;background:#3ddc84}
       header .outil{color:inherit;background:transparent}
+      .canal{font:inherit;font-size:12px;padding:5px 6px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit}
+      .canal option{color:#111}.note{align-self:center;font-size:12px;opacity:.65}
       .fil{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45}
       .msg{max-width:85%;padding:10px 13px;border-radius:${t.rayon}px;white-space:pre-line;word-wrap:break-word}
       .mayem{background:${t.bulle};align-self:flex-start;border-bottom-left-radius:4px}
@@ -121,14 +134,15 @@
   }
 
   let occupe = false;
-  async function demander(texte, affiche = texte) {
-    if (occupe || !texte.trim()) return;
+  async function demander(texte, affiche = texte, debut = false) {
+    if (occupe || (!texte.trim() && !debut)) return;
     occupe = true;
     if (affiche) dire(affiche, 'moi');
     const attente = dire('…', 'mayem attente');
     try {
-      const corps = { trace_id: crypto.randomUUID(), team_id: 'mayem', channel: 'web', session_id: session, phone: telephone, language: null,
-        input: { type: 'text', text: texte }, constraints: { max_chars: 2000, charset: 'utf8', mode: 'free', timeout_ms: 10000 } };
+      const c = CANAUX[canal];
+      const corps = { trace_id: crypto.randomUUID(), team_id: 'mayem', channel: canal, session_id: canal === 'sms' ? null : session, phone: telephone,
+        language: null, input: { type: c.type, text: texte }, constraints: c.contraintes };
       const reponse = await fetch(adresse, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corps), credentials: 'omit' });
       const r = await reponse.json();
       attente.remove();
@@ -150,6 +164,12 @@
     } else bouton.focus();
   }
 
+  // Changer de canal : même numéro, la conversation continue ; l'USSD et le vocal ouvrent un nouvel appel, sur le menu
+  choixCanal.addEventListener('change', () => {
+    canal = choixCanal.value;
+    fil.append(el('div', { class: 'note', texte: `Canal : ${CANAUX[canal].nom}` }));
+    if (CANAUX[canal].appel) { session = crypto.randomUUID(); demander('', '', true); }
+  });
   bouton.addEventListener('click', () => ouvrir(panneau.hidden));
   fermer.addEventListener('click', () => ouvrir(false));
   panneau.addEventListener('keydown', (e) => { if (e.key === 'Escape') ouvrir(false); });
