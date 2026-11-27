@@ -179,11 +179,19 @@ export function creerMiddleware(o: OptionsMiddleware) {
 
   // Un appel USSD qui commence : le choix de la langue pour un numéro jamais vu dont la passerelle ne dit pas la langue ;
   // l'opération en attente s'il y en a une (commencée sur un autre canal) ; sinon le menu
-  async function debutUssd(etat: Etat, ctx: Contexte, tour: TourRecu) {
+  async function debutUssd(etat: Etat, ctx: Contexte, tour: TourRecu, canalAvant: string) {
     const s = etat.session;
     if (!tour.language && !etat.decidee && !(await o.preferences.lire(tour.phone))) {
       etat.choix = true;
       return corps(s, ecran(ecranDeChoix(ctx.reponses, o.langues, null), tour, 182), 'question');
+    }
+    // Un nouvel appel USSD après un appel USSD interrompu : nouvelle session, et l'opération laissée en attente est
+    // annulée à la banque. Seule une opération commencée sur un autre canal se poursuit ici
+    if (s.brouillon && canalAvant === 'ussd') {
+      const tx = s.brouillon.transaction;
+      Object.assign(s, { attente: null, brouillon: null, candidats: [], essais: 0, derniere: [] });
+      etat.carnet = undefined;
+      if (tx) await ctx.banque.annuler(tx).catch(() => {});
     }
     if (s.attente) {
       const tx = s.brouillon?.transaction;
@@ -215,6 +223,7 @@ export function creerMiddleware(o: OptionsMiddleware) {
       t = await traiter(ctx, s, texte);
     } catch {
       // Banque injoignable avant même de comprendre (carnet) : une réponse valide, rien n'est fait, et on le dit
+      if (ussd) return versAccueil(etat, ctx, tour, [ctx.reponses.rendre({ ref: 'RF140' }, s.langue, 'ussd').texte], 'inconnue');
       return corps(s, ctx.reponses.rendre({ ref: 'RF064' }, s.langue, tour.channel).texte, 'inconnue', { fin: ussd });
     }
     if (s.langue !== langueDebut) { etat.decidee = true; await o.preferences.ecrire(tour.phone, s.langue); }
@@ -226,14 +235,27 @@ export function creerMiddleware(o: OptionsMiddleware) {
     const operation = avant || s.brouillon?.intention || (ARGENT.has(j.intention || '') ? j.intention || undefined : undefined);
     const fin = ussd && (j.statut === 'executee' || j.intention === 'terminer' || (j.statut === 'annulee' && !/sans suite/.test(j.validation)));
     o.noter({ ...j, requete: texte, reponse });
+    // Sur l'USSD, une panne ou une demande sans suite ramène à l'accueil : les opérations de la banque, numérotées
+    if (ussd && !s.attente && (j.statut === 'erreur' || t.rendus.some((x) => x.ref === 'RF110'))) {
+      const garde = j.statut === 'erreur' ? [ctx.reponses.rendre({ ref: 'RF140' }, s.langue, 'ussd').texte]
+        : t.rendus.filter((x) => x.ref !== 'RF110').map((x) => x.texte);
+      return versAccueil(etat, ctx, tour, garde, cleIntention(t, operation));
+    }
     return corps(s, reponse, cleIntention(t, operation), {
       fin, parametres: parametresDe(j.parametres || {}, p.devise),
       tx: t.transaction || (s.brouillon?.transaction ? { id: s.brouillon.transaction, etat: 'attente' } : null),
     });
   }
 
+  function versAccueil(etat: Etat, ctx: Contexte, tour: TourRecu, avant: string[], cle: string) {
+    const accueil = menu(etat, ctx);
+    const lignes = accueil.texte.split('\n').slice(1);
+    return corps(etat.session, ecran([...avant, ...lignes].join('\n'), tour, 182), cle, { options: accueil.options.map((t) => ecran(t, tour, 182)) });
+  }
+
   async function repondre(etat: Etat, tour: TourRecu) {
     const s = etat.session;
+    const canalAvant = s.canal;
     s.canal = tour.channel;
     etat.vu = Date.now();
     const langueDebut = s.langue;
@@ -243,7 +265,7 @@ export function creerMiddleware(o: OptionsMiddleware) {
     const ussd = tour.channel === 'ussd';
     let texte = (tour.input?.text || '').trim();
     // Le code court lui-même (« *123# ») ouvre la session, comme une saisie vide
-    if (ussd && (!texte || /^\*[\d*]+#$/.test(texte))) return debutUssd(etat, ctx, tour);
+    if (ussd && (!texte || /^\*[\d*]+#$/.test(texte))) return debutUssd(etat, ctx, tour, canalAvant);
     if (etat.choix) {
       const choisie = await choixDeLangue(etat, ctx, tour, texte);
       if (choisie) return choisie;

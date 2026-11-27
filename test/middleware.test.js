@@ -554,3 +554,15 @@ test('un refus de la banque au format du bac à sable (error en texte) est un re
   assert.doesNotMatch(r.response.text, /ne répond pas/);
   assert.match(r.response.text, /insuffisant/);
 });
+
+test('USSD : un nouvel appel après un appel interrompu repart de l\'accueil, et l\'opération laissée en attente est annulée à la banque', async () => {
+  const { tour, banque } = monter();
+  const recap = await tour('Envoie 5 000 à Pierre', { canal: 'ussd' });
+  assert.equal(recap.transaction.status, 'pending');
+  const accueil = await tour('*123#', { canal: 'ussd' });
+  assert.match(accueil.response.text, /\n7\. /);
+  assert.equal(accueil.transaction.status, 'none');
+  assert.equal(banque.operations.get(recap.transaction.id).status, 'cancelled');
+  const flou = await tour('euh quoi', { canal: 'ussd' });
+  assert.match(flou.response.text, /\n1\. [\s\S]*\n7\. /, 'une demande sans suite ramène aux choix de la banque');
+});
