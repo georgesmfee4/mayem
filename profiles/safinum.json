@@ -83,7 +83,7 @@
       ]
     }
   },
-  "assistant": { "origines": [] },
+  "assistant": { "origines": ["https://safinum.cm", "https://www.safinum.cm"] },
   "ussd": {
     "code": "*123#",
     "menu": [

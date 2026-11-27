@@ -10,7 +10,8 @@
   if (!script || window.__mayemAssistant) return;
   window.__mayemAssistant = true;
   const adresse = new URL('v1/middleware', script.src).href;
-  const telephone = script.dataset.telephone || '';
+  // Le numéro du compte vient de la page qui intègre le bouton ; à défaut (bouton posé par un favori), on le demande
+  const telephone = script.dataset.telephone || (prompt('Numéro du compte (ex. 2376XXXXXXXX)') || '').replace(/\D/g, '');
   const session = crypto.randomUUID();
 
   const transparent = (c) => !c || c === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(c);
