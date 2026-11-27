@@ -335,3 +335,52 @@ test('banque injoignable : comprendre ne dépend pas d\'elle ; une demande floue
   assert.equal(salut.interpretation.intent, 'UNKNOWN');
   assert.equal(salut.response.text, 'Bonjour\nDites ou tapez ce que vous voulez faire.');
 });
+
+test('nom de langue seul : « french », « fulasi » dans une phrase demandent le français', async () => {
+  const { tour } = monter();
+  for (const [i, texte] of ['french', 'ma komo ke fulasi'].entries()) {
+    const r = await tour(texte, { langue: 'bum', telephone: `23769200${1000 + i}` });
+    assert.equal(r.interpretation.intent, 'LANGUAGE_SWITCH', texte);
+    assert.equal(r.interpretation.language, 'fr', texte);
+  }
+});
+
+test('en français, une demande comprise dans la langue nationale y fait passer et l\'opération continue ; un « oui » ne la fait pas quitter', async () => {
+  const { tour } = monter();
+  const telephone = '237692002000';
+  const debut = await tour('Je veux envoyer de l\'argent', { langue: 'fr', telephone });
+  assert.equal(debut.interpretation.language, 'fr');
+  const bulu = await tour('Me komo lom moné', { langue: 'fr', telephone });
+  assert.equal(bulu.interpretation.language, 'bum');
+  assert.equal(bulu.interpretation.intent, 'CLARIFICATION_NEEDED', 'le montant manque toujours');
+  const oui = await tour('oui', { langue: 'fr', telephone });
+  assert.equal(oui.interpretation.language, 'bum');
+});
+
+test('« retiens » : un mot inconnu prend l\'intention comprise ensuite, pour ce numéro seulement ; « oublie » l\'efface', async () => {
+  const { tour } = monter();
+  const moi = { langue: 'bum', telephone: '237692003000' };
+  const phrase = 'Ma komo yem ntanya me bili';
+  assert.equal((await tour(phrase, moi)).interpretation.intent, 'CLARIFICATION_NEEDED');
+  assert.equal((await tour('solde', moi)).interpretation.intent, 'BALANCE_INQUIRY');
+  const appris = await tour('retiens', moi);
+  assert.match(appris.response.text, /« ntanya »/);
+  assert.ok(!/\d/.test(appris.response.text));
+  assert.equal((await tour(phrase, moi)).interpretation.intent, 'BALANCE_INQUIRY');
+  assert.equal((await tour(phrase, { ...moi, telephone: '237692003001' })).interpretation.intent, 'CLARIFICATION_NEEDED', 'jamais pour un autre numéro');
+  await tour('oublie', moi);
+  assert.equal((await tour(phrase, moi)).interpretation.intent, 'CLARIFICATION_NEEDED');
+});
+
+test('« retiens que X » : seul un mot inconnu s\'apprend, jamais un mot du vocabulaire validé ni un nom du carnet', async () => {
+  const { tour } = monter();
+  const moi = { langue: 'bum', telephone: '237692004000' };
+  await tour('Me komo lom moné', moi);
+  assert.match((await tour('non, retiens que mom', moi)).response.text, /« mom »/);
+  await tour('annuler', moi);
+  const envoi = await tour('ma komo mom mone', moi);
+  assert.equal(envoi.interpretation.intent, 'CLARIFICATION_NEEDED');
+  assert.equal(envoi.transaction.status, 'none', 'un mot appris ne fait rien exécuter : il ouvre la même opération, qui attend son récapitulatif');
+  for (const texte of ['retiens que solde', 'retiens que Pierre']) assert.match((await tour(texte, moi)).response.text, /Je ne sais pas quel mot retenir/, texte);
+  assert.equal((await tour('retiens', { langue: 'bum', telephone: '237692004001' })).interpretation.intent, 'CLARIFICATION_NEEDED', 'rien à retenir');
+});

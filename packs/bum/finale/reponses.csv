@@ -70,6 +70,9 @@ RF111,aide,P2,0,Je répète.,"complet,voix",0,,
 RF112,terminer,P1,0,Merci. À bientôt.,"complet,ussd,sms,voix",30,,
 RF113,attente,P2,0,"Un instant, je vérifie.","complet,voix",0,,Pendant que le service répond.
 RF114,securite,P1,1,"Ne donnez jamais votre code PIN à personne, même à un agent de la banque.","complet,ussd,sms,voix",90,,
+RF115,apprendre,P2,0,"D'accord. Pour vous, « {word} » voudra dire :","complet,ussd,sms,voix",60,,"La demande que le mot remplace suit ce message (libellé du menu). Appris pour ce numéro seulement, jamais pour les autres."
+RF116,apprendre,P2,0,"Je ne sais pas quel mot retenir. Redites votre demande autrement, puis écrivez « retiens » quand je l'ai comprise.","complet,ussd,sms,voix",120,,"Seul un mot que Mayem ne connaît pas peut être appris."
+RF117,apprendre,P2,0,"D'accord, j'ai oublié les mots que vous m'aviez appris.","complet,ussd,sms,voix",60,,
 RF120,aide,P1,0,"J'ai compris votre demande, mais je ne peux pas encore la faire ici.","complet,ussd,sms,voix",70,,Demande comprise mais que ce service ne propose pas encore.
 RF130,transfert,P1,1,Vous allez envoyer {amount} à {name},"complet,ussd,sms,voix",60,X13,Ligne du récapitulatif affiché ligne à ligne tant que RF032 ou RF037 n'a pas de traduction validée.
 RF131,transfert,P1,1,Montant : {amount},"complet,ussd,sms,voix",40,R02,Ligne du récapitulatif affiché ligne à ligne tant que RF032 ou RF037 n'a pas de traduction validée.

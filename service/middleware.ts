@@ -6,14 +6,14 @@
 // canal se poursuit sur un autre. Elle n'est gardée qu'en mémoire, le temps de la session. Sans langue donnée par
 // la passerelle, Mayem la reconnaît aux mots de la demande (core/langue-probable.ts), ou la demande au premier appel USSD.
 
-import type { Contact } from '../core/comprendre.ts';
+import { comprendre, type Contact } from '../core/comprendre.ts';
 import { langueProbable, motsDe } from '../core/langue-probable.ts';
 import { banqueApi, type ProfilBanque } from './banque-api.ts';
 import { ecranDeChoix, langueChoisie, type Langue } from './choix-langue.ts';
 import { nouvelleSession, traiter, type Contexte, type Session, type Tour, type Transaction } from './conversation.ts';
 import { ajuster, versGsm7 } from './gsm7.ts';
 import type { LigneJournal } from './journal.ts';
-import { empreinteNumero, type Preferences } from './preferences.ts';
+import { empreinteNumero, numeroValable, type Preferences } from './preferences.ts';
 
 export interface ProfilMiddleware {
   banque: ProfilBanque;
@@ -127,7 +127,8 @@ export function creerMiddleware(o: OptionsMiddleware) {
     const ancien = await memoire.lire(cle);
     if (ancien && Date.now() - ancien.vu < DUREE_SESSION) return ancien;
     const langue = (await o.preferences.lire(tour.phone)) || o.langueParDefaut;
-    return { session: nouvelleSession(cle, tour.channel, langue), decidee: false, choix: false, accueil: false, vu: Date.now() };
+    const session = { ...nouvelleSession(cle, tour.channel, langue), habitudes: (await o.preferences.lireHabitudes?.(tour.phone)) || [] };
+    return { session, decidee: false, choix: false, accueil: false, vu: Date.now() };
   }
 
   // La langue envoyée par la passerelle vaut quand elle change ; entre-temps, celle que la personne a choisie en parlant
@@ -137,13 +138,26 @@ export function creerMiddleware(o: OptionsMiddleware) {
     if (recue) { etat.session.langue = p.langues[recue] || 'fr'; etat.decidee = true; }
   }
 
-  // Sans langue donnée par la passerelle, celle des mots de la demande : au début de la conversation, un mot propre à
-  // une langue suffit ; ensuite il en faut deux, et aucun d'une autre langue (un « oui » glissé ne change rien)
+  // La langue des mots de la demande : au début de la conversation, sans langue donnée par la passerelle, un mot propre
+  // à une langue suffit ; ensuite, ou quand la passerelle l'a donnée, il en faut deux, et aucun d'une autre langue
+  // (un « oui » glissé ne change rien)
   async function reconnaitre(etat: Etat, ctx: Contexte, texte: string) {
-    if (etat.langueRecue || !o.ctx.vocabulaires || !/\p{L}/u.test(texte)) return;
-    const ignorer = new Set((await ctx.banque.carnet().catch(() => [])).flatMap((c) => motsDe(c.nom)));
-    const langue = langueProbable(texte, o.ctx.vocabulaires, etat.decidee ? { minimum: 2, sansAutre: true, ignorer } : { ignorer });
+    if (!o.ctx.vocabulaires || !/\p{L}/u.test(texte)) return;
+    const carnet = await ctx.banque.carnet().catch(() => []);
+    const ignorer = new Set(carnet.flatMap((c) => motsDe(c.nom)));
+    const libre = langueProbable(texte, o.ctx.vocabulaires, etat.decidee ? { minimum: 2, sansAutre: true, ignorer } : { ignorer });
+    const langue = libre || versNationale(etat, ctx, carnet, texte, ignorer);
     if (langue) { etat.session.langue = langue; etat.decidee = true; }
+  }
+
+  // En français (langue donnée par le canal ou déjà choisie), une demande comprise qui porte un mot propre à la langue
+  // nationale, et aucun propre au français, fait passer à la langue nationale : l'opération en cours continue. Le
+  // retour au français garde la prudence ordinaire, car un « oui » glissé dans la langue nationale est courant.
+  function versNationale(etat: Etat, ctx: Contexte, carnet: Contact[], texte: string, ignorer: Set<string>): string | null {
+    const nationale = ctx.nationale.code;
+    if (etat.session.langue === nationale) return null;
+    if (langueProbable(texte, o.ctx.vocabulaires!, { sansAutre: true, ignorer }) !== nationale) return null;
+    return comprendre(texte, { lexiques: ctx.lexiques, carnet, termes: ctx.termes }).intention ? nationale : null;
   }
 
   async function menu(etat: Etat, ctx: Contexte): Promise<string> {
@@ -186,6 +200,7 @@ export function creerMiddleware(o: OptionsMiddleware) {
     const s = etat.session;
     const ussd = tour.channel === 'ussd';
     const avant = s.brouillon?.intention;
+    const appris = JSON.stringify(s.habitudes || []);
     let t: Tour;
     try {
       t = await traiter(ctx, s, texte);
@@ -194,6 +209,9 @@ export function creerMiddleware(o: OptionsMiddleware) {
       return corps(s, ctx.reponses.rendre({ ref: 'RF064' }, s.langue, tour.channel).texte, 'inconnue', { fin: ussd });
     }
     if (s.langue !== langueDebut) { etat.decidee = true; await o.preferences.ecrire(tour.phone, s.langue); }
+    // Sans numéro, personne à qui rattacher un mot appris : il ne survit pas au tour
+    if (!numeroValable(tour.phone)) s.habitudes = [];
+    else if (JSON.stringify(s.habitudes || []) !== appris) await o.preferences.ecrireHabitudes?.(tour.phone, s.habitudes || []);
     const j = t.journal;
     const reponse = ecran(t.texte, tour, ussd ? 182 : 2000);
     const operation = avant || s.brouillon?.intention || (ARGENT.has(j.intention || '') ? j.intention || undefined : undefined);

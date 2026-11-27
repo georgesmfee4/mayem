@@ -27,7 +27,9 @@
       "aide": "CLARIFICATION_NEEDED",
       "oui": "CLARIFICATION_NEEDED",
       "non": "CLARIFICATION_NEEDED",
-      "repeter": "CLARIFICATION_NEEDED"
+      "repeter": "CLARIFICATION_NEEDED",
+      "retenir": "UNKNOWN",
+      "oublier": "UNKNOWN"
     },
     "statuts": { "aucune": "none", "attente": "pending", "executee": "completed", "annulee": "cancelled" },
     "banque": {

@@ -9,6 +9,7 @@
 // - l'état de l'opération ne dépend pas de la langue : on peut changer de langue au milieu sans rien perdre.
 
 import { comprendre, normaliser, type Comprehension, type Contact, type Lexique, type Terme } from '../core/comprendre.ts';
+import { apprendre, lexiqueDesHabitudes, motsInconnus, type Habitude } from '../core/habitudes.ts';
 import type { Vocabulaires } from '../core/langue-probable.ts';
 import { empreinteOperation, type Operation } from '../core/operation.ts';
 import type { Banque, Demande, Preparation, Refus, TypeEnvoi } from './banque.ts';
@@ -46,6 +47,10 @@ export interface Session {
   // Devant un service relayé : l'opération complète lui est rendue (il récapitule, fait confirmer et exécute) ;
   // appelant : le numéro de la personne, pour un crédit sans autre numéro
   relais?: { appelant: string };
+  // Mots que la personne a appris à Mayem pour elle seule (« retiens »), gardés par l'hébergeur avec sa langue
+  habitudes?: Habitude[];
+  // Mots inconnus de la dernière demande non comprise, puis l'intention comprise ensuite : ce que « retiens » apprend
+  aApprendre?: { mots: string[]; intention?: string };
 }
 
 export interface Contexte {
@@ -79,6 +84,9 @@ interface Decision {
 }
 
 const ARGENT = new Set(['transfert', 'credit', 'facture']);
+// Intentions qu'un mot appris peut porter, et le libellé validé du menu qui les dit. Jamais « oui » ni une
+// correction : confirmer reste l'affaire du vocabulaire validé
+const APPRENABLES: Record<string, string> = { solde: 'U01', transfert: 'U02', historique: 'U03', credit: 'U04', facture: 'U05', frais: 'U06' };
 const SANS_CONTEXTE = new Set(['oui', 'non', 'corriger']);
 
 export function nouvelleSession(id: string, canal: string, langue: string): Session {
@@ -423,6 +431,8 @@ async function decider(ctx: Contexte, s: Session, c: Comprehension, texte: strin
     return enCours ? { morceaux: [r('RF066')], statut: 'annulee', validation: 'annulée par l\'utilisateur' } : info([r('RF068')]);
   }
   if (c.intention === 'langue' && c.langue) return changerLangue(ctx, s, c);
+  if (c.intention === 'retenir') return retenir(ctx, s, texte);
+  if (c.intention === 'oublier') { s.habitudes = []; return info([r('RF117')], 'mots appris oubliés pour ce numéro'); }
   // « N'envoie pas 5 000, envoie 10 000 » pendant une opération est une correction : la négation n'annule que si
   // aucune nouvelle valeur n'est gardée
   const corrige = Boolean(s.brouillon) && apporteValeur(c);
@@ -448,6 +458,30 @@ async function decider(ctx: Contexte, s: Session, c: Comprehension, texte: strin
     return { ...suite, morceaux: [...annonces(s, corrections), ...suite.morceaux] };
   }
   return nouvelleDemande(ctx, s, c);
+}
+
+// « retiens » : les mots inconnus de cette demande (« retiens que ntanya ») ou, à défaut, ceux de la dernière demande
+// non comprise prennent l'intention comprise depuis, pour cette personne seulement. L'opération en cours continue.
+async function retenir(ctx: Contexte, s: Session, texte: string): Promise<Decision> {
+  const carnet = await ctx.banque.carnet().catch(() => []);
+  const dits = motsInconnus(texte, ctx.lexiques, carnet);
+  const mots = dits.length ? dits : s.aApprendre?.mots || [];
+  const intention = s.aApprendre?.intention;
+  if (!intention || !mots.length) return question([r('RF116')], 'rien à retenir : aucun mot inconnu ou aucune intention comprise');
+  s.habitudes = apprendre(s.habitudes || [], mots, intention);
+  s.aApprendre = { mots: [], intention };
+  const appris = s.habitudes.filter((h) => mots.includes(h.mot)).map((h) => h.mot);
+  const morceaux = [r('RF115', { word: appris.join(', ') }), r(APPRENABLES[intention])];
+  // Tant que la phrase n'a pas de traduction validée, le libellé qui la complète reste en français avec elle
+  const enFrancais = s.langue !== 'fr' && !ctx.reponses.rendre(morceaux[0], s.langue, s.canal).traduit;
+  return { ...info(enFrancais ? morceaux.map((m) => ({ fait: ctx.reponses.rendre(m, 'fr', s.canal).texte })) : morceaux,
+    `appris pour ce numéro : ${appris.join(', ')} -> ${intention}`), parametres: { appris, intention } };
+}
+
+// Ce que « retiens » apprendra : une demande non comprise donne ses mots inconnus, une demande comprise ensuite son intention
+function noterPourApprendre(s: Session, c: Comprehension, decision: Decision, inconnus: () => string[]) {
+  if (!c.intention && decision.statut === 'clarification' && !s.brouillon) s.aApprendre = { mots: inconnus() };
+  else if (c.intention && c.intention in APPRENABLES) s.aApprendre = { mots: s.aApprendre?.mots || [], intention: c.intention };
 }
 
 async function corriger(ctx: Contexte, s: Session, c: Comprehension, texte: string): Promise<Decision> {
@@ -489,12 +523,20 @@ async function saluer(ctx: Contexte): Promise<Decision> {
   return info(prenom ? [r('RF001', { name: prenom })] : [r('RF003'), r('RF002')], 'salutation');
 }
 
+// Les mots appris par la personne ne comptent qu'après le vocabulaire validé, et jamais pour « retiens » ou « oublie » :
+// une habitude ne peut pas empêcher de l'effacer
+function comprendreAvecHabitudes(ctx: Contexte, s: Session, texte: string, carnet: Contact[]): Comprehension {
+  const validee = comprendre(texte, { lexiques: ctx.lexiques, carnet, termes: ctx.termes });
+  if (!s.habitudes?.length || validee.intention === 'retenir' || validee.intention === 'oublier') return validee;
+  return comprendre(texte, { lexiques: [...ctx.lexiques, lexiqueDesHabitudes(s.habitudes)], carnet, termes: ctx.termes });
+}
+
 export async function traiter(ctx: Contexte, s: Session, texte: string): Promise<Tour> {
   const debut = performance.now();
   // Comprendre ne dépend pas de la banque : sans carnet, on comprend sans les contacts, et seule une opération qui a
   // besoin de la banque dira qu'elle ne répond pas
   const carnet = await ctx.banque.carnet().catch(() => []);
-  const c = comprendre(texte, { lexiques: ctx.lexiques, carnet, termes: ctx.termes });
+  const c = comprendreAvecHabitudes(ctx, s, texte, carnet);
   let decision: Decision;
   const erreurs: string[] = [];
   const enCours = s.brouillon?.transaction;
@@ -506,6 +548,7 @@ export async function traiter(ctx: Contexte, s: Session, texte: string): Promise
     erreurs.push(e instanceof Error ? e.message : String(e));
     decision = { morceaux: [r('RF064')], statut: 'erreur', validation: 'erreur technique : rien exécuté' };
   }
+  noterPourApprendre(s, c, decision, () => motsInconnus(texte, ctx.lexiques, carnet));
   if (enCours && s.brouillon?.transaction !== enCours && decision.statut !== 'executee') {
     await ctx.banque.annuler(enCours).catch((e) => erreurs.push(e instanceof Error ? e.message : String(e)));
     decision = { ...decision, transaction: { id: enCours, etat: 'annulee' } };

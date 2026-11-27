@@ -350,12 +350,17 @@ export function comprendre(texte: string, { lexiques, carnet = [], termes = [] }
   // Rien ne part pour autant : l'envoi attend toujours la confirmation de l'utilisateur.
   const envoiSansVerbe = !note && !hesitation.length && montants.some((v) => !v.rejete)
     && (mentions.some((m) => !m.rejete) || tel.some((t) => !t.rejete));
+  const langue = lexiques.map((l) => premier(normal, l.langues)).find(Boolean) || null;
+  // Le nom d'une langue du vocabulaire validé (« fulasi », « french »), sans autre demande ni valeur : c'est
+  // cette langue qu'on demande, quelle que soit la façon de le dire autour
+  const langueSeule = !note && !hesitation.length && !envoiSansVerbe && !!langue && !montants.length && !tel.length;
   return {
     texte, normal,
-    intention: envoiSansVerbe ? 'transfert' : hesitation.length ? null : note ? note.intention : null,
-    score: note ? note.score : envoiSansVerbe ? SEUIL : 0,
+    intention: envoiSansVerbe ? 'transfert' : langueSeule ? 'langue' : hesitation.length ? null : note ? note.intention : null,
+    score: note ? note.score : envoiSansVerbe || langueSeule ? SEUIL : 0,
     hesitation,
-    raison: note ? `mots reconnus : ${note.mots.join(', ')}` : envoiSansVerbe ? 'une somme et un bénéficiaire, sans autre demande' : 'aucun mot connu',
+    raison: note ? `mots reconnus : ${note.mots.join(', ')}` : envoiSansVerbe ? 'une somme et un bénéficiaire, sans autre demande'
+      : langueSeule ? `nom de langue : ${langue}` : 'aucun mot connu',
     montants,
     nombres: toutes.filter((v) => !v.monnaie),
     telephones: tel,
@@ -364,7 +369,7 @@ export function comprendre(texte: string, { lexiques, carnet = [], termes = [] }
     typeFacture: lexiques.map((l) => premier(normal, l.factures)).find(Boolean) || null,
     terme: trouve,
     periode: lexiques.map((l) => premier(normal, l.periodes)).find(Boolean) || null,
-    langue: lexiques.map((l) => premier(normal, l.langues)).find(Boolean) || null,
+    langue,
     negation: negation(normal, lexiques),
     touche: /^\d{1,2}$/.test(normal) ? normal : null,
   };

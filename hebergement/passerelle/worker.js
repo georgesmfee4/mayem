@@ -28,8 +28,11 @@ export class Conversation extends DurableObject {
     this.tour ??= creerMiddleware({
       ctx: contexteEmbarque(), profil: profil.middleware, cle: this.env[profil.middleware.cle_env] || '',
       langueParDefaut: profil.langue || 'fr', langues: donnees.langues, menu: profil.ussd?.menu || [],
-      // Cet objet est celui d'un seul numéro : langue et conversation y sont rangées sans le numéro
-      preferences: { lire: async () => (await stockage.get('langue')) || null, ecrire: async (_, code) => { await stockage.put('langue', code); } },
+      // Cet objet est celui d'un seul numéro : langue, mots appris et conversation y sont rangés sans le numéro
+      preferences: {
+        lire: async () => (await stockage.get('langue')) || null, ecrire: async (_, code) => { await stockage.put('langue', code); },
+        lireHabitudes: async () => (await stockage.get('habitudes')) || [], ecrireHabitudes: async (_, liste) => { await stockage.put('habitudes', liste); },
+      },
       etats: { lire: async () => stockage.get('etat'), ecrire: async (_, etat) => { await stockage.put('etat', etat); } },
       noter: () => {},
     });
@@ -38,7 +41,8 @@ export class Conversation extends DurableObject {
 
   async fetch(requete) {
     const reponse = await this.middleware()(requete);
-    // La conversation ne survit pas à la session : effacée cinq minutes après le dernier tour ; seule la langue reste
+    // La conversation ne survit pas à la session : effacée cinq minutes après le dernier tour ; seuls la langue et les
+    // mots appris (« retiens », effacés par « oublie ») restent
     await this.ctx.storage.setAlarm(Date.now() + DUREE_SESSION);
     return reponse;
   }
