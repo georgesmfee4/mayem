@@ -258,7 +258,8 @@ export function creerMiddleware(o: OptionsMiddleware) {
   async function traduireApplication(demande: { language?: string | null; phone?: string; strings?: Record<string, TexteEcran> }) {
     const choisie = demande.language ? p.langues[demande.language] || null : (demande.phone && (await o.preferences.lire(demande.phone))) || o.langueParDefaut;
     const nationale = choisie === o.ctx.nationale.code;
-    const { strings } = traduireEcran(demande.strings || {}, nationale ? o.ctx.pack || null : null);
+    const sources = nationale ? { pack: o.ctx.pack || null, ecrans: o.ctx.ecrans, reperes: o.ctx.reperes } : { pack: null };
+    const { strings } = traduireEcran(demande.strings || {}, sources);
     return { language: nationale ? versService[choisie!] || choisie : versService.fr || 'fr', strings };
   }
 

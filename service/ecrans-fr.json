@@ -1,0 +1,5 @@
+{
+  "_lisez_moi": "Reconnaître un écran d'application par ses textes français (service/ecrans.ts). Un écran qui porte un des textes de « confirmer » demande encore l'accord de la personne : rien n'est retiré, et ce que l'application appelle « débité » s'y dit « à débiter » (deux termes distincts du glossaire). À faire relire par un francophone de l'équipe.",
+  "confirmer": ["confirmer", "valider"],
+  "avant_confirmation": {"total debite": "Total à débiter", "montant debite": "Montant à débiter"}
+}

@@ -18,7 +18,7 @@
 Les textes français viennent de packs/<langue>/finale/*.csv. Une phrase déjà validée du corpus
 (colonne reprise, ou même français exactement) arrive pré-remplie : on ne la refait pas.
 """
-import collections, csv, json, pathlib, re, sys, unicodedata
+import collections, csv, json, pathlib, re, subprocess, sys, unicodedata
 try:
     from openpyxl import Workbook
 except ImportError:
@@ -976,6 +976,73 @@ def classeur_revue_collecte(source):
     return wb
 
 
+ECRANS_APPLI = 'Écrans appli'
+NOMS_ECRANS = {'commun': 'Partout (menu, boutons)', 'accueil': 'Accueil', 'envoi': "Envoyer de l'argent", 'paiement': 'Payer',
+               'relecture': 'Relecture avant confirmation', 'reçu': 'Reçu', 'historique': 'Historique', 'erreurs': "Messages d'erreur"}
+
+
+def ecrans_actuels(liste):
+    """Ce que Mayem affiche aujourd'hui pour chaque texte (tools/ecrans-actuels.js) : clé -> traduction validée ou ''"""
+    sortie = subprocess.run(['node', '--experimental-strip-types', '--disable-warning=ExperimentalWarning', str(racine / 'tools' / 'ecrans-actuels.js'),
+                             liste, '--langue', DOSSIER.name], cwd=racine, capture_output=True, text=True, encoding='utf-8', check=True)
+    return json.loads(sortie.stdout)
+
+
+def classeur_ecrans_appli(liste):
+    """Les textes d'une application bancaire (profiles/<service>-ecrans.csv), une ligne par texte. Mayem reconnaît
+    chaque texte à son français : la traduction signée sert pour tout écran qui dit la même chose."""
+    with open(racine / liste, encoding='utf-8-sig', newline='') as f:
+        textes = list(csv.DictReader(f))
+    actuels = ecrans_actuels(liste)
+    wb = Workbook()
+    mode_emploi(wb, f"Traduire les écrans de l'application bancaire en {LANGUE}", [
+        "L'application de la banque (sur téléphone et sur ordinateur) affiche des textes en français. Mayem les remplace par "
+        f"leur traduction en {LANGUE}, écran par écran. Ce tableur contient tous ces textes, un par ligne.",
+        '',
+        'CE QUE VOUS FAITES',
+        f"• Colonne H : écrivez la traduction en {LANGUE} du texte français de la colonne C.",
+        "• Quand la colonne H est déjà remplie, c'est une traduction déjà validée que Mayem affiche aujourd'hui : relisez-la. "
+        "Si elle convient pour cet écran, laissez-la et signez. Sinon, remplacez-la.",
+        '• Colonnes I et J : deux personnes différentes. Celle qui écrit, puis celle qui vérifie. Sans les deux noms, la ligne ne sert pas.',
+        "• Colonne L : une remarque si un texte n'est pas clair.",
+        '',
+        "LA PLACE SUR L'ÉCRAN",
+        "• Colonne E : le nombre de signes maximum (lettres et espaces), quand la place est comptée : onglets, boutons, pastilles. "
+        "La colonne K compte les signes de votre traduction ; elle devient rouge si c'est trop long. Une traduction trop longue "
+        "n'est pas affichée : cherchez un mot plus court qui garde le sens.",
+        '',
+        'LES CASES ENTRE ACCOLADES',
+        "• {name}, {amount}, {phone}, {operator}, {biller}, {fee}, {max}, {missing} sont remplis par l'application (un nom, un montant, "
+        "un numéro…). Gardez-les exactement, sans les traduire. Vous pouvez les déplacer dans la phrase. La colonne F les rappelle.",
+        '',
+        'QUELQUES TEXTES PARTICULIERS',
+        "• « Total à débiter » (relecture) : rien n'est encore retiré, la personne n'a pas confirmé. Ne pas écrire « total débité ».",
+        "• Les bulles d'aide (help) expliquent un mot de la banque à quelqu'un qui n'a jamais eu de compte : simple et concret.",
+        "• « Envoyer » n'a pas toujours le même sens : la colonne D dit si c'est un onglet, un bouton ou un titre.",
+        "• Colonne M : « à vérifier » veut dire que l'équipe n'a pas encore vu ce texte exact sur l'écran. Traduisez-le quand même.",
+        '',
+        *REGLES_COMMUNES,
+        '',
+        f'RETOUR : renvoyez le fichier rempli. Import : python tools/import_finale.py ecrans-appli-{LANGUE}.xlsx',
+    ])
+    ws = feuille(wb, ECRANS_APPLI, ['Clé', 'Écran', 'Texte français', "Ce que c'est", 'Place max (signes)', 'À garder tel quel',
+                                   f'Déjà validé dans Mayem', f'Traduction {LANGUE}', 'Écrit par', 'Vérifié par', 'Signes', 'Remarque',
+                                   "Texte vu sur l'écran"], [22, 18, 40, 30, 10, 18, 30, 40, 14, 14, 8, 26, 12])
+    ordre = list(NOMS_ECRANS)
+    for t in sorted(textes, key=lambda t: ordre.index(t['ecran']) if t['ecran'] in ordre else len(ordre)):
+        deja = actuels.get(t['cle'], '')
+        cases = ' '.join(sorted(set(re.findall(r'\{[a-z_]+\}', t['fr']))))
+        ws.append([t['cle'], NOMS_ECRANS.get(t['ecran'], t['ecran']), t['fr'], t['contexte'], int(t['max']) if t['max'] else '', cases,
+                   deja, deja, '', '', '', '', t['vu']])
+    mettre_en_forme(ws, {8, 9, 10})
+    for n in range(2, ws.max_row + 1):
+        for c in (1, 2, 3, 4, 5, 6, 7, 11, 13):
+            ws.cell(n, c).fill = DEJA
+    longueur(ws, 8, 11, 'E')
+    ws.auto_filter.ref = f'A1:M{ws.max_row}'
+    return wb
+
+
 def main():
     autres = {'--complement': ('finale-1b-demandes', lambda: classeur_demandes(complement=True)),
               '--test2': ('finale-4b-test-aveugle-2', lambda: classeur_test('test-2.csv', 'Test 2')),
@@ -987,6 +1054,11 @@ def main():
             fabriquer().save(chemin)
             print(chemin.name)
             return
+    if '--ecrans-appli' in sys.argv:
+        chemin = racine / f'ecrans-appli-{LANGUE}.xlsx'
+        classeur_ecrans_appli(sys.argv[sys.argv.index('--ecrans-appli') + 1]).save(chemin)
+        print(chemin.name)
+        return
     if '--collecte-termes' in sys.argv:
         chemin = racine / f'collecte-termes-{LANGUE}.xlsx'
         classeur_termes_collecte().save(chemin)

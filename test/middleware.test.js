@@ -494,3 +494,20 @@ test('écran d\'application à traduire (mobile, web) : toutes les clés, traduc
   assert.equal(banque.appels.length, 0);
   void tour;
 });
+
+test('écran d\'application reconnu à ses textes : avant confirmation « Total débité » se dit « total à débiter » ; une traduction d\'écran signée passe en premier si elle tient', async () => {
+  const { ctx } = monter();
+  const terme = (fr) => pack.glossaire.find((t) => t.terme.split('/').map((f) => f.trim()).includes(fr)).cible.split('/')[0].trim().toLowerCase();
+  const passerelle = (c) => creerPasserelle({ ctx: c, pack, profil, appeler: async () => { throw new Error('aucun appel bancaire'); }, cleBanque: CLE });
+  const ecran = async (c, strings) => (await (await passerelle(c).traiter(new Request('http://mayem.test/v1/middleware', { method: 'POST',
+    body: JSON.stringify({ trace_id: 't', team_id: 'mayem', channel: 'web', type: 'ui_translation', session_id: 's', phone: '237692006000', language: 'bum', strings }) }))).json()).strings;
+  const releve = await ecran(ctx, { total: { text: 'Total débité' }, ok: { text: 'Confirmer' } });
+  assert.equal(releve.total.toLowerCase(), terme('total à débiter'), 'avant confirmation : rien n\'est encore retiré');
+  const recu = await ecran(ctx, { total: { text: 'Total débité' }, fin: { text: 'Terminer' } });
+  assert.equal(recu.total.toLowerCase(), terme('total débité'), 'après confirmation : le terme fidèle');
+  const signee = pack.phrases.find((p) => p.valide && p.cible && p.cible.length <= 10).cible;
+  const avecEcrans = { ...ctx, ecrans: [{ fr: 'Tout voir', cible: signee }, { fr: 'Historique', cible: 'une traduction bien trop longue pour un onglet' }] };
+  const r = await ecran(avecEcrans, { voir: { text: 'Tout voir', max_chars: 20 }, onglet: { text: 'Historique', max_chars: 12 } });
+  assert.equal(r.voir, signee);
+  assert.equal(r.onglet, 'Historique', 'trop long pour la place : le français');
+});

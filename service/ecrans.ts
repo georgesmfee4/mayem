@@ -1,14 +1,26 @@
 // Les écrans d'une application bancaire à traduire (mobile, web) : la passerelle envoie les textes français d'un
-// écran, un par clé, et l'application s'affiche avec ce qu'on lui rend. Chaque texte n'est remplacé que par une
-// traduction validée : une phrase du pack (chiffres vérifiés par le moteur), ou un modèle validé aux mêmes
-// emplacements ({name}, {amount}…), que l'application remplit elle-même. Sinon il reste en français. Toutes les clés
-// sont rendues. Une traduction qui perd un emplacement ou dépasse la place du texte (max_chars) cède au français.
+// écran, un par clé, et l'application s'affiche avec ce qu'on lui rend. Mayem reconnaît chaque texte à son français,
+// jamais à la clé de l'application : une traduction validée pour un écran sert à toute application qui dit la même
+// chose. Ordre : traduction d'écran signée des locuteurs (qui tient dans la place), terme validé du glossaire pour un
+// libellé qui en est un, phrase validée du pack (chiffres
+// vérifiés par le moteur), modèle validé aux mêmes emplacements ({name}, {amount}…), que l'application remplit
+// elle-même. Sinon le français. Toutes les clés sont rendues ; une traduction qui perd un emplacement ou dépasse la
+// place du texte (max_chars) cède au français.
 
 import { normaliser, traduire } from '../core/moteur.ts';
+import { traduireTerme } from '../core/termes.ts';
 import type { Pack } from '../core/types.ts';
 
 export interface TexteEcran { text: string; context?: string; max_chars?: number | null }
+// Traduction d'un texte d'écran, signée de deux noms (finale/ecrans.csv), sans les noms
+export interface TraductionEcran { fr: string; cible: string }
+// Comment reconnaître un écran qui attend encore la confirmation (service/ecrans-fr.json)
+export interface Reperes { confirmer: string[]; avant_confirmation: Record<string, string> }
+export interface Sources { pack: Pack | null; ecrans?: TraductionEcran[]; reperes?: Reperes }
 export interface Bilan { traduits: number; total: number }
+
+// Forme de comparaison : sans majuscules ni accents, espaces réduits, ponctuation finale ôtée
+const comparable = (texte: string) => normaliser(texte).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[\s.!?:;,]+$/, '');
 
 // Même règle que la passerelle : noms en minuscules, sans doublon, triés
 const emplacements = (texte: string) => [...new Set(texte.match(/\{[a-z_]+\}/g) || [])].sort().join(',');
@@ -23,22 +35,47 @@ function modeles(pack: Pack): Map<string, string> {
   return table;
 }
 
-function traduction(texte: string, pack: Pack): string | null {
-  if (/\{\w+\}/.test(texte)) return modeles(pack).get(normaliser(texte)) || null;
-  const resultat = traduire(texte, pack);
-  return resultat && resultat.statut === 'ok' && resultat.sortie ? resultat.sortie : null;
+const parTexte = new WeakMap<TraductionEcran[], Map<string, string[]>>();
+function traductionsEcran(ecrans: TraductionEcran[]): Map<string, string[]> {
+  let table = parTexte.get(ecrans);
+  if (!table) {
+    table = new Map();
+    for (const e of ecrans) table.set(comparable(e.fr), [...(table.get(comparable(e.fr)) || []), e.cible]);
+    parTexte.set(ecrans, table);
+  }
+  return table;
 }
 
-export function traduireEcran(textes: Record<string, TexteEcran>, pack: Pack | null): { strings: Record<string, string>; bilan: Bilan } {
+function candidates(texte: string, { pack, ecrans = [] }: Sources): string[] {
+  const propres = traductionsEcran(ecrans).get(comparable(texte)) || [];
+  if (!pack) return propres;
+  if (/\{\w+\}/.test(texte)) return [...propres, modeles(pack).get(normaliser(texte)) || ''].filter(Boolean);
+  // Un libellé qui est exactement un terme du glossaire prend ce terme : le glossaire fait référence pour la
+  // terminologie (« Total à débiter » : le terme validé, pas une phrase qui le dit autrement)
+  const terme = traduireTerme(texte, pack);
+  const resultat = traduire(texte, pack);
+  return [...propres, ...(terme ? [terme.traduction] : []), ...(resultat && resultat.statut === 'ok' && resultat.sortie ? [resultat.sortie] : [])];
+}
+
+// Un écran qui porte un bouton de confirmation n'a encore rien retiré : « Total débité » s'y lit « Total à débiter »
+function avantConfirmation(textes: Record<string, TexteEcran>, reperes?: Reperes): boolean {
+  if (!reperes) return false;
+  const confirmer = new Set(reperes.confirmer.map(comparable));
+  return Object.values(textes).some((e) => confirmer.has(comparable(e?.text || '')));
+}
+
+export function traduireEcran(textes: Record<string, TexteEcran>, sources: Sources): { strings: Record<string, string>; bilan: Bilan } {
   const strings: Record<string, string> = {};
   const bilan = { traduits: 0, total: 0 };
+  const avant = avantConfirmation(textes || {}, sources.reperes);
   for (const [cle, entree] of Object.entries(textes || {})) {
-    const francais = typeof entree?.text === 'string' ? entree.text : '';
+    const original = typeof entree?.text === 'string' ? entree.text : '';
+    const francais = (avant && sources.reperes?.avant_confirmation[comparable(original)]) || original;
     bilan.total++;
-    const cible = pack && francais.trim() ? traduction(francais, pack) : null;
-    const tient = cible && emplacements(cible) === emplacements(francais) && (!entree.max_chars || [...cible].length <= entree.max_chars);
-    strings[cle] = tient ? cible! : francais;
-    if (tient) bilan.traduits++;
+    const tient = (cible: string) => emplacements(cible) === emplacements(francais) && (!entree.max_chars || [...cible].length <= entree.max_chars);
+    const cible = francais.trim() && sources.pack ? candidates(francais, sources).find(tient) : undefined;
+    strings[cle] = cible || francais;
+    if (cible) bilan.traduits++;
   }
   return { strings, bilan };
 }

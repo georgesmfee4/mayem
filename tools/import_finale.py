@@ -757,6 +757,33 @@ def classeur_de_page(fichiers):
     return wb, chemin
 
 
+def importer_ecrans_appli(wb):
+    """Tableur des écrans d'une application (kit_finale.py --ecrans-appli) : chaque texte signé de deux noms, mêmes cases
+    {…} et mêmes chiffres que le français, sans dépasser la place de l'écran, va dans finale/ecrans.csv. Mayem le
+    retrouve à son français, quelle que soit l'application. Une ligne réimportée remplace la précédente (même clé)."""
+    entetes = ['cle', 'fr', 'cible', 'ecrit_par', 'verifie_par']
+    nouvelles = {}
+    for r in list(wb['Écrans appli'].iter_rows(values_only=True))[1:]:
+        cle, francais, place, brute = texte(r[0]), texte(r[2]), r[4], texte(r[7])
+        if not cle or not brute or brute.lower() in SANS_OBJET:
+            continue
+        if not deux_noms(r[8], r[9]):
+            R.attente.append(f'{cle} : deux noms différents attendus (« Écrit par », « Vérifié par »)')
+            continue
+        traduction = preparer(cle, 'écran', francais, brute)
+        if not traduction:
+            continue
+        if isinstance(place, (int, float)) and place > 0 and len(traduction) > place:
+            R.refus.append(f'{cle} (écran) : {len(traduction)} signes pour {int(place)} de place | {brute}')
+            continue
+        nouvelles[cle] = [cle, francais, traduction, texte(r[8]), texte(r[9])]
+        R.entrees.append(cle)
+    _, lignes = lire_csv(FINALE / 'ecrans.csv') if (FINALE / 'ecrans.csv').exists() else (entetes, [])
+    gardees = [l for l in lignes if l[0] not in nouvelles] + list(nouvelles.values())
+    ecrire_csv(FINALE / 'ecrans.csv', entetes, gardees, bom=False)
+    print(f"ecrans.csv : {len(nouvelles)} texte(s) d'écran importé(s), {len(gardees)} en tout")
+
+
 def main():
     global EXCLUSIONS_ACTIVES
     fichiers = [a for a in ARGS if not a.startswith('--')]
@@ -811,8 +838,10 @@ def main():
             importer_termes_revus(wb)
         if 'Instructions_Locuteurs' in onglets:
             corpus.update(importer_collecte(wb))
+        if 'Écrans appli' in onglets:
+            importer_ecrans_appli(wb)
         if not onglets & {'Réponses', 'Demandes', 'Nombres', 'Termes à expliquer', 'Test', 'Test 2', 'Écriture USSD', 'Scénarios',
-                          'Vocabulaire', 'Termes revus', 'Instructions_Locuteurs'}:
+                          'Vocabulaire', 'Termes revus', 'Instructions_Locuteurs', 'Écrans appli'}:
             print(f'{chemin} : tableur non reconnu, ignoré')
     if corpus:
         ajouter_corpus(corpus)

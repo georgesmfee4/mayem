@@ -5,6 +5,7 @@
 import type { Lexique, Terme } from '../core/comprendre.ts';
 import type { Pack } from '../core/types.ts';
 import type { Banque } from './banque.ts';
+import type { Reperes, TraductionEcran } from './ecrans.ts';
 import type { Contexte } from './conversation.ts';
 import { creerReponses, type Explication, type Modele, type Variante } from './reponses.ts';
 
@@ -24,6 +25,9 @@ export interface DonneesContexte {
   gsm7?: [string, string][];
   // Textes validés qui gardent leurs accents sur ce canal : sans eux, ils se confondraient avec un autre
   gsm7Gardes?: string[];
+  // Écrans d'application : traductions signées des locuteurs, et repères pour reconnaître un écran
+  ecrans?: TraductionEcran[];
+  reperes?: Reperes;
 }
 
 export function contexteDepuis(d: DonneesContexte, banque: Banque): Contexte {
@@ -38,5 +42,7 @@ export function contexteDepuis(d: DonneesContexte, banque: Banque): Contexte {
     gsm7: new Map(d.gsm7 || []),
     gsm7Gardes: new Set(d.gsm7Gardes || []),
     pack: d.pack,
+    ecrans: d.ecrans || [],
+    reperes: d.reperes,
   };
 }
