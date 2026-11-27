@@ -64,7 +64,7 @@
         "solde": ["balance", "new_balance", "available_balance", "data.balance", "account.balance"],
         "liste": ["transactions", "beneficiaries", "billers", "items", "data"],
         "nom": ["name", "counterparty", "beneficiary_name"],
-        "telephone": ["phone", "msisdn", "to"],
+        "telephone": ["phone", "msisdn", "to"], "depuis": ["from"], "statut": ["status"],
         "montant": ["amount"],
         "date": ["date", "created_at"],
         "sens": ["direction"],
@@ -74,9 +74,10 @@
         "id": ["id", "transaction_id"],
         "reference": ["reference", "id"],
         "code": ["error.code", "error", "code"],
-        "facturier": ["code", "id", "name"]
+        "facturier": ["code", "id", "name"], "facture_de": ["biller"]
       },
       "entrant": ["in", "incoming", "credit"],
+      "ecartes": ["cancelled", "failed"],
       "facturiers": [
         { "code": "ENEO", "type": "electricite" }, { "code": "CAMWATER", "type": "eau" },
         { "code": "CANAL", "type": "television" }, { "code": "CAMTEL", "type": "internet" }

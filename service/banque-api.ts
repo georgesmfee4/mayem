@@ -21,6 +21,8 @@ export interface ProfilBanque {
   champs: Record<string, string[]>;
   // Valeurs du sens d'une opération qui disent qu'elle est entrée sur le compte
   entrant: string[];
+  // États d'une opération qui n'a rien fait sur le compte (annulée, échouée)
+  ecartes?: string[];
   // Facturiers que la documentation du service annonce, avec le genre de facture : la liste de la banque passe
   // avant, celle-ci sert quand la banque ne la donne pas
   facturiers?: Facturier[];
@@ -70,8 +72,12 @@ export function banqueApi({ profil: p, cle, trace, telephone, appeler = fetch }:
   };
   const mouvement = (o: unknown): Mouvement => {
     const type = texte(o, 'type');
-    const genre = type === p.types.credit ? 'credit' : type === p.types.facture ? 'facture' : p.entrant.includes(texte(o, 'sens').toLowerCase()) ? 'recu' : 'envoi';
-    return { date: texte(o, 'date').slice(0, 10), type: genre, montant: Math.abs(nombre(o, 'montant')), nom: texte(o, 'nom') || texte(o, 'telephone') };
+    // Sans sens donné, une opération qui ne part pas de ce compte y est entrée
+    const depuis = numeroLocal(texte(o, 'depuis'));
+    const entre = texte(o, 'sens') ? p.entrant.includes(texte(o, 'sens').toLowerCase()) : Boolean(depuis) && depuis !== moi;
+    const genre = type === p.types.credit ? 'credit' : type === p.types.facture ? 'facture' : entre ? 'recu' : 'envoi';
+    const autre = entre ? texte(o, 'depuis') : texte(o, 'telephone');
+    return { date: texte(o, 'date').slice(0, 10), type: genre, montant: Math.abs(nombre(o, 'montant')), nom: texte(o, 'nom') || texte(o, 'facture_de') || autre };
   };
   const corpsDe = (d: Demande) => ({ type: p.types[d.intention], from: moi, amount: d.montant,
     ...(d.intention === 'facture' ? { biller: d.facture } : d.intention === 'retrait' ? {} : { to: numeroLocal(d.telephone) }) });
@@ -95,7 +101,8 @@ export function banqueApi({ profil: p, cle, trace, telephone, appeler = fetch }:
     },
     carnet: async () => liste((await appel('beneficiaires', { phone: moi, q: '' })).donnees).map(contact),
     solde: async () => nombre(await compte(), 'solde'),
-    historique: async () => liste((await appel('historique', { phone: moi })).donnees).map(mouvement),
+    // Une opération annulée ou échouée n'a rien fait sur le compte : elle n'est pas dans l'historique dit
+    historique: async () => liste((await appel('historique', { phone: moi })).donnees).filter((o) => !(p.ecartes || []).includes(texte(o, 'statut'))).map(mouvement),
     bareme: async () => null,
     frais: async (montant) => nombre((await appel('frais', { amount: montant })).donnees, 'frais'),
     plafond: async () => p.plafond,

@@ -91,6 +91,25 @@ export default {
     }
     const origine = requete.headers.get('origin');
     if (origine && !autorisee(origine, url)) return json({ erreur: 'origine non autorisée' }, 403);
+    // Vérifier la banque depuis l'hébergeur : un seul appel en lecture (le compte), dont on ne rend que le code, la durée
+    // et le code d'erreur ; ni le contenu ni la clé
+    if (requete.method === 'GET' && url.pathname === '/sante/banque') {
+      if (tropDeRequetes(requete.headers.get('cf-connecting-ip') || 'inconnue')) return json({ erreur: 'trop de demandes' }, 429);
+      const { banque, cle_env } = donnees.profil.middleware;
+      const tel = (url.searchParams.get('tel') || '').replace(/\D/g, '').slice(-9);
+      if (tel.length !== 9) return json({ erreur: 'numéro attendu : ?tel=2376XXXXXXXX' }, 400);
+      const debut = Date.now();
+      try {
+        const r = await fetch(`${banque.base}/${banque.chemins.compte.replace('{phone}', tel)}`, {
+          headers: { [banque.entetes.cle]: env[cle_env] || '', [banque.entetes.trace]: `sante-${debut}`, accept: 'application/json' },
+          signal: AbortSignal.timeout(8000),
+        });
+        const corps = await r.json().catch(() => ({}));
+        return json({ cle: Boolean(env[cle_env]), http: r.status, ms: Date.now() - debut, delai_mayem_ms: banque.delai_ms, erreur: typeof corps.error === 'string' ? corps.error : corps.error?.code || null });
+      } catch (e) {
+        return json({ cle: Boolean(env[cle_env]), http: null, ms: Date.now() - debut, delai_mayem_ms: banque.delai_ms, erreur: String(e?.name || e) });
+      }
+    }
     if (requete.method === 'GET' && url.pathname === '/sante') {
       return json({ service: 'Mayem', mode: 'couche intermédiaire', profil: donnees.profil.nom, pack: donnees.contexte.pack.version, langues: donnees.langues, empreinte: env.MAYEM_SEL ? 'avec secret' : 'sans secret' });
     }
