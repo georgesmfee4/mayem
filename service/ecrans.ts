@@ -29,8 +29,25 @@ const modelesParPack = new WeakMap<Pack, Map<string, string>>();
 function modeles(pack: Pack): Map<string, string> {
   let table = modelesParPack.get(pack);
   if (!table) {
-    table = new Map(pack.phrases.filter((p) => p.valide && p.cible && /\{\w+\}/.test(p.fr)).map((p) => [normaliser(p.fr), p.cible!]));
+    // Une paraphrase vérifiée (« Bonjour {name} » pour « Bonjour, {name} ») mène à la même traduction validée
+    table = new Map(pack.phrases.filter((p) => p.valide && p.cible && /\{\w+\}/.test(p.fr))
+      .flatMap((p) => [p.fr, ...(p.variantes || [])].filter((fr) => /\{\w+\}/.test(fr)).map((fr): [string, string] => [comparable(fr), p.cible!])));
     modelesParPack.set(pack, table);
+  }
+  return table;
+}
+
+// Le texte de l'écran est mot pour mot une phrase validée ou l'une de ses paraphrases vérifiées : rien à deviner,
+// même pour un libellé d'un mot (« Mes opérations », « Effectuée »), que le sens reconnu laisse de côté
+const exactsParPack = new WeakMap<Pack, Map<string, string>>();
+function exacts(pack: Pack): Map<string, string> {
+  let table = exactsParPack.get(pack);
+  if (!table) {
+    table = new Map();
+    for (const p of pack.phrases.filter((q) => q.valide && q.cible && !/\{\w+\}/.test(q.fr))) {
+      for (const fr of [p.fr, ...(p.variantes || [])]) if (!table.has(comparable(fr))) table.set(comparable(fr), p.cible!);
+    }
+    exactsParPack.set(pack, table);
   }
   return table;
 }
@@ -49,12 +66,14 @@ function traductionsEcran(ecrans: TraductionEcran[]): Map<string, string[]> {
 function candidates(texte: string, { pack, ecrans = [] }: Sources): string[] {
   const propres = traductionsEcran(ecrans).get(comparable(texte)) || [];
   if (!pack) return propres;
-  if (/\{\w+\}/.test(texte)) return [...propres, modeles(pack).get(normaliser(texte)) || ''].filter(Boolean);
+  if (/\{\w+\}/.test(texte)) return [...propres, modeles(pack).get(comparable(texte)) || ''].filter(Boolean);
   // Un libellé qui est exactement un terme du glossaire prend ce terme : le glossaire fait référence pour la
   // terminologie (« Total à débiter » : le terme validé, pas une phrase qui le dit autrement)
   const terme = traduireTerme(texte, pack);
+  const exact = exacts(pack).get(comparable(texte));
   const resultat = traduire(texte, pack);
-  return [...propres, ...(terme ? [terme.traduction] : []), ...(resultat && resultat.statut === 'ok' && resultat.sortie ? [resultat.sortie] : [])];
+  return [...propres, ...(terme ? [terme.traduction] : []), ...(exact ? [exact] : []),
+    ...(resultat && resultat.statut === 'ok' && resultat.sortie ? [resultat.sortie] : [])];
 }
 
 // Un écran qui porte un bouton de confirmation n'a encore rien retiré : « Total débité » s'y lit « Total à débiter »
