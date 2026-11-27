@@ -72,6 +72,8 @@ export interface OptionsMiddleware {
   preferences: Preferences;
   etats?: Memoire;
   noter: (ligne: LigneJournal) => void;
+  // Clé secrète de l'hébergeur pour l'empreinte des numéros (service/preferences.ts)
+  sel?: string;
   appeler?: typeof fetch;
 }
 
@@ -307,7 +309,7 @@ export function creerMiddleware(o: OptionsMiddleware) {
     if (ecranApplication) return json(await traduireApplication(ecranApplication));
     const tour = lireTour(brut);
     if (!tour) return json(corps(nouvelleSession('', 'web', 'fr'), o.ctx.reponses.rendre({ ref: 'RF056' }, 'fr').texte, 'inconnue', { fin: true }));
-    const cle = await empreinteNumero(tour.phone);
+    const cle = await empreinteNumero(tour.phone, o.sel);
     const etat = await etatDe(tour, cle);
     const reponse = await repondre(etat, tour);
     await memoire.ecrire(cle, etat);

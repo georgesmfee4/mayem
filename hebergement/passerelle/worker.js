@@ -14,6 +14,16 @@ import { creerMiddleware } from '../../service/middleware.ts';
 import { empreinteNumero } from '../../service/preferences.ts';
 
 const TAILLE_MAX = 64 * 1024;
+const TOURS_PAR_NUMERO = 30;
+const REQUETES_PAR_ADRESSE = 120;
+// Limite par adresse IP, gardée par l'instance qui reçoit la requête : un garde-fou contre l'inondation, pas un compte exact
+const parAdresse = new Map();
+function tropDeRequetes(adresse) {
+  const maintenant = Date.now();
+  const f = parAdresse.get(adresse);
+  if (!f || maintenant - f.debut > 60_000) { parAdresse.set(adresse, { debut: maintenant, n: 1 }); if (parAdresse.size > 5000) parAdresse.clear(); return false; }
+  return ++f.n > REQUETES_PAR_ADRESSE;
+}
 const DUREE_SESSION = 5 * 60_000;
 const json = (corps, statut = 200) => new Response(JSON.stringify(corps), {
   status: statut, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
@@ -37,11 +47,16 @@ export class Conversation extends DurableObject {
       },
       etats: { lire: async () => stockage.get('etat'), ecrire: async (_, etat) => { await stockage.put('etat', etat); } },
       noter: () => {},
+      sel: this.env.MAYEM_SEL || '',
     });
     return this.tour;
   }
 
   async fetch(requete) {
+    // Au plus TOURS_PAR_NUMERO tours par minute pour un même numéro : au-delà, ce n'est plus une personne qui tape
+    const maintenant = Date.now();
+    if (!this.fenetre || maintenant - this.fenetre.debut > 60_000) this.fenetre = { debut: maintenant, tours: 0 };
+    if (++this.fenetre.tours > TOURS_PAR_NUMERO) return json({ erreur: 'trop de demandes, réessayez dans une minute' }, 429);
     const reponse = await this.middleware()(requete);
     // La conversation ne survit pas à la session : effacée cinq minutes après le dernier tour ; seuls la langue et les
     // mots appris (« retiens », effacés par « oublie ») restent
@@ -77,14 +92,20 @@ export default {
     const origine = requete.headers.get('origin');
     if (origine && !autorisee(origine, url)) return json({ erreur: 'origine non autorisée' }, 403);
     if (requete.method === 'GET' && url.pathname === '/sante') {
-      return json({ service: 'Mayem', mode: 'couche intermédiaire', profil: donnees.profil.nom, pack: donnees.contexte.pack.version, langues: donnees.langues });
+      return json({ service: 'Mayem', mode: 'couche intermédiaire', profil: donnees.profil.nom, pack: donnees.contexte.pack.version, langues: donnees.langues, empreinte: env.MAYEM_SEL ? 'avec secret' : 'sans secret' });
     }
     if (requete.method !== 'POST' || url.pathname !== '/v1/middleware') return json({ erreur: 'adresse inconnue' }, 404);
+    if (tropDeRequetes(requete.headers.get('cf-connecting-ip') || 'inconnue')) return json({ erreur: 'trop de demandes, réessayez dans une minute' }, 429);
     const corps = await requete.text();
     if (corps.length > TAILLE_MAX) return json({ erreur: 'trop grand' }, 413);
     let telephone = '';
-    try { telephone = String(JSON.parse(corps).phone || ''); } catch { /* tour mal formé : la couche répond quand même */ }
-    const objet = env.CONVERSATIONS.get(env.CONVERSATIONS.idFromName(telephone ? await empreinteNumero(telephone) : 'sans-numero'));
+    let equipe = '';
+    try { const tour = JSON.parse(corps); telephone = String(tour.phone || ''); equipe = String(tour.team_id || ''); } catch { /* tour mal formé : la couche répond quand même */ }
+    // Seules les équipes que le profil nomme peuvent faire agir la couche (passerelle du service, assistant Mayem) ;
+    // une liste vide laisse tout passer
+    const equipes = donnees.profil.middleware.appelants?.equipes || [];
+    if (equipes.length && !equipes.includes(equipe)) return json({ erreur: 'appelant non autorisé' }, 403);
+    const objet = env.CONVERSATIONS.get(env.CONVERSATIONS.idFromName(telephone ? await empreinteNumero(telephone, env.MAYEM_SEL || '') : 'sans-numero'));
     const reponse = await objet.fetch(new Request(requete.url, { method: 'POST', body: corps, headers: { 'content-type': 'application/json' } }));
     return new Response(reponse.body, { status: reponse.status, headers: { ...Object.fromEntries(reponse.headers), ...croisement(requete, url) } });
   },

@@ -609,3 +609,12 @@ test('facture en une phrase : le facturier nommé et le montant sans devise sont
   await autre.tour('15000');
   assert.match((await autre.tour('2')).response.text, /CAMWATER[\s\S]*15 000 FCFA/);
 });
+
+test('empreinte du numéro : avec le sel de l\'hébergeur, un HMAC stable, différent de l\'empreinte sans secret', async () => {
+  const { empreinteNumero } = await import('../service/preferences.ts');
+  const avec = await empreinteNumero('+237 677 12 34 56', 'sel-secret');
+  assert.match(avec, /^[0-9a-f]{64}$/);
+  assert.equal(avec, await empreinteNumero('677123456', 'sel-secret'));
+  assert.notEqual(avec, await empreinteNumero('677123456'));
+  assert.notEqual(avec, await empreinteNumero('677123456', 'autre-sel'));
+});

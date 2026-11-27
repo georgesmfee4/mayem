@@ -3,7 +3,7 @@
   "nom": "Bac à sable de la finale",
   "langue": "bum",
   "middleware": {
-    "cle_env": "MAYEM_CLE_BANQUE",
+    "cle_env": "MAYEM_CLE_BANQUE", "appelants": { "equipes": [] },
     "declaration": { "chemin": "sandbox/endpoint", "canaux": ["ussd", "mobile", "web", "sms", "atm", "ivr"] },
     "devise": "XAF",
     "langues": { "fr": "fr", "bum": "bum" },
