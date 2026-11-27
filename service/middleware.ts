@@ -90,7 +90,7 @@ function cleIntention(t: Tour, operation: string | undefined): string {
   return (j.intention === 'langue' ? 'langue'
     : j.statut === 'executee' ? 'confirmer'
       : j.statut === 'annulee' ? 'annuler'
-        : j.validation.startsWith('corrigée') ? 'corriger'
+        : j.validation.startsWith('corrigée') || j.validation.startsWith('correction') ? 'corriger'
           : j.statut === 'clarification' ? 'question'
             : j.statut === 'en_attente_confirmation' || j.statut === 'refusee' ? operation || j.intention
               : j.intention) || 'inconnue';

@@ -16,7 +16,7 @@ import type { Banque, Demande, Preparation, Refus, TypeEnvoi } from './banque.ts
 import { date, montant, pourcentage, telephone, type Morceau, type Rendu, type Reponses } from './reponses.ts';
 import { ligneJournal, type LigneJournal, type Statut } from './journal.ts';
 
-type Attente = 'montant' | 'beneficiaire' | 'choix_contact' | 'confirmation' | 'type_facture';
+type Attente = 'montant' | 'beneficiaire' | 'choix_contact' | 'confirmation' | 'type_facture' | 'correction';
 type IntentionArgent = 'transfert' | 'credit' | 'facture';
 
 interface Brouillon {
@@ -94,8 +94,18 @@ export function nouvelleSession(id: string, canal: string, langue: string): Sess
 }
 
 const r = (ref: string, valeurs?: Record<string, string>): Morceau => (valeurs ? { ref, valeurs } : { ref });
-// Pour confirmer : la phrase entière, ou sur un écran USSD les deux choix du menu, déjà validés (« 1. Confirmer »)
-const confirmer = (): Morceau => ({ ...r('RF033'), court: [{ ref: 'U12', prefixe: '1. ' }, { ref: 'U13', prefixe: '2. ' }] });
+// Pour confirmer : la phrase entière, ou sur un écran USSD les deux choix du menu, déjà validés (« 1. Confirmer »).
+// Un envoi se modifie aussi au récapitulatif : 3 pour le bénéficiaire, 4 pour le montant. Tant que leurs libellés
+// n'ont pas de traduction validée, la langue nationale dit les termes validés seuls (« 3. Bénéficiaire »). L'écran
+// USSD n'a la place que d'une ligne (182 signes) : « 3. Modifier », qui demande l'un ou l'autre.
+function confirmer(s: Session, modifiable = false): Morceau[] {
+  const choix: Morceau[] = [{ ref: 'U12', prefixe: '1. ' }, { ref: 'U13', prefixe: '2. ' }];
+  if (!modifiable) return [{ ...r('RF033'), court: choix }];
+  if (ecranCourt(s)) return [{ ...r('RF033'), court: [...choix, { ref: 'U44', prefixe: '3. ' }] }];
+  return [r('RF033'), { ...r('RF039'), repli: [{ ref: 'U42', prefixe: '3. ' }, { ref: 'U43', prefixe: '4. ' }] }];
+}
+// Une correction sans nouvelle valeur : on demande celle que la personne nomme, sinon l'une ou l'autre
+const QUOI_MODIFIER: Morceau = { ...r('RF045'), repli: [r('U18'), r('U19')] };
 // Un écran USSD tient en 182 signes : pas d'annonce (« je répète », « je corrige ») devant une réponse redite,
 // l'écran qui change suffit ; des listes plus courtes
 const ecranCourt = (s: Session) => s.canal === 'ussd';
@@ -231,7 +241,7 @@ async function avancerTransfert(ctx: Contexte, s: Session, b: Brouillon): Promis
   const valeurs = { amount: montant(b.montant), phone: telephone(b.telephone), fee: montant(p.frais), amount_2: montant(p.total) };
   const recap = sansNom(b) ? r('RF037', valeurs) : r('RF032', { ...valeurs, name: b.nom! });
   return {
-    morceaux: [{ ...recap, repli: lignesRecap(b, p.frais, p.total), court: lignesRecap(b, p.frais, p.total) }, confirmer()],
+    morceaux: [{ ...recap, repli: lignesRecap(b, p.frais, p.total), court: lignesRecap(b, p.frais, p.total) }, ...confirmer(s, true)],
     statut: 'en_attente_confirmation', validation: 'récapitulatif présenté, confirmation demandée',
     operation: { intention: 'transfert', montant: b.montant, telephone: b.telephone }, parametres: { ...parametres, frais: p.frais, total: p.total },
     transaction: enAttente(b, p.id),
@@ -247,7 +257,7 @@ async function avancerCredit(ctx: Contexte, s: Session, b: Brouillon): Promise<D
   if (!p.ok) return refuser(ctx, s, p.refus, b, parametres);
   s.attente = 'confirmation';
   return {
-    morceaux: [r('RF081', { amount: montant(b.montant), phone: telephone(b.telephone) }), confirmer()],
+    morceaux: [r('RF081', { amount: montant(b.montant), phone: telephone(b.telephone) }), ...confirmer(s)],
     statut: 'en_attente_confirmation', validation: 'récapitulatif présenté, confirmation demandée',
     operation: { intention: 'credit', montant: b.montant, telephone: b.telephone }, parametres: { ...parametres, total: p.total },
     transaction: enAttente(b, p.id),
@@ -272,7 +282,7 @@ async function avancerFacture(ctx: Contexte, s: Session, b: Brouillon): Promise<
   if (!p.ok) return refuser(ctx, s, p.refus, b, parametres);
   s.attente = 'confirmation';
   return {
-    morceaux: [r('RF092', { ref: facture.numero, amount: montant(facture.montant) }), confirmer()],
+    morceaux: [r('RF092', { ref: facture.numero, amount: montant(facture.montant) }), ...confirmer(s)],
     statut: 'en_attente_confirmation', validation: 'récapitulatif présenté, confirmation demandée',
     operation: { intention: 'facture', montant: facture.montant, facture: facture.numero }, parametres: { ...parametres, total: p.total },
     transaction: enAttente(b, p.id),
@@ -304,7 +314,8 @@ async function relancer(ctx: Contexte, s: Session, texte: string): Promise<Decis
     const precision = /\d/.test(texte) ? r('RF063') : /\p{L}/u.test(texte) ? r('RF057') : r('RF031');
     return question([precision], 'bénéficiaire non compris : précision demandée');
   }
-  if (s.attente === 'confirmation') return question([confirmer()], 'confirmation redemandée');
+  if (s.attente === 'confirmation') return question(confirmer(s, s.brouillon?.intention === 'transfert'), 'confirmation redemandée');
+  if (s.attente === 'correction') return question([QUOI_MODIFIER], 'correction non comprise : montant ou bénéficiaire redemandé');
   return { ...(await AVANCER[s.brouillon!.intention](ctx, s, s.brouillon!)), validation: 'réponse sans suite : choix redemandé' };
 }
 
@@ -431,6 +442,7 @@ async function decider(ctx: Contexte, s: Session, c: Comprehension, texte: strin
     return enCours ? { morceaux: [r('RF066')], statut: 'annulee', validation: 'annulée par l\'utilisateur' } : info([r('RF068')]);
   }
   if (c.intention === 'langue' && c.langue) return changerLangue(ctx, s, c);
+  if (c.intention === 'expliquer' && c.terme && s.attente && s.brouillon) return expliquerEnCours(s, c);
   if (c.intention === 'retenir') return retenir(ctx, s, texte);
   if (c.intention === 'oublier') { s.habitudes = []; return info([r('RF117')], 'mots appris oubliés pour ce numéro'); }
   // « N'envoie pas 5 000, envoie 10 000 » pendant une opération est une correction : la négation n'annule que si
@@ -442,11 +454,18 @@ async function decider(ctx: Contexte, s: Session, c: Comprehension, texte: strin
   }
   if (s.attente === 'confirmation' && s.brouillon) {
     if (apporteValeur(c)) return corriger(ctx, s, c, texte);
+    const nouvelle = montantRepris(c, s.brouillon);
+    if (nouvelle) return corriger(ctx, s, nouvelle, texte);
     if (c.intention === 'oui' || c.touche === '1') return executer(ctx, s);
     if (c.intention === 'non' || c.touche === '2') { oublier(s); return { morceaux: [r('RF066')], statut: 'annulee', validation: 'refusée par l\'utilisateur' }; }
-    if (c.intention === 'corriger') { s.attente = s.brouillon.intention === 'facture' ? 'type_facture' : 'beneficiaire'; return question([r('RF044')], 'correction : nouvelle valeur demandée'); }
+    const transfert = s.brouillon.intention === 'transfert';
+    if (transfert && c.touche === '3') return demanderCorrection(s, ecranCourt(s) ? null : 'beneficiaire');
+    if (transfert && c.touche === '4') return demanderCorrection(s, 'montant');
+    if (c.intention === 'corriger') return demanderCorrection(s, c.champ);
     if (c.intention === 'repeter') return question([...annonces(s, [r('RF111')]), ...s.derniere], 'confirmation redemandée');
     if (!c.intention) return relancer(ctx, s, texte);
+  } else if (s.attente && s.brouillon && c.intention === 'corriger' && !apporteValeur(c)) {
+    return demanderCorrection(s, c.champ);
   } else if (s.attente && s.brouillon && (!c.intention || SANS_CONTEXTE.has(c.intention) || c.intention === s.brouillon.intention)) {
     // À « À qui ? », des chiffres seuls qui ne font pas un numéro sont un numéro mal tapé, pas un nouveau montant
     if (s.attente === 'beneficiaire' && /^[\d\s+]+$/.test(texte) && !dernier(c.telephones)) return relancer(ctx, s, texte);
@@ -482,6 +501,31 @@ async function retenir(ctx: Contexte, s: Session, texte: string): Promise<Decisi
 function noterPourApprendre(s: Session, c: Comprehension, decision: Decision, inconnus: () => string[]) {
   if (!c.intention && decision.statut === 'clarification' && !s.brouillon) s.aApprendre = { mots: inconnus() };
   else if (c.intention && c.intention in APPRENABLES) s.aApprendre = { mots: s.aApprendre?.mots || [], intention: c.intention };
+}
+
+function demanderCorrection(s: Session, champ: string | null): Decision {
+  const b = s.brouillon!;
+  if (b.intention !== 'transfert') {
+    s.attente = b.intention === 'facture' ? 'type_facture' : 'beneficiaire';
+    return question([r('RF044')], 'correction : nouvelle valeur demandée');
+  }
+  if (champ === 'montant') { s.attente = 'montant'; return question([r('RF030')], 'correction : nouveau montant demandé'); }
+  if (champ === 'beneficiaire') { s.attente = 'beneficiaire'; return question([r('RF031')], 'correction : nouveau bénéficiaire demandé'); }
+  s.attente = 'correction';
+  return question([QUOI_MODIFIER], 'correction : montant ou bénéficiaire demandé');
+}
+
+// « Non, 10 000 » au récapitulatif : le « non » écarte la somme dite juste après, mais une somme autre que celle du
+// récapitulatif ne peut être que la bonne. Une négation d'action (« n'envoie pas 10 000 ») n'en est jamais une.
+function montantRepris(c: Comprehension, b: Brouillon): Comprehension | null {
+  if (c.intention !== 'non' || c.negation || apporteValeur(c) || c.montants.length !== 1) return null;
+  const [somme] = c.montants;
+  return somme.valeur !== b.montant ? { ...c, montants: [{ ...somme, rejete: false }] } : null;
+}
+
+// Expliquer un mot au milieu d'une opération : l'explication validée, puis la question en cours, opération gardée
+function expliquerEnCours(s: Session, c: Comprehension): Decision {
+  return info([r(c.terme!.ref), ...s.derniere], `terme expliqué : ${c.terme!.terme} ; opération en cours reprise`);
 }
 
 async function corriger(ctx: Contexte, s: Session, c: Comprehension, texte: string): Promise<Decision> {

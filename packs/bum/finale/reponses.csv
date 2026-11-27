@@ -26,10 +26,12 @@ RF035,transfert,P1,1,Votre nouveau solde est de {amount}.,"complet,ussd,sms,voix
 RF036,securite,P1,1,"Pour valider, entrez votre code PIN.","complet,ussd,sms,voix",50,,
 RF037,transfert,P1,1,Vous allez envoyer {amount} au {phone}. Frais : {fee}. Total qui sera retiré de votre compte : {amount_2}. Confirmez-vous ?,"complet,ussd,sms,voix",150,,"Comme RF032, pour un numéro qui n'est pas dans le carnet (pas de nom). Rien n'est encore retiré : même terme que RF032 pour le total."
 RF038,transfert,P1,1,C'est fait. Vous avez envoyé {amount} au {phone}. Référence : {ref}.,"complet,ussd,sms,voix",90,,"Comme RF034, pour un numéro qui n'est pas dans le carnet (pas de nom)."
+RF039,transfert,P1,1,"Pour modifier le bénéficiaire, tapez 3. Pour modifier le montant, tapez 4.","complet,voix",90,,"Suit RF033 au récapitulatif d'un envoi. Sur l'USSD, les menus U40 et U41."
 RF040,correction,P1,1,"D'accord, je corrige : {amount} au lieu de {amount_2}.","complet,ussd,sms,voix",70,,"{amount} est le nouveau montant, {amount_2} l'ancien."
 RF041,correction,P1,1,"D'accord, je corrige : vous envoyez maintenant à {name}.","complet,ussd,sms,voix",70,,
 RF042,correction,P1,1,"D'accord, je corrige le numéro : {phone}.","complet,ussd,sms,voix",60,,
 RF043,correction,P2,0,Voici l'opération corrigée.,"complet,ussd,sms,voix",40,,
+RF045,correction,P1,1,Que voulez-vous modifier : le montant ou le bénéficiaire ? Donnez la nouvelle valeur.,"complet,ussd,sms,voix",90,,"Correction sans nouvelle valeur ni valeur nommée. La réponse peut être un montant, un nom ou un numéro."
 RF044,correction,P1,1,D'accord. Quel est le bon numéro ?,"complet,ussd,sms,voix",40,,
 RF050,ambigu,P1,1,Vous avez plusieurs contacts nommés {name}. Lequel voulez-vous ?,"complet,ussd,sms,voix",80,,La liste des contacts suit ce message.
 RF051,ambigu,P1,1,Vous n'avez pas dit le montant. Combien voulez-vous envoyer à {name} ?,"complet,ussd,sms,voix",90,,

@@ -15,6 +15,8 @@ export interface Lexique {
   periodes: Record<string, string>;
   factures: Record<string, string>;
   langues: Record<string, string>;
+  // Mot -> ce qu'une correction veut changer : 'montant' ou 'beneficiaire'
+  champs?: Record<string, string>;
   devises: string[];
   multiplicateurs: Record<string, number>;
   nombres?: MotsNombres;
@@ -52,6 +54,8 @@ export interface Comprehension {
   terme: Terme | null;
   periode: string | null;
   langue: string | null;
+  // Ce que la demande nomme parmi les valeurs d'une opération (« changer le montant ») : 'montant' ou 'beneficiaire'
+  champ: string | null;
   negation: boolean;
   // Le texte n'est qu'une touche ou un choix de menu : « 1 », « 2 »
   touche: string | null;
@@ -341,9 +345,13 @@ export function comprendre(texte: string, { lexiques, carnet = [], termes = [] }
   // Un mot d'explication du vocabulaire validé (« explique », « c'est quoi ») devant un terme du glossaire : c'est le
   // terme qu'on demande d'expliquer, même s'il ressemble à une autre demande (« explique-moi les frais »)
   const explication = trouve ? notes.find((n) => n.intention === 'expliquer' && n.mots.some((m) => !m.startsWith('proche de'))) : undefined;
-  const retenue = explication && explication.score >= SEUIL ? explication : choix.note;
+  // Un mot de correction du vocabulaire validé devant une valeur d'opération nommée (« change de bénéficiaire »), sans
+  // mot d'explication : c'est cette valeur qu'on veut changer, pas le mot qu'on veut comprendre
+  const champ = lexiques.map((l) => premier(normal, l.champs || {})).find(Boolean) || null;
+  const correction = champ && !explication && choix.note?.intention === 'expliquer' ? notes.find((n) => n.intention === 'corriger' && n.score >= SEUIL && n.mots.some((m) => !m.startsWith('proche de'))) : undefined;
+  const retenue = explication && explication.score >= SEUIL ? explication : correction || choix.note;
   const note = retenue && POLITESSE.has(retenue.intention) && !politesseSeule(normal, notes, ignores) ? null : retenue;
-  const hesitation = explication && explication.score >= SEUIL ? [] : choix.hesitation;
+  const hesitation = (explication && explication.score >= SEUIL) || correction ? [] : choix.hesitation;
   const montants = toutes.filter((v) => v.monnaie);
   const mentions = contacts(normal, carnet, ecartee);
   // « 10 000 à Pierre » : une somme et un bénéficiaire, sans verbe, ne peuvent vouloir dire qu'un envoi.
@@ -370,6 +378,7 @@ export function comprendre(texte: string, { lexiques, carnet = [], termes = [] }
     terme: trouve,
     periode: lexiques.map((l) => premier(normal, l.periodes)).find(Boolean) || null,
     langue,
+    champ,
     negation: negation(normal, lexiques),
     touche: /^\d{1,2}$/.test(normal) ? normal : null,
   };

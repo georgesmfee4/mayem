@@ -384,3 +384,81 @@ test('« retiens que X » : seul un mot inconnu s\'apprend, jamais un mot du voc
   for (const texte of ['retiens que solde', 'retiens que Pierre']) assert.match((await tour(texte, moi)).response.text, /Je ne sais pas quel mot retenir/, texte);
   assert.equal((await tour('retiens', { langue: 'bum', telephone: '237692004001' })).interpretation.intent, 'CLARIFICATION_NEEDED', 'rien à retenir');
 });
+
+// Le scénario « correction » : un envoi au récapitulatif, puis la personne change le montant ou le bénéficiaire
+async function auRecapitulatif(options = {}) {
+  const m = monter();
+  const recap = await m.tour(options.langue === 'bum' ? 'Me komo lom 5000 be Pierre' : 'Envoie 5 000 à Pierre', options);
+  assert.equal(recap.transaction.status, 'pending');
+  return { ...m, id: recap.transaction.id };
+}
+
+test('correction sans nouvelle valeur : la valeur nommée est demandée, sinon l\'une ou l\'autre ; tour déclaré CORRECTION, même opération', async () => {
+  const cas = [['je veux changer le montant', /Combien voulez-vous envoyer/, '10000', { amount: 10000, beneficiary: 'Pierre Owona' }],
+    ['modifie le bénéficiaire', /À qui voulez-vous envoyer/, 'Marie', { amount: 5000, beneficiary: 'Marie Abena' }],
+    ['change de bénéficiaire', /À qui voulez-vous envoyer/, 'Marie', { amount: 5000, beneficiary: 'Marie Abena' }],
+    ['je me suis trompé', /le montant ou le bénéficiaire/, '3000', { amount: 3000, beneficiary: 'Pierre Owona' }],
+    ['corriger', /le montant ou le bénéficiaire/, 'Marie', { amount: 5000, beneficiary: 'Marie Abena' }]];
+  for (const [demande, question, valeur, attendu] of cas) {
+    const { tour, id } = await auRecapitulatif();
+    const q = await tour(demande);
+    assert.equal(q.interpretation.intent, 'CORRECTION', demande);
+    assert.match(q.response.text, question, demande);
+    assert.equal(q.transaction.status, 'pending', `${demande} : rien n'est annulé`);
+    const recap = await tour(valeur);
+    assert.equal(recap.transaction.id, id, `${demande} : la même opération est corrigée`);
+    for (const [cle, v] of Object.entries(attendu)) assert.equal(recap.interpretation.parameters[cle], v, `${demande} : ${cle}`);
+    const fait = await tour('oui');
+    assert.equal(fait.transaction.status, 'completed');
+    assert.equal(fait.interpretation.parameters.amount, attendu.amount);
+  }
+});
+
+test('au récapitulatif : 3 modifie le bénéficiaire, 4 le montant ; « non, 10 000 » corrige, « n\'envoie pas » n\'exécute rien', async () => {
+  let m = await auRecapitulatif();
+  assert.match((await m.tour('oui', {})).response.text, /Pierre Owona/);
+  m = await auRecapitulatif();
+  const avant = await m.tour('répète');
+  assert.match(avant.response.text, /Pour modifier le bénéficiaire, tapez 3\. Pour modifier le montant, tapez 4\./);
+  assert.match((await m.tour('3')).response.text, /À qui voulez-vous envoyer/);
+  assert.equal((await m.tour('Jean')).interpretation.parameters.beneficiary, 'Jean Bekono');
+  assert.match((await m.tour('4')).response.text, /Combien voulez-vous envoyer/);
+  assert.equal((await m.tour('2000')).interpretation.parameters.amount, 2000);
+  m = await auRecapitulatif();
+  const non = await m.tour('non, 10000');
+  assert.equal(non.interpretation.intent, 'CORRECTION');
+  assert.equal(non.interpretation.parameters.amount, 10000);
+  m = await auRecapitulatif();
+  const refus = await m.tour('n\'envoie pas 10 000');
+  assert.notEqual(refus.transaction.status, 'completed');
+  assert.ok(!appelle(refus, 'POST', /confirm/), 'rien n\'est confirmé à la banque');
+});
+
+test('en langue nationale : chaque façon validée de corriger est comprise au récapitulatif ; « Owé » confirme, « Ma kôlo » annule', async () => {
+  const lignes = readFileSync(new URL('../packs/bum/finale/formulations.csv', import.meta.url), 'utf8').split(/\r?\n/)
+    .filter((l) => /^[^,]+,corriger,/.test(l)).map((l) => l.split(',').slice(3, -2).join(',').replace(/^"|"$/g, ''));
+  const plusieursMots = [...new Set(lignes)].filter((t) => t.split(/\s+/).length > 1);
+  assert.ok(plusieursMots.length > 80);
+  for (const texte of plusieursMots) {
+    const { tour } = await auRecapitulatif({ langue: 'bum' });
+    const r = await tour(texte, { langue: 'bum' });
+    assert.equal(r.interpretation.intent, 'CORRECTION', texte);
+    assert.equal(r.transaction.status, 'pending', texte);
+  }
+  let m = await auRecapitulatif({ langue: 'bum' });
+  assert.equal((await m.tour('Owé', { langue: 'bum' })).transaction.status, 'completed');
+  m = await auRecapitulatif({ langue: 'bum' });
+  assert.equal((await m.tour('Ma kôlo', { langue: 'bum' })).interpretation.intent, 'CANCEL');
+});
+
+test('expliquer un mot au récapitulatif répond et garde l\'opération ; sur l\'USSD, « 3. Modifier » tient dans l\'écran', async () => {
+  const { tour } = await auRecapitulatif();
+  const explication = await tour('c\'est quoi le bénéficiaire ?');
+  assert.equal(explication.interpretation.intent, 'TERM_EXPLANATION');
+  assert.equal(explication.transaction.status, 'pending');
+  assert.equal((await tour('oui')).transaction.status, 'completed');
+  const ussd = monter();
+  const ecran = await ussd.tour('Envoie 15000 à Paul Essomba', { canal: 'ussd' });
+  assert.match(ecran.response.text, /\n3\. Modifier$/);
+  assert.match((await ussd.tour('3', { canal: 'ussd' })).response.text, /le montant ou le bénéficiaire/);
+});

@@ -42,7 +42,10 @@ export function lexiqueDuGlossaire(francais, pack) {
       if (cible && normaliser(cible).length >= 3) (intentions[intention] ||= {})[normaliser(cible)] = poids;
     }
   }
-  return { intentions, secondaires: [], periodes: {}, factures: {}, langues: {}, devises: [], multiplicateurs: {} };
+  // Ce qu'une correction veut changer, dit avec le terme validé (« montant », « bénéficiaire »)
+  const champs = Object.fromEntries(Object.entries(francais.champs || {}).map(([mot, champ]) => [termes.get(souple(mot)), champ])
+    .filter(([cible]) => cible && normaliser(cible).length >= 3).map(([cible, champ]) => [normaliser(cible), champ]));
+  return { intentions, champs, secondaires: [], periodes: {}, factures: {}, langues: {}, devises: [], multiplicateurs: {} };
 }
 
 const deuxNoms = (a, b) => Boolean(a && b && a.trim() && b.trim() && a.trim().toLowerCase() !== b.trim().toLowerCase());
@@ -92,6 +95,17 @@ export function variantesValidees(code) {
   return existsSync(chemin) ? lire(chemin).filter((v) => deuxNoms(v.traduit_par, v.relu_par)).map(({ ref, canal, cible }) => ({ ref, canal, cible })) : [];
 }
 
+// La phrase qui demande de confirmer (RF033) dit, dans sa traduction validée, quels mots répondre : le premier mot
+// entre guillemets confirme, le second annule. Ce que Mayem demande de dire, il doit le comprendre.
+export function lexiqueDeLaConsigne(pack, modeles) {
+  const francais = modeles.find((m) => m.ref === 'RF033')?.fr;
+  const phrase = francais && pack.phrases.find((p) => p.valide && p.cible && normaliser(p.fr) === normaliser(francais));
+  const cites = phrase ? [...phrase.cible.matchAll(/"([^"]+)"|«\s*([^»]+?)\s*»|“([^”]+)”/g)].map((m) => normaliser(m[1] || m[2] || m[3])) : [];
+  if (cites.length !== 2 || cites.some((mot) => mot.length < 2)) return null;
+  const [oui, annuler] = cites;
+  return { intentions: { oui: { [oui]: 3 }, annuler: { [annuler]: 3 } }, secondaires: ['oui'], periodes: {}, factures: {}, langues: {}, devises: [], multiplicateurs: {} };
+}
+
 // Traductions et termes validés de la langue nationale, sans les gloses entre parenthèses ni les cases
 const textesValides = (pack) => [...pack.phrases.filter((p) => p.valide && p.cible).map((p) => p.cible), ...pack.glossaire.filter(termeUtilisable).map((t) => t.cible)]
   .map((t) => String(t).replace(/\([^)]*\)/g, ' ').replace(/\{\w+\}/g, ' '));
@@ -128,7 +142,7 @@ export function donneesDuContexte(code = choisirLangue(), { provisoire = false, 
     explications,
     variantes: variantesValidees(code),
     fixes: [...explicationsValidees(code)],
-    lexiques: [francais, lexiqueDuGlossaire(francais, pack), locuteurs].filter(Boolean),
+    lexiques: [francais, lexiqueDuGlossaire(francais, pack), locuteurs, lexiqueDeLaConsigne(pack, modeles)].filter(Boolean),
     termes: explications.map(({ ref, terme }) => ({ ref, terme: avecTermeNational(terme, pack) })),
     nationale: { code, nom: pack.nom },
     typesFacture: [{ type: 'electricite', ref: 'U14' }, { type: 'eau', ref: 'U15' }],
