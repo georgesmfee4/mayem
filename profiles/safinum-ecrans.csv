@@ -74,8 +74,8 @@ receipt.new_balance,reçu,Nouveau solde,Libellé de ligne,,à vérifier
 receipt.done,reçu,Terminer,Bouton principal,,oui
 history.title,historique,Historique,Titre de l'écran,,à vérifier
 history.filter_all,historique,Tout,Filtre,,à vérifier
-history.filter_in,historique,Reçus,Filtre,,à vérifier
-history.filter_out,historique,Envoyés,Filtre,,à vérifier
+history.filter_in,historique,Entrées,Filtre : l'argent reçu,12,oui
+history.filter_out,historique,Sorties,Filtre : l'argent envoyé ou payé,12,oui
 history.col_date,historique,Date,En-tête de colonne,,à vérifier
 history.col_label,historique,Opération,En-tête de colonne,,à vérifier
 history.col_amount,historique,Montant,En-tête de colonne,,à vérifier
