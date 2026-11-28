@@ -390,6 +390,19 @@ test('« retiens que X » : seul un mot inconnu s\'apprend, jamais un mot du voc
   assert.equal((await tour('retiens', { langue: 'bum', telephone: '237692004001' })).interpretation.intent, 'CLARIFICATION_NEEDED', 'rien à retenir');
 });
 
+test('demande d\'explication : le terme nommé d\'abord est celui qu\'on demande, un terme seul demande ce qu\'il veut dire', async () => {
+  const { tour } = monter();
+  const plafond = await tour('C\'est quoi le plafond du transfert ?');
+  assert.equal(plafond.interpretation.intent, 'TERM_EXPLANATION');
+  assert.match(plafond.response.text, /la plus grande que l'on peut envoyer/, 'le plafond, pas le transfert');
+  const frais = await tour('Explique-moi les frais d\'une opération');
+  assert.match(frais.response.text, /^Les frais|frais/i);
+  assert.doesNotMatch(frais.response.text, /Une opération est/, 'les frais, pas l\'opération');
+  const seul = await tour('Plafond ?');
+  assert.equal(seul.interpretation.intent, 'TERM_EXPLANATION');
+  assert.match(seul.response.text, /la plus grande que l'on peut envoyer/);
+});
+
 // Le scénario « correction » : un envoi au récapitulatif, puis la personne change le montant ou le bénéficiaire
 async function auRecapitulatif(options = {}) {
   const m = monter();
@@ -397,6 +410,21 @@ async function auRecapitulatif(options = {}) {
   assert.equal(recap.transaction.status, 'pending');
   return { ...m, id: recap.transaction.id };
 }
+
+test('à « montant ou bénéficiaire ? », le mot seul répond à la question : ce n\'est pas une demande d\'explication', async () => {
+  const { tour, id } = await auRecapitulatif();
+  assert.match((await tour('je me suis trompé')).response.text, /le montant ou le bénéficiaire/);
+  const q = await tour('bénéficiaire');
+  assert.match(q.response.text, /À qui voulez-vous envoyer/);
+  const recap = await tour('Marie');
+  assert.equal(recap.transaction.id, id);
+  assert.equal(recap.interpretation.parameters.beneficiary, 'Marie Abena');
+
+  const autre = await auRecapitulatif();
+  await autre.tour('je me suis trompé');
+  assert.match((await autre.tour('le montant')).response.text, /Combien voulez-vous envoyer/);
+  assert.equal((await autre.tour('3000')).interpretation.parameters.amount, 3000);
+});
 
 test('correction sans nouvelle valeur : la valeur nommée est demandée, sinon l\'une ou l\'autre ; tour déclaré CORRECTION, même opération', async () => {
   const cas = [['je veux changer le montant', /Combien voulez-vous envoyer/, '10000', { amount: 10000, beneficiary: 'Pierre Owona' }],

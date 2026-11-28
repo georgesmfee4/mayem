@@ -9,6 +9,7 @@ import { DurableObject } from 'cloudflare:workers';
 import donnees from './donnees.json';
 import assistant from './assistant.js';
 import demo from './demo.html';
+import { comprendre } from '../../core/comprendre.ts';
 import { contexteDepuis } from '../../service/contexte.ts';
 import { creerMiddleware } from '../../service/middleware.ts';
 import { empreinteNumero } from '../../service/preferences.ts';
@@ -29,9 +30,12 @@ const json = (corps, statut = 200) => new Response(JSON.stringify(corps), {
   status: statut, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
 
-// Chaque tour reçoit la banque du service décrite par le profil : le contexte n'en porte aucune
-let contexte;
-const contexteEmbarque = () => (contexte ??= contexteDepuis(donnees.contexte, null));
+// Chaque tour reçoit la banque du service décrite par le profil : le contexte n'en porte aucune. Il est préparé au
+// démarrage du script, avec les mots des formulations (une première demande de deux mots les découpe) : ce travail
+// compte dans le temps de démarrage, et un tour ne fait plus que comparer, bien en dessous du temps de calcul permis
+const contexte = contexteDepuis(donnees.contexte, null);
+comprendre('demande essai', { lexiques: contexte.lexiques, termes: contexte.termes });
+const contexteEmbarque = () => contexte;
 
 export class Conversation extends DurableObject {
   middleware() {
@@ -59,14 +63,24 @@ export class Conversation extends DurableObject {
     if (++this.fenetre.tours > TOURS_PAR_NUMERO) return json({ erreur: 'trop de demandes, réessayez dans une minute' }, 429);
     const reponse = await this.middleware()(requete);
     // La conversation ne survit pas à la session : effacée cinq minutes après le dernier tour ; seuls la langue et les
-    // mots appris (« retiens », effacés par « oublie ») restent
-    await this.ctx.storage.setAlarm(Date.now() + DUREE_SESSION);
+    // mots appris (« retiens », effacés par « oublie ») restent. La réponse part même si l'alarme n'a pu être posée
+    await this.ctx.storage.setAlarm(Date.now() + DUREE_SESSION).catch(() => {});
     return reponse;
   }
 
   async alarm() {
     await this.ctx.storage.delete('etat');
   }
+}
+
+// Réponse au contrat quand la conversation elle-même est injoignable : rien n'est fait, on ne promet rien d'autre
+function enPanne() {
+  const { intentions, statuts } = donnees.profil.middleware;
+  return {
+    response: { text: contexte.reponses.rendre({ ref: 'RF140' }, 'fr').texte, end_session: true, options: [] },
+    interpretation: { intent: intentions.inconnue, parameters: {}, language: 'fr' },
+    transaction: { id: null, status: statuts.aucune },
+  };
 }
 
 // L'assistant flottant n'appelle la couche que depuis cette adresse, ou depuis une page bancaire que le profil autorise
@@ -124,8 +138,13 @@ export default {
     // une liste vide laisse tout passer
     const equipes = donnees.profil.middleware.appelants?.equipes || [];
     if (equipes.length && !equipes.includes(equipe)) return json({ erreur: 'appelant non autorisé' }, 403);
-    const objet = env.CONVERSATIONS.get(env.CONVERSATIONS.idFromName(telephone ? await empreinteNumero(telephone, env.MAYEM_SEL || '') : 'sans-numero'));
-    const reponse = await objet.fetch(new Request(requete.url, { method: 'POST', body: corps, headers: { 'content-type': 'application/json' } }));
-    return new Response(reponse.body, { status: reponse.status, headers: { ...Object.fromEntries(reponse.headers), ...croisement(requete, url) } });
+    try {
+      const objet = env.CONVERSATIONS.get(env.CONVERSATIONS.idFromName(telephone ? await empreinteNumero(telephone, env.MAYEM_SEL || '') : 'sans-numero'));
+      const reponse = await objet.fetch(new Request(requete.url, { method: 'POST', body: corps, headers: { 'content-type': 'application/json' } }));
+      return new Response(reponse.body, { status: reponse.status, headers: { ...Object.fromEntries(reponse.headers), ...croisement(requete, url) } });
+    } catch {
+      // L'objet du numéro injoignable (redémarrage, surcharge) : une réponse au contrat plutôt qu'une page d'erreur
+      return json(enPanne(), 200);
+    }
   },
 };

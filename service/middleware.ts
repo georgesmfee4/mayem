@@ -36,8 +36,15 @@ interface TourRecu {
   phone: string;
   language: string | null;
   input?: { type?: string; text?: string | null };
-  constraints?: { max_chars?: number; charset?: string };
+  constraints?: { max_chars?: number; charset?: string; timeout_ms?: number };
 }
+
+// Le délai du canal (constraints.timeout_ms ; l'USSD et le serveur vocal attendent peu), moins de quoi composer la
+// réponse et la renvoyer : les appels à la banque se partagent le reste, et le canal reçoit toujours une réponse
+const DELAI_PAR_DEFAUT: Record<string, number> = { ussd: 3000, ivr: 8000 };
+const MARGE_MS = 400;
+const echeanceDe = (tour: TourRecu, debut: number) =>
+  debut + Math.max(1000, tour.constraints?.timeout_ms || DELAI_PAR_DEFAUT[tour.channel] || 10000) - MARGE_MS;
 
 // decidee : la langue a été donnée, choisie ou reconnue dans cette conversation ; choix : l'écran de choix est affiché ;
 // accueil : le menu est affiché, une touche y choisit une ligne
@@ -116,6 +123,8 @@ function parametresDe(p: Record<string, unknown>, devise: string): Record<string
     ...(typeof p.total === 'number' ? { total: p.total } : {}),
   };
 }
+
+const sansPanne = (promesse: Promise<unknown> | undefined) => Promise.resolve(promesse).catch(() => {});
 
 export function creerMiddleware(o: OptionsMiddleware) {
   const memoire = o.etats || memoireLocale();
@@ -240,10 +249,12 @@ export function creerMiddleware(o: OptionsMiddleware) {
       if (enAppel) return versAccueil(etat, ctx, tour, [ctx.reponses.rendre({ ref: 'RF140' }, s.langue, canalDe(tour)).texte], 'inconnue');
       return corps(s, ecran(ctx.reponses.rendre({ ref: 'RF064' }, s.langue, canalDe(tour)).texte, tour, longueur(tour)), 'inconnue');
     }
-    if (s.langue !== langueDebut) { etat.decidee = true; await o.preferences.ecrire(tour.phone, s.langue); }
+    // Après le tour, une opération a pu être exécutée : garder la langue ou un mot appris ne doit jamais faire dire
+    // le contraire à la personne
+    if (s.langue !== langueDebut) { etat.decidee = true; await sansPanne(o.preferences.ecrire(tour.phone, s.langue)); }
     // Sans numéro, personne à qui rattacher un mot appris : il ne survit pas au tour
     if (!numeroValable(tour.phone)) s.habitudes = [];
-    else if (JSON.stringify(s.habitudes || []) !== appris) await o.preferences.ecrireHabitudes?.(tour.phone, s.habitudes || []);
+    else if (JSON.stringify(s.habitudes || []) !== appris) await sansPanne(o.preferences.ecrireHabitudes?.(tour.phone, s.habitudes || []));
     const j = t.journal;
     const reponse = ecran(t.texte, tour, longueur(tour));
     const operation = avant || s.brouillon?.intention || (ARGENT.has(j.intention || '') ? j.intention || undefined : undefined);
@@ -267,14 +278,14 @@ export function creerMiddleware(o: OptionsMiddleware) {
     return corps(etat.session, ecran([...avant, ...lignes].join('\n'), tour, longueur(tour)), cle, { options: accueil.options.map((t) => ecran(t, tour, longueur(tour))) });
   }
 
-  async function repondre(etat: Etat, tour: TourRecu) {
+  async function repondre(etat: Etat, tour: TourRecu, debut: number) {
     const s = etat.session;
     const canalAvant = s.canal;
     s.canal = canalDe(tour);
     etat.vu = Date.now();
     const langueDebut = s.langue;
     langueRecue(etat, tour.language ?? null);
-    const brute = banqueApi({ profil: p.banque, cle: o.cle, trace: tour.trace_id, telephone: tour.phone, appeler: o.appeler });
+    const brute = banqueApi({ profil: p.banque, cle: o.cle, trace: tour.trace_id, telephone: tour.phone, appeler: o.appeler, echeance: echeanceDe(tour, debut) });
     const ctx: Contexte = { ...o.ctx, banque: { ...brute, carnet: async () => (etat.carnet ??= await brute.carnet()) } };
     let texte = (tour.input?.text || '').trim();
     // La parole n'est pas reconnue ici (aucun service tiers, aucun modèle de voix de la langue) : on le dit, et le
@@ -309,10 +320,21 @@ export function creerMiddleware(o: OptionsMiddleware) {
     if (ecranApplication) return json(await traduireApplication(ecranApplication));
     const tour = lireTour(brut);
     if (!tour) return json(corps(nouvelleSession('', 'web', 'fr'), o.ctx.reponses.rendre({ ref: 'RF056' }, 'fr').texte, 'inconnue', { fin: true }));
-    const cle = await empreinteNumero(tour.phone, o.sel);
-    const etat = await etatDe(tour, cle);
-    const reponse = await repondre(etat, tour);
-    await memoire.ecrire(cle, etat);
+    const debut = Date.now();
+    let etat: Etat | null = null;
+    let reponse;
+    try {
+      const cle = await empreinteNumero(tour.phone, o.sel);
+      etat = await etatDe(tour, cle);
+      reponse = await repondre(etat, tour, debut);
+      await sansPanne(memoire.ecrire(cle, etat));
+    } catch {
+      // Quelle que soit la panne, le canal reçoit une réponse au contrat, jamais une page d'erreur. Les pannes de la
+      // banque pendant une opération sont traitées plus tôt (traiter) ; ici on ne sait pas ce qui a été fait, on ne promet rien
+      const s = etat?.session || nouvelleSession('', tour.channel, o.langueParDefaut);
+      const texte = o.ctx.reponses.rendre({ ref: 'RF140' }, s.langue, canalDe(tour)).texte;
+      reponse = corps(s, ecran(texte, tour, longueur(tour)), 'inconnue', { fin: appel(tour) });
+    }
     return json(reponse);
   };
 }

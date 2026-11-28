@@ -36,7 +36,7 @@
     "banque": {
       "base": "https://safinum.cm/api/v1",
       "entetes": { "cle": "X-Team-Key", "trace": "X-Trace-Id" },
-      "delai_ms": 2500,
+      "delai_ms": 6000,
       "plafond": 500000,
       "chemins": {
         "compte": "accounts/{phone}",

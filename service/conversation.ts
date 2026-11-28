@@ -533,6 +533,9 @@ async function decider(ctx: Contexte, s: Session, c: Comprehension, texte: strin
     if (!c.intention) return relancer(ctx, s, texte);
   } else if (s.attente && s.brouillon && c.intention === 'corriger' && !apporteValeur(c)) {
     return demanderCorrection(s, c.champ);
+  } else if (s.attente === 'correction' && s.brouillon && c.champ && !apporteValeur(c)) {
+    // « le montant », « bénéficiaire » : la réponse à « montant ou bénéficiaire ? » fait demander cette valeur
+    return demanderCorrection(s, c.champ);
   } else if (s.attente && s.brouillon && (!c.intention || SANS_CONTEXTE.has(c.intention) || c.intention === s.brouillon.intention)) {
     // À « À qui ? », des chiffres seuls qui ne font pas un numéro sont un numéro mal tapé, pas un nouveau montant
     if (s.attente === 'beneficiaire' && /^[\d\s+]+$/.test(texte) && !dernier(c.telephones)) return relancer(ctx, s, texte);
@@ -647,7 +650,9 @@ export async function traiter(ctx: Contexte, s: Session, texte: string): Promise
   // Comprendre ne dépend pas de la banque : sans carnet, on comprend sans les contacts, et seule une opération qui a
   // besoin de la banque dira qu'elle ne répond pas
   const carnet = await ctx.banque.carnet().catch(() => []);
-  const c = comprendreAvecHabitudes(ctx, s, texte, carnet);
+  const comprise = comprendreAvecHabitudes(ctx, s, texte, carnet);
+  // Un terme seul (« bénéficiaire ») pendant une question de Mayem y répond : ce n'est pas une demande d'explication
+  const c = comprise.termeSeul && s.attente ? { ...comprise, intention: null, score: 0 } : comprise;
   let decision: Decision;
   const erreurs: string[] = [];
   const enCours = s.brouillon?.transaction;
