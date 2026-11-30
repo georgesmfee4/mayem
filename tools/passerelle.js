@@ -14,6 +14,7 @@ import { pathToFileURL } from 'node:url';
 import { banqueSimulee } from '../service/banque.ts';
 import { creerPasserelle } from '../service/passerelle.ts';
 import { serviceBanque } from '../fixtures/services/banque.js';
+import { appelerEnGardant } from './connexion.js';
 import { chargerContexte } from './conversation.js';
 import { lireCsv } from './csv.js';
 import { choisirLangue, dossier, racine } from './langues.js';
@@ -78,7 +79,9 @@ export async function lancer({ profil: cheminProfil, port = 8787, portEssai = 87
   // La clé de l'équipe pour la banque du service : seulement dans l'environnement, jamais affichée ni écrite
   const cleBanque = profil.middleware ? process.env[profil.middleware.cle_env] || '' : '';
   if (profil.middleware && !cleBanque) console.log(`Clé de la banque absente : définir la variable ${profil.middleware.cle_env}`);
-  const passerelle = creerPasserelle({ ctx, pack, profil, cleBanque, pages: { tableau: readFileSync(racine + 'service/tableau.html', 'utf8') } });
+  // Vers une vraie banque, les connexions restent ouvertes d'un tour à l'autre
+  const sortants = appelerEnGardant();
+  const passerelle = creerPasserelle({ ctx, pack, profil, cleBanque, appeler: sortants.appeler, pages: { tableau: readFileSync(racine + 'service/tableau.html', 'utf8') } });
   const serveurs = [];
   if (essai) serveurs.push(await servir(portEssai, serviceBanque(banque).traiter));
   serveurs.push(await servir(port, (requete) => {
@@ -88,7 +91,7 @@ export async function lancer({ profil: cheminProfil, port = 8787, portEssai = 87
     if (chemin === '/essai/application') return page('fixtures/essai/application.html');
     return passerelle.traiter(requete);
   }));
-  return { passerelle, fermer: () => serveurs.forEach((s) => s.close()) };
+  return { passerelle, fermer: () => { serveurs.forEach((s) => s.close()); sortants.fermer(); } };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
