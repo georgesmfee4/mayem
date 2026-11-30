@@ -3,6 +3,7 @@
 //   npm run passerelle                                  banque d'essai comprise : tout tourne sur ce poste
 //   npm run passerelle -- --profil profiles/x.json      service réel ou bac à sable décrit par le profil
 //   npm run passerelle -- --port 8787 --langue <code>
+//   npm run passerelle -- --profil profiles/safinum.json --public   derrière un tunnel : seule l'adresse du contrat répond
 //
 // Avec la banque d'essai, le même compte simulé sert l'USSD, l'application mobile et l'assistant : un transfert fait
 // sur un canal se voit sur les autres. Pages : /tableau (journal en direct), /essai/telephone, /essai/application.
@@ -59,9 +60,13 @@ function servir(port, traiter) {
   });
 }
 
+// Derrière une adresse publique (tunnel), seule l'adresse du contrat répond : ni tableau de bord (journal), ni pages d'essai
+const CONTRAT = '/v1/middleware';
+const inconnue = () => new Response(JSON.stringify({ erreur: 'adresse inconnue' }), { status: 404, headers: { 'content-type': 'application/json; charset=utf-8' } });
+
 const page = (chemin) => new Response(readFileSync(racine + chemin), { headers: { 'content-type': 'text/html; charset=utf-8' } });
 
-export async function lancer({ profil: cheminProfil, port = 8787, portEssai = 8788, langue } = {}) {
+export async function lancer({ profil: cheminProfil, port = 8787, portEssai = 8788, langue, publique = false } = {}) {
   const essai = !cheminProfil;
   const chemin = cheminProfil || racine + 'profiles/banque-essai.json';
   const profil = avecTouches(lireJson(chemin), chemin);
@@ -78,6 +83,7 @@ export async function lancer({ profil: cheminProfil, port = 8787, portEssai = 87
   if (essai) serveurs.push(await servir(portEssai, serviceBanque(banque).traiter));
   serveurs.push(await servir(port, (requete) => {
     const chemin = new URL(requete.url).pathname;
+    if (publique && chemin !== CONTRAT) return inconnue();
     if (chemin === '/essai/telephone') return page('fixtures/essai/telephone.html');
     if (chemin === '/essai/application') return page('fixtures/essai/application.html');
     return passerelle.traiter(requete);
@@ -88,9 +94,13 @@ export async function lancer({ profil: cheminProfil, port = 8787, portEssai = 87
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const args = process.argv.slice(2);
   const port = Number(valeur(args, 'port') || 8787);
-  await lancer({ profil: valeur(args, 'profil'), port, langue: valeur(args, 'langue') });
+  const publique = args.includes('--public');
+  await lancer({ profil: valeur(args, 'profil'), port, langue: valeur(args, 'langue'), publique });
   console.log(`Passerelle Mayem : http://127.0.0.1:${port}`);
-  console.log(`  tableau de bord     http://127.0.0.1:${port}/tableau`);
-  console.log(`  téléphone (USSD)    http://127.0.0.1:${port}/essai/telephone`);
-  console.log(`  application mobile  http://127.0.0.1:${port}/essai/application`);
+  if (publique) console.log(`  seule l'adresse du contrat répond : http://127.0.0.1:${port}${CONTRAT}`);
+  else {
+    console.log(`  tableau de bord     http://127.0.0.1:${port}/tableau`);
+    console.log(`  téléphone (USSD)    http://127.0.0.1:${port}/essai/telephone`);
+    console.log(`  application mobile  http://127.0.0.1:${port}/essai/application`);
+  }
 }
