@@ -645,11 +645,22 @@ function comprendreAvecHabitudes(ctx: Contexte, s: Session, texte: string, carne
   return comprendre(texte, { lexiques: [...ctx.lexiques, lexiqueDesHabitudes(s.habitudes)], carnet, termes: ctx.termes });
 }
 
+// La liste des contacts vient de la banque, qui peut être lente (près de 10 s au bac à sable) : une demande qui ne peut
+// viser personne est comprise sans l'attendre. C'est le cas d'une saisie sans lettre ni numéro de téléphone (un
+// montant, une touche) ou, hors opération en cours, d'une intention qui ne lit jamais un contact, dite sans mot inconnu
+const SANS_CONTACT = new Set(['solde', 'expliquer', 'aide', 'langue', 'repeter', 'saluer', 'terminer']);
+export function carnetInutile(ctx: Contexte, s: Session, texte: string): boolean {
+  const c = comprendreAvecHabitudes(ctx, s, texte, []);
+  if (c.telephones.length) return false;
+  if (!/\p{L}/u.test(texte)) return true;
+  return !s.attente && !s.brouillon && Boolean(c.intention && SANS_CONTACT.has(c.intention)) && !motsInconnus(texte, ctx.lexiques).length;
+}
+
 export async function traiter(ctx: Contexte, s: Session, texte: string): Promise<Tour> {
   const debut = performance.now();
   // Comprendre ne dépend pas de la banque : sans carnet, on comprend sans les contacts, et seule une opération qui a
   // besoin de la banque dira qu'elle ne répond pas
-  const carnet = await ctx.banque.carnet().catch(() => []);
+  const carnet = carnetInutile(ctx, s, texte) ? [] : await ctx.banque.carnet().catch(() => []);
   const comprise = comprendreAvecHabitudes(ctx, s, texte, carnet);
   // Un terme seul (« bénéficiaire ») pendant une question de Mayem y répond : ce n'est pas une demande d'explication
   const c = comprise.termeSeul && s.attente ? { ...comprise, intention: null, score: 0 } : comprise;

@@ -132,6 +132,11 @@ export function banqueApi({ profil: p, cle, trace, telephone, appeler = fetch, e
   };
 
   return {
+    // Les lectures du tour partent ensemble dès son début : une banque lente ne fait plus attendre leur somme
+    prechauffer(avecCarnet: boolean) {
+      appel('compte', { phone: moi }).catch(() => {});
+      if (avecCarnet) appel('beneficiaires', { phone: moi, q: '' }).catch(() => {});
+    },
     aujourdhui: async () => new Date().toISOString().slice(0, 10),
     async client() {
       const nom = texte(await compte(), 'titulaire');

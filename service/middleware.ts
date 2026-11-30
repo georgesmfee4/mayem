@@ -10,7 +10,7 @@ import { comprendre, type Contact } from '../core/comprendre.ts';
 import { langueProbable, motsDe } from '../core/langue-probable.ts';
 import { banqueApi, type ProfilBanque } from './banque-api.ts';
 import { ecranDeChoix, langueChoisie, type Langue } from './choix-langue.ts';
-import { nouvelleSession, traiter, type Contexte, type Session, type Tour, type Transaction } from './conversation.ts';
+import { carnetInutile, nouvelleSession, traiter, type Contexte, type Session, type Tour, type Transaction } from './conversation.ts';
 import { traduireEcran, type TexteEcran } from './ecrans.ts';
 import { ajuster, versGsm7 } from './gsm7.ts';
 import type { LigneJournal } from './journal.ts';
@@ -164,7 +164,7 @@ export function creerMiddleware(o: OptionsMiddleware) {
   // (un « oui » glissé ne change rien)
   async function reconnaitre(etat: Etat, ctx: Contexte, texte: string) {
     if (!o.ctx.vocabulaires || !/\p{L}/u.test(texte)) return;
-    const carnet = await ctx.banque.carnet().catch(() => []);
+    const carnet = carnetInutile(ctx, etat.session, texte) ? [] : await ctx.banque.carnet().catch(() => []);
     const ignorer = new Set(carnet.flatMap((c) => motsDe(c.nom)));
     const libre = langueProbable(texte, o.ctx.vocabulaires, etat.decidee ? { minimum: 2, sansAutre: true, ignorer } : { ignorer });
     const langue = libre || versNationale(etat, ctx, carnet, texte, ignorer);
@@ -288,6 +288,7 @@ export function creerMiddleware(o: OptionsMiddleware) {
     const brute = banqueApi({ profil: p.banque, cle: o.cle, trace: tour.trace_id, telephone: tour.phone, appeler: o.appeler, echeance: echeanceDe(tour, debut) });
     const ctx: Contexte = { ...o.ctx, banque: { ...brute, carnet: async () => (etat.carnet ??= await brute.carnet()) } };
     let texte = (tour.input?.text || '').trim();
+    if (texte && !/^\*[\d*]+#$/.test(texte)) brute.prechauffer?.(!etat.carnet);
     // La parole n'est pas reconnue ici (aucun service tiers, aucun modèle de voix de la langue) : on le dit, et le
     // menu propose les touches du clavier
     if (tour.input?.type === 'audio') return versAccueil(etat, ctx, tour, [ctx.reponses.rendre({ ref: 'RF056' }, s.langue, canalDe(tour)).texte], 'question');

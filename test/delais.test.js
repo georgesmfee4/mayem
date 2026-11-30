@@ -83,3 +83,20 @@ test('une banque saturée un instant (503) est réessayée une fois : le solde e
   assert.equal(refus, 2, 'refusée une fois, puis lue');
   assert.match(r.response.text, /85 000 FCFA/);
 });
+
+test('une liste de contacts qui tarde ne retarde ni le solde demandé, ni celui choisi au menu USSD', async () => {
+  // La banque répond vite, sauf pour la liste des contacts, qui ne vient jamais à temps (près de 10 s au bac à sable)
+  const lente = (url, init, suite) => (!/beneficiaries/.test(String(url)) ? suite(url, init) : new Promise((_, rejeter) => {
+    const garde = setTimeout(() => rejeter(new Error('jamais interrompue')), 10_000);
+    init.signal.addEventListener('abort', () => { clearTimeout(garde); rejeter(init.signal.reason); });
+  }));
+  const { tour } = monter(lente);
+  const ecrit = await tour('Quel est mon solde ?', { delai: 1500 });
+  // Sans attendre les contacts, bien avant la limite du tour (1 100 ms), où une attente aurait fini par lâcher
+  assert.ok(ecrit.duree < 600, `${ecrit.duree} ms : le solde a attendu les contacts`);
+  assert.match(ecrit.response.text, /85 000 FCFA/);
+  await tour('*123#', { canal: 'ussd', delai: 1500 });
+  const menu = await tour('1', { canal: 'ussd', delai: 1500 });
+  assert.ok(menu.duree < 600, `${menu.duree} ms : le solde du menu a attendu les contacts`);
+  assert.match(menu.response.text, /85 000 FCFA/);
+});
