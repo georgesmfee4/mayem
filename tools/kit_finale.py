@@ -13,6 +13,8 @@
       (frais, bénéficiaire, plafond : finale/collecte-termes.csv), un onglet par terme
   python3 tools/kit_finale.py --collecte-revue <tableur rempli> -> collecte-revue-<langue>.xlsx : onglets mis de côté,
       chaque phrase des locuteurs à rattacher à ce qu'elle veut dire
+  python3 tools/kit_finale.py --voix     -> voix-<langue>.xlsx : les réponses dites au téléphone, à enregistrer à voix haute
+      par morceaux coupés à leurs cases, et les formulations signées à lire pour apprendre à comprendre la parole
   python3 tools/kit_finale.py --langue X -> s'il y a plusieurs langues
 
 Les textes français viennent de packs/<langue>/finale/*.csv. Une phrase déjà validée du corpus
@@ -51,7 +53,7 @@ DEJA = PatternFill('solid', fgColor='E8EEF0')
 P1 = PatternFill('solid', fgColor='FDE2E1')
 TROP_LONG = PatternFill('solid', fgColor='F4B4AE')
 MINUTES_PAR_LIGNE = {'demandes': 4, 'dialogue': 2, 'nombres': 1, 'reponses': 4, 'courtes': 2,
-                     'menus': 1, 'termes': 5, 'test': 2, 'gsm7': 3, 'jury': 12, 'vocabulaire': 3, 'revus': 4, 'collecte': 2}
+                     'menus': 1, 'termes': 5, 'test': 2, 'gsm7': 3, 'jury': 12, 'vocabulaire': 3, 'revus': 4, 'collecte': 2, 'voix': 3, 'lecture': 1}
 
 
 def lire(nom):
@@ -1043,11 +1045,109 @@ def classeur_ecrans_appli(liste):
     return wb
 
 
+def voix_actuelles():
+    """Ce que Mayem dit au téléphone (tools/voix-a-enregistrer.js) : réponses coupées à leurs cases, formulations"""
+    sortie = subprocess.run(['node', '--experimental-strip-types', '--disable-warning=ExperimentalWarning', str(racine / 'tools' / 'voix-a-enregistrer.js'),
+                             '--langue', DOSSIER.name], cwd=racine, capture_output=True, text=True, encoding='utf-8', check=True)
+    return json.loads(sortie.stdout)
+
+
+def voix_recues():
+    """Morceaux déjà enregistrés et signés (finale/voix-recues.csv) : fichier -> ligne"""
+    if not (DOSSIER / 'finale' / 'voix-recues.csv').exists():
+        return {}
+    return {r['fichier']: r for r in lire('voix-recues.csv')}
+
+
+def classeur_voix():
+    donnees, recues = voix_actuelles(), voix_recues()
+    wb = Workbook()
+    mode_emploi(wb, f"Enregistrer la voix de Mayem, en {LANGUE}", [
+        "POURQUOI CE TABLEUR",
+        f"Au téléphone, Mayem parlera {LANGUE} avec vos voix. Chaque phrase est déjà traduite et validée : il ne reste qu'à "
+        "la dire. Les montants, numéros, noms et dates ne sont jamais enregistrés : la machine les lit elle-même, entre vos "
+        "morceaux. C'est pourquoi une phrase qui contient une valeur est coupée en morceaux.",
+        "COMMENT ENREGISTRER",
+        "• Le plus simple : le studio de voix, sur le site de l'API (page /studio, adresse donnée par l'équipe). Il enregistre "
+        "avec le micro du téléphone, sans application, et donne à la fin un fichier .zip à envoyer.",
+        "• À défaut : le dictaphone du téléphone (fichier .m4a), jamais les messages vocaux de WhatsApp.",
+        "• Pièce calme : ni ventilateur, ni télévision, ni bruit de rue. Le téléphone à 20 cm de la bouche.",
+        "• Dites exactement le texte de la colonne « À DIRE », d'une voix naturelle, comme à un client : ni trop vite, ni trop lentement.",
+        "• Laissez une demi-seconde de silence avant de parler et après avoir fini.",
+        "• La colonne « Comment le dire » dit si la machine dit une valeur juste avant ou juste après votre morceau : dites-le "
+        "alors comme si la valeur était dite, sans hésiter, et sans faire retomber la voix comme en fin de phrase.",
+        "• Avec le dictaphone : un morceau = un fichier, nommé comme la colonne « Nom du fichier » (RF001-1.m4a, RF001-2.m4a…).",
+        "• Recommencez autant qu'il faut, et gardez la meilleure prise.",
+        "QUI SIGNE",
+        "• « Enregistré par » : la personne dont c'est la voix.",
+        "• « Écouté par » et « Écouté aussi par » : deux autres personnes, qui vérifient que le texte est dit exactement, "
+        "clairement, sans bruit. Une ligne compte quand elle porte trois noms différents.",
+        "• Si quelque chose ne va pas : écrivez-le dans « Commentaire », sans signer.",
+        "RENVOYER",
+        "Le tableur rempli et, à côté de lui, un dossier nommé « voix » qui contient les fichiers .zip du studio, ou les fichiers audio.",
+        "FORMULATIONS À LIRE (onglet à part)",
+        "Les mêmes lecteurs peuvent lire, dans la même séance, les demandes déjà signées : elles serviront à apprendre à "
+        "Mayem à comprendre la parole. Plusieurs lecteurs par phrase, c'est mieux. Fichier : F0001-<vos initiales>.m4a.",
+        "ACCORD DES LECTEURS",
+        "Chaque lecteur signe l'onglet « Accord des lecteurs » avant d'enregistrer. Aucun nom n'est jamais publié.",
+        "Cases jaunes : à remplir. Cases grises : déjà faites, ou à ne pas changer.",
+    ])
+    ws = feuille(wb, 'Voix à enregistrer', ['Réf.', 'Groupe', 'Phrase entière (français)', f'Phrase entière ({LANGUE}, validée)',
+                                            'À DIRE (ce morceau)', 'Comment le dire', 'Nom du fichier', 'Enregistré par',
+                                            'Écouté par', 'Écouté aussi par', 'Commentaire'],
+                 [8, 14, 34, 34, 34, 30, 12, 13, 13, 13, 24])
+    # Les morceaux des réponses, puis les valeurs dites dans la langue (chiffres, sommes, prénoms)
+    lignes = [(p['ref'], p['groupe'], p['fr'], p['modele'], m) for p in donnees['phrases'] for m in p['morceaux']]
+    lignes += [(v['fichier'], v['groupe'], '', v['texte'], v) for v in donnees['valeurs']]
+    for ref, groupe, francais, modele, m in lignes:
+        deja = recues.get(m['fichier'])
+        fait = deja and deja['texte'] == m['texte']
+        ws.append([ref, groupe, francais, modele, m['texte'], m['consigne'], m['fichier'],
+                   *([deja['enregistre_par'], deja['ecoute_par'], deja['ecoute_par_2']] if fait else [])])
+    morceaux = len(lignes)
+    mettre_en_forme(ws, [8, 9, 10])
+    griser(ws, [4, 5, 8, 9, 10])
+    ws.auto_filter.ref = f'A1:K{ws.max_row}'
+
+    ws = feuille(wb, "À traduire d'abord", ['Réf.', 'Groupe', 'Texte français', 'Où la traduire'], [8, 14, 50, 50])
+    manquantes = [p for p in donnees['phrases'] if not p['modele']]
+    for p in manquantes:
+        ws.append([p['ref'], p['groupe'], p['fr'], 'Tableur de retours : python3 tools/kit_finale.py --restants'])
+    mettre_en_forme(ws, [])
+
+    ws = feuille(wb, 'Formulations à lire', ['Fichier', 'Intention', f'Demande à lire ({LANGUE}, signée)', 'Lu par (initiales)', 'Commentaire'],
+                 [9, 14, 60, 18, 24])
+    for f in donnees['formulations']:
+        ws.append([f['fichier'], f['intention'], f['texte']])
+    mettre_en_forme(ws, [4])
+    griser(ws, [3])
+
+    ws = feuille(wb, 'Accord des lecteurs', ['Nom', 'Date', 'Voix de Mayem au téléphone (oui / non)',
+                                             'Apprendre à comprendre la parole (oui / non)', 'Signature'], [24, 12, 22, 24, 20])
+    ws.insert_rows(1, 3)
+    ws['A1'] = ("J'accepte que l'équipe Mayem enregistre ma voix et l'utilise pour ce que j'indique ci-dessous. Mon nom ne sera "
+                "jamais publié. Je peux retirer mon accord à tout moment : mes enregistrements seront alors retirés.")
+    ws['A2'] = "Modèle à faire relire avant tout usage commercial."
+    ws['A1'].alignment = Alignment(wrap_text=True, vertical='top')
+    ws.merge_cells('A1:E1')
+    ws.row_dimensions[1].height = 48
+    ws.freeze_panes = 'A5'
+    for _ in range(20):
+        ws.append([])
+    mettre_en_forme(ws, [1, 2, 3, 4, 5])
+
+    recapitulatif(wb, {'Voix à enregistrer': (morceaux, 0, 'voix'), 'Formulations à lire': (len(donnees['formulations']), 0, 'lecture')})
+    print(f"{morceaux} enregistrement(s) à faire ({sum(1 for p in donnees['phrases'] if p['modele'])} réponses, {len(donnees['valeurs'])} valeurs), "
+          f"{len(manquantes)} réponse(s) à traduire d'abord, {len(donnees['formulations'])} formulation(s) à lire")
+    return wb
+
+
 def main():
     autres = {'--complement': ('finale-1b-demandes', lambda: classeur_demandes(complement=True)),
               '--test2': ('finale-4b-test-aveugle-2', lambda: classeur_test('test-2.csv', 'Test 2')),
               '--jury': ('finale-jury', classeur_jury),
-              '--termes-revus': ('termes-revus', classeur_termes_revus)}
+              '--termes-revus': ('termes-revus', classeur_termes_revus),
+              '--voix': ('voix', classeur_voix)}
     for option, (nom, fabriquer) in autres.items():
         if option in sys.argv:
             chemin = racine / f'{nom}-{LANGUE}.xlsx'

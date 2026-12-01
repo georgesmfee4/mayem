@@ -3,6 +3,7 @@
 
   python3 tools/import_finale.py FICHIER.xlsx [FICHIER.xlsx …] [--langue X]
   python3 tools/import_finale.py traduction-<service>-relu-<nom>.html [autres .html ou .txt reçus]
+  python3 tools/import_finale.py voix-<langue>-rempli.xlsx [--audio DOSSIER]   (enregistrements : dossier « voix » à côté)
 
 Chaque tableur est reconnu à ses onglets :
 - réponses et menus : une traduction entre dans le corpus si elle porte deux noms différents, garde exactement les
@@ -17,7 +18,9 @@ Chaque tableur est reconnu à ses onglets :
 - termes revus (kit_finale.py --termes-revus) : après un changement de terme, la nouvelle traduction signée de deux
   noms remplace l'ancienne ; un terme abandonné (finale/termes-abandonnes.csv) est refusé partout ;
 - écriture sur l'USSD des lettres absentes du téléphone (kit_finale.py --gsm7) : deux noms, lettres de l'alphabet du
-  téléphone seulement, et refusée si deux phrases validées devenaient identiques.
+  téléphone seulement, et refusée si deux phrases validées devenaient identiques ;
+- voix de Mayem au téléphone (kit_finale.py --voix) : un morceau enregistré entre s'il porte trois noms différents (la
+  voix et deux écoutes), si son texte est encore celui que Mayem dit, et si son fichier est là (studio de voix ou dictaphone).
 Les termes déjà décidés remplacent un mot français resté dans une traduction (« facture » -> Faktur), et une
 explication entre parenthèses prend la forme « (français / anglais) ». Rien n'est effacé : une case vide ne
 remplace rien. Le rapport liste chaque refus, à renvoyer aux locuteurs. Ensuite : npm run pack
@@ -46,6 +49,12 @@ def choisir_langue(args):
 ARGS = sys.argv[1:]
 DOSSIER = racine / 'packs' / choisir_langue(ARGS)
 FINALE = DOSSIER / 'finale'
+# Dossier des enregistrements reçus avec le tableur des voix (par défaut : « voix », à côté du tableur)
+AUDIO = None
+if '--audio' in ARGS:
+    _i = ARGS.index('--audio')
+    AUDIO = pathlib.Path(ARGS[_i + 1])
+    del ARGS[_i:_i + 2]
 NOM = json.load(open(DOSSIER / 'infos.json', encoding='utf-8'))['nom']
 
 # Termes décidés par l'équipe : un mot français resté dans une traduction prend la traduction validée
@@ -689,6 +698,119 @@ def importer_gsm7(wb):
         R.alignes.append(f'« {t} » garde ses accents sur l\'USSD : sans eux, il se confondrait avec un autre texte validé')
 
 
+# Formats du dictaphone et du studio de voix (selon le navigateur) ; taille d'un morceau de quelques secondes
+FORMATS_AUDIO = {'.m4a', '.mp3', '.wav', '.webm', '.ogg'}
+TAILLE_AUDIO = (2_000, 2_000_000)
+ENTETES_VOIX = ['fichier', 'ref', 'texte', 'audio', 'empreinte', 'enregistre_par', 'ecoute_par', 'ecoute_par_2']
+
+
+def morceaux_valides():
+    """Les morceaux que Mayem dit aujourd'hui au téléphone (tools/voix-a-enregistrer.js) : fichier -> (réf., texte)"""
+    import subprocess
+    sortie = subprocess.run(['node', '--experimental-strip-types', '--disable-warning=ExperimentalWarning', str(racine / 'tools' / 'voix-a-enregistrer.js'),
+                             '--langue', DOSSIER.name], cwd=racine, capture_output=True, text=True, encoding='utf-8', check=True)
+    donnees = json.loads(sortie.stdout)
+    return {**{m['fichier']: (p['ref'], m['texte']) for p in donnees['phrases'] for m in p['morceaux']},
+            **{v['fichier']: (v['fichier'], v['texte']) for v in donnees['valeurs']}}
+
+
+def simple(nom):
+    """Un prénom tel que le studio de voix l'écrit dans ses noms de fichier (« Écoute B » -> « ecoute-b »)"""
+    return re.sub(r'[^a-z0-9]+', '-', sans_accents(texte(nom))).strip('-') or 'locuteur'
+
+
+def enregistrements(dossier, extrait):
+    """Fichiers audio du dossier, et ceux des .zip du studio (« RF001-1~prenom.webm », sortis dans extrait) :
+    morceau -> [(fichier, voix)]"""
+    import zipfile
+    fichiers = [f for f in dossier.iterdir() if f.is_file()]
+    for archive in [f for f in fichiers if f.suffix.lower() == '.zip']:
+        with zipfile.ZipFile(archive) as z:
+            for nom in z.namelist():
+                if pathlib.Path(nom).suffix.lower() in FORMATS_AUDIO and '/' not in nom.strip('/'):
+                    z.extract(nom, extrait)
+                    fichiers.append(extrait / nom)
+    trouves = {}
+    for f in fichiers:
+        if f.suffix.lower() != '.zip' and f.name != 'liste.csv':
+            morceau, _, voix = f.stem.partition('~')
+            trouves.setdefault(morceau.lower(), []).append((f, voix))
+    return trouves
+
+
+def trois_noms(voix, ecoute, ecoute_2):
+    noms = [texte(n).lower() for n in (voix, ecoute, ecoute_2)]
+    return all(noms) and len(set(noms)) == 3
+
+
+def importer_voix(wb, chemin):
+    """Voix de Mayem au téléphone : un morceau entre s'il porte trois noms différents (la voix et deux écoutes), si son
+    texte est encore celui que Mayem dit, et si son fichier est là, dans un format lu par le téléphone et le navigateur.
+    Le fichier est copié dans packs/<langue>/voix/ ; un nouvel enregistrement signé remplace l'ancien du même morceau."""
+    import tempfile
+    dossier = AUDIO or pathlib.Path(chemin).resolve().parent / 'voix'
+    if not dossier.is_dir():
+        R.refus.append(f'voix : dossier des enregistrements introuvable ({dossier}) ; le donner avec --audio DOSSIER')
+        return
+    with tempfile.TemporaryDirectory(prefix='voix-') as extrait:
+        ranger_voix(wb, dossier, enregistrements(dossier, pathlib.Path(extrait)))
+
+
+def ranger_voix(wb, dossier, recus):
+    valides = morceaux_valides()
+    lignes = list(wb['Voix à enregistrer'].iter_rows(values_only=True))
+    col = {nom: i for i, nom in enumerate(texte(c) for c in lignes[0])}
+    nouvelles = {}
+    for r in lignes[1:]:
+        fichier = texte(r[col['Nom du fichier']])
+        noms = [texte(r[col[c]]) for c in ('Enregistré par', 'Écouté par', 'Écouté aussi par')]
+        if fichier and any(noms):
+            audio = morceau_signe(fichier, noms, texte(r[col['À DIRE (ce morceau)']]), valides, recus.get(fichier.lower(), []))
+            if audio:
+                nouvelles[fichier] = (audio, *valides[fichier], noms)
+    if nouvelles:
+        enregistrer_voix(nouvelles)
+    else:
+        print('voix : aucun enregistrement signé à importer')
+
+
+def morceau_signe(fichier, noms, dit, valides, candidats):
+    """Le fichier audio d'un morceau signé de trois noms, encore dit au téléphone ; sinon None, la raison au rapport"""
+    if not trois_noms(*noms):
+        return R.attente.append(f'{fichier} : trois noms différents attendus (« Enregistré par », « Écouté par », « Écouté aussi par »)')
+    if fichier not in valides:
+        return R.refus.append(f"{fichier} : ce morceau n'est plus dit au téléphone")
+    if dit != valides[fichier][1]:
+        return R.refus.append(f'{fichier} : le texte validé a changé depuis le tableur ; à réenregistrer avec « {valides[fichier][1]} »')
+    if not candidats:
+        return R.attente.append(f'{fichier} : fichier audio absent du dossier des enregistrements')
+    # Plusieurs voix pour un morceau : celle que nomme « Enregistré par »
+    choisis = candidats if len(candidats) == 1 else [c for c in candidats if c[1] == simple(noms[0])]
+    if len(choisis) != 1:
+        return R.attente.append(f"{fichier} : « Enregistré par » doit nommer une des voix reçues ({', '.join(c[1] for c in candidats)})")
+    audio = choisis[0][0]
+    if audio.suffix.lower() not in FORMATS_AUDIO:
+        return R.refus.append(f'{fichier} : format {audio.suffix} ; enregistrer avec le studio de voix ou le dictaphone du téléphone (.m4a)')
+    if not TAILLE_AUDIO[0] <= audio.stat().st_size <= TAILLE_AUDIO[1]:
+        return R.refus.append(f'{fichier} : fichier de {audio.stat().st_size} octets ; un morceau de quelques secondes est attendu')
+    return audio
+
+
+def enregistrer_voix(nouvelles):
+    """Copie les fichiers dans packs/<langue>/voix/ et les note dans finale/voix-recues.csv, avec leur empreinte"""
+    import hashlib, shutil
+    voix = DOSSIER / 'voix'
+    voix.mkdir(exist_ok=True)
+    table = {l[0]: l for l in lire_csv(FINALE / 'voix-recues.csv')[1]}
+    for fichier, (audio, ref, attendu, noms) in sorted(nouvelles.items()):
+        for ancien in voix.glob(f'{fichier}.*'):
+            ancien.unlink()
+        cible = voix / f'{fichier}{audio.suffix.lower()}'
+        shutil.copyfile(audio, cible)
+        table[fichier] = [fichier, ref, attendu, cible.name, hashlib.sha256(cible.read_bytes()).hexdigest(), *noms]
+    ecrire_csv(FINALE / 'voix-recues.csv', ENTETES_VOIX, [table[f] for f in sorted(table)], bom=False)
+    print(f'voix-recues.csv : {len(nouvelles)} morceau(x) enregistré(s) et signé(s), copiés dans {voix.relative_to(racine)}')
+
 def importer_test(wb, onglet='Test', fichier='test-recu.csv'):
     lignes = [[texte(r[0]), str(n), texte(r[c])] for r in list(wb[onglet].iter_rows(values_only=True))[1:] for n, c in ((1, 2), (2, 3)) if texte(r[c])]
     ecrire_csv(FINALE / fichier, ['ref', 'facon', 'texte'], lignes, bom=False)
@@ -840,8 +962,10 @@ def main():
             corpus.update(importer_collecte(wb))
         if 'Écrans appli' in onglets:
             importer_ecrans_appli(wb)
+        if 'Voix à enregistrer' in onglets:
+            importer_voix(wb, chemin)
         if not onglets & {'Réponses', 'Demandes', 'Nombres', 'Termes à expliquer', 'Test', 'Test 2', 'Écriture USSD', 'Scénarios',
-                          'Vocabulaire', 'Termes revus', 'Instructions_Locuteurs', 'Écrans appli'}:
+                          'Vocabulaire', 'Termes revus', 'Instructions_Locuteurs', 'Écrans appli', 'Voix à enregistrer'}:
             print(f'{chemin} : tableur non reconnu, ignoré')
     if corpus:
         ajouter_corpus(corpus)
