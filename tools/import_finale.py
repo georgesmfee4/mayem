@@ -797,8 +797,11 @@ def morceau_signe(fichier, noms, dit, valides, candidats):
 
 
 def enregistrer_voix(nouvelles):
-    """Copie les fichiers dans packs/<langue>/voix/ et les note dans finale/voix-recues.csv, avec leur empreinte"""
+    """Copie les fichiers dans packs/<langue>/voix/, en mp3 quand ffmpeg est là (tools/voix_mp3.py), et les note dans
+    finale/voix-recues.csv, avec leur empreinte"""
     import hashlib, shutil
+    import voix_mp3
+    convertir = voix_mp3.outil()
     voix = DOSSIER / 'voix'
     voix.mkdir(exist_ok=True)
     table = {l[0]: l for l in lire_csv(FINALE / 'voix-recues.csv')[1]}
@@ -807,9 +810,15 @@ def enregistrer_voix(nouvelles):
             ancien.unlink()
         cible = voix / f'{fichier}{audio.suffix.lower()}'
         shutil.copyfile(audio, cible)
+        if convertir and cible.suffix != '.mp3':
+            voix_mp3.en_mp3(cible, cible.with_suffix('.mp3'))
+            cible.unlink()
+            cible = cible.with_suffix('.mp3')
         table[fichier] = [fichier, ref, attendu, cible.name, hashlib.sha256(cible.read_bytes()).hexdigest(), *noms]
     ecrire_csv(FINALE / 'voix-recues.csv', ENTETES_VOIX, [table[f] for f in sorted(table)], bom=False)
     print(f'voix-recues.csv : {len(nouvelles)} morceau(x) enregistré(s) et signé(s), copiés dans {voix.relative_to(racine)}')
+    if not convertir:
+        R.alignes.append('ffmpeg introuvable : voix gardées dans leur format ; les convertir en mp3 avec python3 tools/voix_mp3.py')
 
 def importer_test(wb, onglet='Test', fichier='test-recu.csv'):
     lignes = [[texte(r[0]), str(n), texte(r[c])] for r in list(wb[onglet].iter_rows(values_only=True))[1:] for n, c in ((1, 2), (2, 3)) if texte(r[c])]
