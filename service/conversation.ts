@@ -17,6 +17,7 @@ import { empreinteOperation, type Operation } from '../core/operation.ts';
 import type { Banque, Demande, Preparation, Refus, TypeEnvoi } from './banque.ts';
 import { date, montant, pourcentage, telephone, type Morceau, type Rendu, type Reponses } from './reponses.ts';
 import { ligneJournal, type LigneJournal, type Statut } from './journal.ts';
+import type { Enregistrement } from './voix.ts';
 
 type Attente = 'montant' | 'beneficiaire' | 'choix_contact' | 'confirmation' | 'type_facture' | 'correction';
 type IntentionArgent = 'transfert' | 'credit' | 'facture' | 'retrait';
@@ -75,6 +76,8 @@ export interface Contexte {
   pack?: Pack;
   ecrans?: TraductionEcran[];
   reperes?: Reperes;
+  // Voix des locuteurs pour le téléphone, signées de trois noms : morceau (« RF001-1 ») -> enregistrement
+  voix?: Map<string, Enregistrement>;
 }
 
 // pret : devant un service relayé, l'opération complète à lui transmettre. transaction : l'opération de la banque

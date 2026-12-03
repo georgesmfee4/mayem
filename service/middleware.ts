@@ -14,6 +14,8 @@ import { carnetInutile, nouvelleSession, traiter, type Contexte, type Session, t
 import { traduireEcran, type TexteEcran } from './ecrans.ts';
 import { ajuster, versGsm7 } from './gsm7.ts';
 import type { LigneJournal } from './journal.ts';
+import type { Rendu } from './reponses.ts';
+import { audioDe, type PieceAudio } from './voix.ts';
 import { empreinteNumero, numeroValable, type Preferences } from './preferences.ts';
 
 export interface ProfilMiddleware {
@@ -135,14 +137,29 @@ export function creerMiddleware(o: OptionsMiddleware) {
   const ecran = (texte: string, tour: TourRecu, defaut: number) =>
     ajuster(tour.constraints?.charset === 'gsm7' ? versGsm7(texte, p.garder_accents ? new Map() : o.ctx.gsm7, o.ctx.gsm7Gardes) : texte, tour.constraints?.max_chars || defaut);
 
+  // Les réponses rendues derrière chaque corps : au téléphone, elles disent quelles voix jouer (ajouterVoix)
+  const dits = new WeakMap<object, Rendu[]>();
   // Corps de réponse au contrat du profil
-  const corps = (s: Session, texte: string, cle: string, extra: { fin?: boolean; parametres?: Record<string, unknown>; tx?: Transaction | null; options?: string[] } = {}) => ({
-    response: { text: texte, end_session: extra.fin || false, options: extra.options || [] },
-    // Une intention du noyau que le profil ne nomme pas (« dépôt » compris, que le service ne propose pas) reste
-    // dans la liste du service : celle de l'inconnue
-    interpretation: { intent: p.intentions[cle] || p.intentions.inconnue || cle, parameters: extra.parametres || {}, language: versService[s.langue] || s.langue },
-    transaction: extra.tx ? { id: extra.tx.id, status: p.statuts[extra.tx.etat] } : { id: null, status: p.statuts.aucune },
-  });
+  const corps = (s: Session, texte: string, cle: string, extra: { fin?: boolean; parametres?: Record<string, unknown>; tx?: Transaction | null; options?: string[]; rendus?: Rendu[] } = {}) => {
+    const sortie = {
+      response: { text: texte, end_session: extra.fin || false, options: extra.options || [] } as { text: string; end_session: boolean; options: string[]; audio?: PieceAudio[] },
+      // Une intention du noyau que le profil ne nomme pas (« dépôt » compris, que le service ne propose pas) reste
+      // dans la liste du service : celle de l'inconnue
+      interpretation: { intent: p.intentions[cle] || p.intentions.inconnue || cle, parameters: extra.parametres || {}, language: versService[s.langue] || s.langue },
+      transaction: extra.tx ? { id: extra.tx.id, status: p.statuts[extra.tx.etat] } : { id: null, status: p.statuts.aucune },
+    };
+    if (extra.rendus) dits.set(sortie, extra.rendus);
+    return sortie;
+  };
+
+  // Au téléphone, dans la langue nationale, la réponse se joue avec les voix validées des locuteurs quand chacun de ses
+  // morceaux a la sienne ; les valeurs sont lues par la synthèse. Sinon rien n'est joint : le texte est lu tel quel
+  function ajouterVoix(reponse: ReturnType<typeof corps>, langue: string, origine: string) {
+    const rendus = dits.get(reponse);
+    if (!rendus || langue === 'fr' || !o.ctx.voix?.size) return;
+    const audio = audioDe(rendus, (ref) => o.ctx.reponses.modele(ref, langue, 'voix'), o.ctx.voix, origine);
+    if (audio) reponse.response.audio = audio;
+  }
 
   async function etatDe(tour: TourRecu, cle: string): Promise<Etat> {
     const ancien = await memoire.lire(cle);
@@ -192,14 +209,14 @@ export function creerMiddleware(o: OptionsMiddleware) {
 
   // L'accueil : les opérations que la banque du service propose, numérotées, rendues aussi comme choix (options).
   // Aucun appel à la banque : l'écran doit venir dans le délai du canal, même quand la banque est lente
-  function menu(etat: Etat, ctx: Contexte, tour: TourRecu): { texte: string; options: string[] } {
+  function menu(etat: Etat, ctx: Contexte, tour: TourRecu): { texte: string; options: string[]; rendus: Rendu[] } {
     const langue = etat.session.langue;
     etat.accueil = true;
     const canal = canalDe(tour);
-    const lignes = menuDe(tour).map((m) => ctx.reponses.rendre({ ref: m.ref }, langue, canal).texte);
-    const accueil = ctx.reponses.rendre({ ref: 'RF003' }, langue, canal).texte;
-    if (vocal(tour)) return { texte: [accueil, ...lignes].join('\n'), options: [] };
-    return { texte: [accueil, ...lignes.map((t, i) => `${i + 1}. ${t}`)].join('\n'), options: lignes };
+    const rendus = [{ ref: 'RF003' }, ...menuDe(tour)].map((m) => ctx.reponses.rendre({ ref: m.ref }, langue, canal));
+    const [accueil, ...lignes] = rendus.map((r) => r.texte);
+    if (vocal(tour)) return { texte: [accueil, ...lignes].join('\n'), options: [], rendus };
+    return { texte: [accueil, ...lignes.map((t, i) => `${i + 1}. ${t}`)].join('\n'), options: lignes, rendus };
   }
 
   // Un appel qui commence (USSD, serveur vocal) : le choix de la langue pour un numéro jamais vu sur l'USSD ;
@@ -220,7 +237,8 @@ export function creerMiddleware(o: OptionsMiddleware) {
     }
     if (s.attente) {
       const tx = s.brouillon?.transaction;
-      return corps(s, ecran(s.derniere.map((m) => ctx.reponses.rendre(m, s.langue, canalDe(tour)).texte).join('\n'), tour, longueur(tour)), 'question', { tx: tx ? { id: tx, etat: 'attente' } : null });
+      const rendus = s.derniere.map((m) => ctx.reponses.rendre(m, s.langue, canalDe(tour)));
+      return corps(s, ecran(rendus.map((r) => r.texte).join('\n'), tour, longueur(tour)), 'question', { tx: tx ? { id: tx, etat: 'attente' } : null, rendus });
     }
     return versAccueil(etat, ctx, tour, [], 'inconnue', true);
   }
@@ -246,8 +264,9 @@ export function creerMiddleware(o: OptionsMiddleware) {
       t = await traiter(ctx, s, texte);
     } catch {
       // Banque injoignable avant même de comprendre (carnet) : une réponse valide, rien n'est fait, et on le dit
-      if (enAppel) return versAccueil(etat, ctx, tour, [ctx.reponses.rendre({ ref: 'RF140' }, s.langue, canalDe(tour)).texte], 'inconnue');
-      return corps(s, ecran(ctx.reponses.rendre({ ref: 'RF064' }, s.langue, canalDe(tour)).texte, tour, longueur(tour)), 'inconnue');
+      if (enAppel) return versAccueil(etat, ctx, tour, [ctx.reponses.rendre({ ref: 'RF140' }, s.langue, canalDe(tour))], 'inconnue');
+      const panne = ctx.reponses.rendre({ ref: 'RF064' }, s.langue, canalDe(tour));
+      return corps(s, ecran(panne.texte, tour, longueur(tour)), 'inconnue', { rendus: [panne] });
     }
     // Après le tour, une opération a pu être exécutée : garder la langue ou un mot appris ne doit jamais faire dire
     // le contraire à la personne
@@ -262,20 +281,21 @@ export function creerMiddleware(o: OptionsMiddleware) {
     o.noter({ ...j, requete: texte, reponse });
     // En appel, une panne ou une demande sans suite ramène à l'accueil : les opérations de la banque
     if (enAppel && !s.attente && (j.statut === 'erreur' || t.rendus.some((x) => x.ref === 'RF110'))) {
-      const garde = j.statut === 'erreur' ? [ctx.reponses.rendre({ ref: 'RF140' }, s.langue, canalDe(tour)).texte]
-        : t.rendus.filter((x) => x.ref !== 'RF110').map((x) => x.texte);
+      const garde = j.statut === 'erreur' ? [ctx.reponses.rendre({ ref: 'RF140' }, s.langue, canalDe(tour))] : t.rendus.filter((x) => x.ref !== 'RF110');
       return versAccueil(etat, ctx, tour, garde, cleIntention(t, operation));
     }
     return corps(s, reponse, cleIntention(t, operation), {
       fin, parametres: parametresDe(j.parametres || {}, p.devise),
-      tx: t.transaction || (s.brouillon?.transaction ? { id: s.brouillon.transaction, etat: 'attente' } : null),
+      tx: t.transaction || (s.brouillon?.transaction ? { id: s.brouillon.transaction, etat: 'attente' } : null), rendus: t.rendus,
     });
   }
 
-  function versAccueil(etat: Etat, ctx: Contexte, tour: TourRecu, avant: string[], cle: string, salutation = false) {
+  function versAccueil(etat: Etat, ctx: Contexte, tour: TourRecu, avant: Rendu[], cle: string, salutation = false) {
     const accueil = menu(etat, ctx, tour);
     const lignes = salutation ? accueil.texte.split('\n') : accueil.texte.split('\n').slice(1);
-    return corps(etat.session, ecran([...avant, ...lignes].join('\n'), tour, longueur(tour)), cle, { options: accueil.options.map((t) => ecran(t, tour, longueur(tour))) });
+    const rendus = [...avant, ...(salutation ? accueil.rendus : accueil.rendus.slice(1))];
+    return corps(etat.session, ecran([...avant.map((r) => r.texte), ...lignes].join('\n'), tour, longueur(tour)), cle,
+      { options: accueil.options.map((t) => ecran(t, tour, longueur(tour))), rendus });
   }
 
   async function repondre(etat: Etat, tour: TourRecu, debut: number) {
@@ -291,7 +311,7 @@ export function creerMiddleware(o: OptionsMiddleware) {
     if (texte && !/^\*[\d*]+#$/.test(texte)) brute.prechauffer?.(!etat.carnet);
     // La parole n'est pas reconnue ici (aucun service tiers, aucun modèle de voix de la langue) : on le dit, et le
     // menu propose les touches du clavier
-    if (tour.input?.type === 'audio') return versAccueil(etat, ctx, tour, [ctx.reponses.rendre({ ref: 'RF056' }, s.langue, canalDe(tour)).texte], 'question');
+    if (tour.input?.type === 'audio') return versAccueil(etat, ctx, tour, [ctx.reponses.rendre({ ref: 'RF056' }, s.langue, canalDe(tour))], 'question');
     // Le code court (« *123# ») ou l'appel qui décroche (touche vide) ouvre la session
     if (appel(tour) && (!texte || /^\*[\d*]+#$/.test(texte))) return debutAppel(etat, ctx, tour, canalAvant);
     if (etat.choix) {
@@ -328,6 +348,7 @@ export function creerMiddleware(o: OptionsMiddleware) {
       const cle = await empreinteNumero(tour.phone, o.sel);
       etat = await etatDe(tour, cle);
       reponse = await repondre(etat, tour, debut);
+      if (vocal(tour)) ajouterVoix(reponse, etat.session.langue, new URL(requete.url).origin);
       await sansPanne(memoire.ecrire(cle, etat));
     } catch {
       // Quelle que soit la panne, le canal reçoit une réponse au contrat, jamais une page d'erreur. Les pannes de la

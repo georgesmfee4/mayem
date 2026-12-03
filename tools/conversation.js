@@ -152,7 +152,18 @@ export function donneesDuContexte(code = choisirLangue(), { provisoire = false, 
     // Textes d'écrans d'application traduits par les locuteurs, signés de deux noms ; les noms ne partent pas
     ecrans: existsSync(finale + 'ecrans.csv') ? lire(finale + 'ecrans.csv').filter((l) => deuxNoms(l.ecrit_par, l.verifie_par)).map(({ fr, cible }) => ({ fr, cible })) : [],
     reperes: lireJson(racine + 'service/ecrans-fr.json'),
+    voix: voixValidees(code),
   };
+}
+
+// Voix des locuteurs pour le téléphone (finale/voix-recues.csv) : signées de trois noms différents, fichier présent.
+// Seuls le morceau, son texte et son fichier partent ; jamais les noms
+export function voixValidees(code) {
+  const chemin = dossier(code) + 'finale/voix-recues.csv';
+  if (!existsSync(chemin)) return [];
+  const troisNoms = (...noms) => noms.every((n) => n?.trim()) && new Set(noms.map((n) => n.trim().toLowerCase())).size === 3;
+  return lire(chemin).filter((l) => troisNoms(l.enregistre_par, l.ecoute_par, l.ecoute_par_2) && existsSync(dossier(code) + 'voix/' + l.audio))
+    .map(({ fichier, texte, audio }) => ({ fichier, texte, audio }));
 }
 
 export function chargerContexte(code = choisirLangue(), banque = banqueSimulee(lireJson(racine + 'service/banque-essai.json')), { provisoire = false } = {}) {

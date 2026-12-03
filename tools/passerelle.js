@@ -42,7 +42,10 @@ async function versRequest(entree, base) {
   const morceaux = [];
   for await (const morceau of entree) morceaux.push(morceau);
   const corps = ['GET', 'HEAD'].includes(entree.method) ? undefined : Buffer.concat(morceaux);
-  return new Request(new URL(entree.url, base), { method: entree.method, headers: entree.headers, body: corps });
+  // Derrière un tunnel, l'adresse est celle que le service a appelée : les voix jointes aux réponses y sont servies
+  const hote = entree.headers['x-forwarded-host'] || entree.headers.host;
+  const proto = entree.headers['x-forwarded-proto'];
+  return new Request(new URL(entree.url, proto && hote ? `${proto}://${hote}` : base), { method: entree.method, headers: entree.headers, body: corps });
 }
 
 async function repondre(sortie, reponse) {
@@ -63,6 +66,14 @@ function servir(port, traiter) {
 
 // Derrière une adresse publique (tunnel), seule l'adresse du contrat répond : ni tableau de bord (journal), ni pages d'essai
 const CONTRAT = '/v1/middleware';
+// Voix validées des locuteurs, jouées par le serveur vocal du service : seuls les fichiers signés de trois noms sont servis
+const VOIX = /^\/voix\/([A-Za-z0-9_-]+\.(webm|ogg|m4a|mp3|wav))$/;
+const TYPES_AUDIO = { webm: 'audio/webm', ogg: 'audio/ogg', m4a: 'audio/mp4', mp3: 'audio/mpeg', wav: 'audio/wav' };
+function voix(code, validees, chemin) {
+  const [, nom, extension] = VOIX.exec(chemin) || [];
+  if (!nom || !validees.has(nom) || !existsSync(dossier(code) + 'voix/' + nom)) return inconnue();
+  return new Response(readFileSync(dossier(code) + 'voix/' + nom), { headers: { 'content-type': TYPES_AUDIO[extension], 'cache-control': 'public, max-age=86400' } });
+}
 const inconnue = () => new Response(JSON.stringify({ erreur: 'adresse inconnue' }), { status: 404, headers: { 'content-type': 'application/json; charset=utf-8' } });
 
 const page = (chemin) => new Response(readFileSync(racine + chemin), { headers: { 'content-type': 'text/html; charset=utf-8' } });
@@ -82,10 +93,12 @@ export async function lancer({ profil: cheminProfil, port = 8787, portEssai = 87
   // Vers une vraie banque, les connexions restent ouvertes d'un tour à l'autre
   const sortants = appelerEnGardant();
   const passerelle = creerPasserelle({ ctx, pack, profil, cleBanque, appeler: sortants.appeler, pages: { tableau: readFileSync(racine + 'service/tableau.html', 'utf8') } });
+  const validees = new Set([...(ctx.voix?.values() || [])].map((e) => e.audio));
   const serveurs = [];
   if (essai) serveurs.push(await servir(portEssai, serviceBanque(banque).traiter));
   serveurs.push(await servir(port, (requete) => {
     const chemin = new URL(requete.url).pathname;
+    if (chemin.startsWith('/voix/')) return voix(code, validees, chemin);
     if (publique && chemin !== CONTRAT) return inconnue();
     if (chemin === '/essai/telephone') return page('fixtures/essai/telephone.html');
     if (chemin === '/essai/application') return page('fixtures/essai/application.html');

@@ -8,6 +8,7 @@ import type { Banque } from './banque.ts';
 import type { Reperes, TraductionEcran } from './ecrans.ts';
 import type { Contexte } from './conversation.ts';
 import { creerReponses, type Explication, type Modele, type Variante } from './reponses.ts';
+import type { Enregistrement } from './voix.ts';
 
 export interface DonneesContexte {
   pack: Pack;
@@ -28,6 +29,8 @@ export interface DonneesContexte {
   // Écrans d'application : traductions signées des locuteurs, et repères pour reconnaître un écran
   ecrans?: TraductionEcran[];
   reperes?: Reperes;
+  // Voix des locuteurs pour le téléphone, signées de trois noms ; les noms ne partent pas
+  voix?: Enregistrement[];
 }
 
 export function contexteDepuis(d: DonneesContexte, banque: Banque): Contexte {
@@ -44,5 +47,6 @@ export function contexteDepuis(d: DonneesContexte, banque: Banque): Contexte {
     pack: d.pack,
     ecrans: d.ecrans || [],
     reperes: d.reperes,
+    voix: new Map((d.voix || []).map((e) => [e.fichier, e])),
   };
 }
