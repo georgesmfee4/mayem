@@ -86,3 +86,5 @@ RF136,transfert,P1,1,Référence de l'opération : {ref},"complet,ussd,sms,voix"
 RF138,retrait,P1,1,Vous allez retirer {amount}.,"complet,ussd,sms,voix",40,,"Récapitulatif d'un retrait : suivent les frais et le total à débiter."
 RF139,retrait,P1,1,Retrait de {amount} effectué. Frais : {fee}. Nouveau solde : {amount_2}.,"complet,ussd,sms,voix",100,MSG003,
 RF140,erreur,P1,0,Une erreur est survenue.,"complet,ussd,sms,voix",30,E01,"Sur l'USSD, avant le retour à l'accueil."
+RF141,ambigu,P1,0,"Tapez le montant, suivi de la touche dièse.",voix,0,,"Au téléphone, après une question qui attend un montant : les chiffres se tapent un par un."
+RF142,ambigu,P1,0,"Tapez le numéro, suivi de la touche dièse.",voix,0,,"Au téléphone, après une question qui attend un numéro de téléphone."

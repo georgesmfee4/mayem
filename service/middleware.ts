@@ -49,8 +49,8 @@ const echeanceDe = (tour: TourRecu, debut: number) =>
   debut + Math.max(1000, tour.constraints?.timeout_ms || DELAI_PAR_DEFAUT[tour.channel] || 10000) - MARGE_MS;
 
 // decidee : la langue a été donnée, choisie ou reconnue dans cette conversation ; choix : l'écran de choix est affiché ;
-// accueil : le menu est affiché, une touche y choisit une ligne
-export interface Etat { session: Session; carnet?: Contact[]; langueRecue?: string | null; decidee: boolean; choix: boolean; accueil: boolean; vu: number }
+// accueil : le menu est affiché, une touche y choisit une ligne ; saisie : les chiffres tapés un par un au téléphone
+export interface Etat { session: Session; carnet?: Contact[]; langueRecue?: string | null; decidee: boolean; choix: boolean; accueil: boolean; vu: number; saisie?: string }
 
 // Où la conversation est gardée d'un tour à l'autre : en mémoire ici, dans un stockage durable chez un hébergeur
 // dont deux requêtes peuvent arriver sur deux machines (Cloudflare). L'état est écrit à la fin de chaque tour.
@@ -235,12 +235,47 @@ export function creerMiddleware(o: OptionsMiddleware) {
       etat.carnet = undefined;
       if (tx) await ctx.banque.annuler(tx).catch(() => {});
     }
-    if (s.attente) {
-      const tx = s.brouillon?.transaction;
-      const rendus = s.derniere.map((m) => ctx.reponses.rendre(m, s.langue, canalDe(tour)));
-      return corps(s, ecran(rendus.map((r) => r.texte).join('\n'), tour, longueur(tour)), 'question', { tx: tx ? { id: tx, etat: 'attente' } : null, rendus });
-    }
+    if (s.attente) return redire(etat, ctx, tour);
     return versAccueil(etat, ctx, tour, [], 'inconnue', true);
+  }
+
+  const enAttente = (s: Session): Transaction | null => (s.brouillon?.transaction ? { id: s.brouillon.transaction, etat: 'attente' } : null);
+
+  // La dernière question, redite telle quelle (appel repris, saisie effacée)
+  function redire(etat: Etat, ctx: Contexte, tour: TourRecu) {
+    const s = etat.session;
+    const rendus = avecConsigne(s, ctx, tour, s.derniere.map((m) => ctx.reponses.rendre(m, s.langue, canalDe(tour))));
+    return corps(s, ecran(rendus.map((r) => r.texte).join('\n'), tour, longueur(tour)), 'question', { tx: enAttente(s), rendus });
+  }
+
+  // Au téléphone, une question qui attend un montant ou un numéro dit comment le taper, dans la langue de la réponse :
+  // tant que la consigne n'a pas de traduction validée, une réponse traduite est dite sans elle, jamais mélangée
+  const CONSIGNES: Record<string, string> = { montant: 'RF141', beneficiaire: 'RF142' };
+  function avecConsigne(s: Session, ctx: Contexte, tour: TourRecu, rendus: Rendu[]): Rendu[] {
+    const ref = vocal(tour) && s.attente ? CONSIGNES[s.attente] : undefined;
+    if (!ref || !rendus.length) return rendus;
+    const consigne = ctx.reponses.rendre({ ref }, s.langue, canalDe(tour));
+    const francais = (r: Rendu) => r.langue === 'fr';
+    return rendus.filter((r) => r.langue !== 'faits').every((r) => francais(r) === francais(consigne)) ? [...rendus, consigne] : rendus;
+  }
+
+  // Le serveur vocal envoie une touche par tour. Quand Mayem attend un montant ou un numéro, les chiffres s'ajoutent
+  // d'un tour à l'autre, chacun redit aussitôt sans appel à la banque : une touche tapée pendant qu'une réponse est en
+  // route est perdue par le serveur vocal, et la personne entend ce qui a été reçu. Dièse termine la saisie, étoile
+  // l'efface et redemande ; un numéro est complet à ses neuf chiffres (douze avec 237). Ce qui est tapé passe ensuite
+  // comme une seule réponse : mêmes questions, mêmes garde-fous, récapitulatif avant tout « oui »
+  function clavier(etat: Etat, ctx: Contexte, tour: TourRecu, touche: string): { reponse: ReturnType<typeof corps> } | { texte: string } | null {
+    const s = etat.session;
+    const saisie = etat.saisie || '';
+    etat.saisie = undefined;
+    const attendue = vocal(tour) && tour.input?.type === 'dtmf' && (s.attente === 'montant' || s.attente === 'beneficiaire');
+    if (!attendue || !/^[\d#*]$/.test(touche)) return null;
+    if (touche === '*' || (touche === '#' && !saisie)) return { reponse: redire(etat, ctx, tour) };
+    if (touche === '#') return { texte: saisie };
+    const suite = saisie + touche;
+    if (s.attente === 'beneficiaire' && suite.length === (suite.startsWith('237') ? 12 : 9)) return { texte: suite };
+    etat.saisie = suite;
+    return { reponse: corps(s, touche, 'question', { tx: enAttente(s) }) };
   }
 
   // La réponse à l'écran de choix : le numéro ou le nom d'une langue la choisit ; une phrase le referme et sera comprise
@@ -275,9 +310,11 @@ export function creerMiddleware(o: OptionsMiddleware) {
     if (!numeroValable(tour.phone)) s.habitudes = [];
     else if (JSON.stringify(s.habitudes || []) !== appris) await sansPanne(o.preferences.ecrireHabitudes?.(tour.phone, s.habitudes || []));
     const j = t.journal;
-    const reponse = ecran(t.texte, tour, longueur(tour));
     const operation = avant || s.brouillon?.intention || (ARGENT.has(j.intention || '') ? j.intention || undefined : undefined);
     const fin = enAppel && (j.statut === 'executee' || j.intention === 'terminer' || (j.statut === 'annulee' && !/sans suite/.test(j.validation)));
+    const rendus = vocal(tour) ? avecConsigne(s, ctx, tour, t.rendus) : t.rendus;
+    if (rendus !== t.rendus) t = { ...t, rendus, texte: rendus.map((r) => r.texte).join('\n') };
+    const reponse = ecran(t.texte, tour, longueur(tour));
     o.noter({ ...j, requete: texte, reponse });
     // En appel, une panne ou une demande sans suite ramène à l'accueil : les opérations de la banque
     if (enAppel && !s.attente && (j.statut === 'erreur' || t.rendus.some((x) => x.ref === 'RF110'))) {
@@ -308,6 +345,9 @@ export function creerMiddleware(o: OptionsMiddleware) {
     const brute = banqueApi({ profil: p.banque, cle: o.cle, trace: tour.trace_id, telephone: tour.phone, appeler: o.appeler, echeance: echeanceDe(tour, debut) });
     const ctx: Contexte = { ...o.ctx, banque: { ...brute, carnet: async () => (etat.carnet ??= await brute.carnet()) } };
     let texte = (tour.input?.text || '').trim();
+    const tape = clavier(etat, ctx, tour, texte);
+    if (tape && 'reponse' in tape) return tape.reponse;
+    if (tape) texte = tape.texte;
     if (texte && !/^\*[\d*]+#$/.test(texte)) brute.prechauffer?.(!etat.carnet);
     // La parole n'est pas reconnue ici (aucun service tiers, aucun modèle de voix de la langue) : on le dit, et le
     // menu propose les touches du clavier

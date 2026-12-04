@@ -616,6 +616,35 @@ test('serveur vocal : l\'appel décroche sur le menu dit, une touche choisit, la
   assert.match(parole.response.text, /tapez 1/);
 });
 
+test('serveur vocal : un montant et un numéro se tapent chiffre par chiffre, chacun redit sans appel à la banque ; dièse termine, étoile efface', async () => {
+  const { tour } = monter();
+  const touche = (t) => tour(t, { canal: 'ivr', type: 'dtmf' });
+  await touche('');
+  assert.match((await touche('2')).response.text, /Combien[\s\S]*montant, suivi de la touche dièse/);
+  await touche('9');
+  assert.match((await touche('*')).response.text, /Combien/, 'étoile efface ce qui est tapé et redemande');
+  for (const t of '5000') {
+    const r = await touche(t);
+    assert.equal(r.response.text, t, 'chaque chiffre est redit');
+    assert.equal(r.appels.length, 0, 'aucun appel à la banque pendant la saisie');
+  }
+  assert.match((await touche('#')).response.text, /5 000 FCFA[\s\S]*numéro, suivi de la touche dièse/);
+  let recap;
+  for (const t of '677123456') recap = await touche(t);
+  assert.equal(recap.transaction.status, 'pending', 'neuf chiffres font un numéro : récapitulatif');
+  assert.match(recap.response.text, /5 000 FCFA à Paul Mbarga/);
+  assert.equal((await touche('1')).transaction.status, 'confirmed', 'au récapitulatif, une touche reste une touche');
+});
+
+test('serveur vocal en langue nationale : la consigne du clavier sans traduction validée n\'est pas dite, rien n\'est mêlé de français', async () => {
+  const { tour } = monter();
+  const touche = (t) => tour(t, { canal: 'ivr', type: 'dtmf', langue: 'bum', telephone: '237690000002' });
+  await touche('');
+  const question = await touche('2');
+  assert.doesNotMatch(question.response.text, /Combien|dièse/);
+  assert.ok(question.response.audio?.length, 'la question garde ses voix enregistrées');
+});
+
 test('guichet : écran d\'application à traduire (atm), toutes les clés, place des touches respectée', async () => {
   const { ctx } = monter();
   const passerelle = creerPasserelle({ ctx, pack, profil, appeler: async () => { throw new Error('aucun appel bancaire'); }, cleBanque: CLE });
