@@ -15,12 +15,12 @@ const contexte = (banque = banqueSimulee(donnees)) => chargerContexte('bum', ban
 for (const scenario of SCENARIOS) {
   test(`scénario du jury : ${scenario.nom}`, async () => {
     const parCanal = await rejouer(scenario, 'bum');
-    for (const tours of Object.values(parCanal)) {
+    for (const [canal, tours] of Object.entries(parCanal)) {
       for (const { etape, tour } of tours) {
         const j = tour.journal;
         if (etape.intention) assert.equal(j.intention, etape.intention, etape.dire);
         assert.equal(j.statut, etape.statut, etape.dire);
-        assert.deepEqual(j.reponses.map((x) => x.ref), etape.refs, etape.dire);
+        assert.deepEqual(j.reponses.map((x) => x.ref), canal === 'ussd' && etape.refsUssd ? etape.refsUssd : etape.refs, `${etape.dire} (${canal})`);
         for (const [cle, valeur] of Object.entries(etape.parametres || {})) assert.deepEqual(j.parametres[cle], valeur, `${etape.dire} : ${cle}`);
         if (etape.langue) assert.equal(j.langue, etape.langue === 'nationale' ? 'bum' : etape.langue, etape.dire);
         assert.equal(j.equipe, 'Mayem');
@@ -69,7 +69,7 @@ test('« non » au récapitulatif annule ; un nouveau « oui » ensuite n\'exéc
   assert.equal((await traiter(ctx, s, 'non')).journal.statut, 'annulee');
   const apres = await traiter(ctx, s, 'oui');
   assert.equal(apres.journal.statut, 'information');
-  assert.deepEqual(apres.journal.reponses.map((x) => x.ref), ['RF068']);
+  assert.deepEqual(apres.journal.reponses.map((x) => x.ref), ['RF068', 'RF110']);
   assert.equal(await ctx.banque.solde(), donnees.solde);
 });
 
@@ -137,7 +137,7 @@ test('un numéro hors du carnet ne prend jamais la place d\'un nom : questions e
   const question = (await traiter(ctx, s, 'ma lôm 655 12 44 55 moné')).journal;
   assert.deepEqual(question.reponses.map((x) => [x.ref, x.traduit]), [['RF030', true]]);
   const recap = await traiter(ctx, s, '100');
-  assert.deepEqual(recap.journal.reponses.map((x) => [x.ref, x.traduit]), [['RF037', true], ['RF033', true]]);
+  assert.deepEqual(recap.journal.reponses.map((x) => [x.ref, x.traduit]), [['RF037', true], ['RF033', true], ['RF039', true]]);
   for (const valeur of ['100 FCFA', '655 12 44 55', '200 FCFA']) assert.ok(recap.texte.includes(valeur), valeur);
   const fait = (await traiter(ctx, s, 'oui')).journal;
   assert.equal(fait.statut, 'executee');
@@ -189,7 +189,7 @@ test('pendant un transfert, « n\'envoie pas 5 000, envoie 10 000 » corrige le 
   await traiter(ctx, s, 'Envoie 5 000 à Pierre');
   const tour = await traiter(ctx, s, 'Non, n\'envoie pas 5 000, envoie 10 000');
   assert.equal(tour.journal.statut, 'en_attente_confirmation');
-  assert.deepEqual(tour.journal.reponses.map((x) => x.ref), ['RF040', 'RF032', 'RF033']);
+  assert.deepEqual(tour.journal.reponses.map((x) => x.ref), ['RF040', 'RF032', 'RF033', 'RF039']);
   assert.equal(tour.journal.parametres.montant, 10000);
   const seul = await traiter(contexte(), nouvelleSession('nn', 'web', 'fr'), 'N\'envoie pas l\'argent à Paul');
   assert.equal(seul.journal.statut, 'annulee', 'sans opération en cours, la négation n\'exécute rien');

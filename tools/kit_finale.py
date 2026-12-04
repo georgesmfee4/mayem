@@ -8,18 +8,26 @@
   python3 tools/kit_finale.py --test2    -> finale-4b-test-aveugle-2-<langue>.xlsx : second test, nouvelles situations
   python3 tools/kit_finale.py --jury     -> finale-jury-<langue>.xlsx : les dix scénarios du jury, 15 façons par situation
   python3 tools/kit_finale.py --termes-revus -> termes-revus-<langue>.xlsx : phrases qui emploient encore un terme abandonné
+  python3 tools/kit_finale.py --collecte -> collecte_corpus_<langue>_bancaire.xlsx : 100 façons par scénario, en cinq registres
+  python3 tools/kit_finale.py --collecte-termes -> collecte-termes-<langue>.xlsx : 100 façons de demander chaque terme
+      (frais, bénéficiaire, plafond : finale/collecte-termes.csv), un onglet par terme
+  python3 tools/kit_finale.py --collecte-revue <tableur rempli> -> collecte-revue-<langue>.xlsx : onglets mis de côté,
+      chaque phrase des locuteurs à rattacher à ce qu'elle veut dire
+  python3 tools/kit_finale.py --voix     -> voix-<langue>.xlsx : les réponses dites au téléphone, à enregistrer à voix haute
+      par morceaux coupés à leurs cases, et les formulations signées à lire pour apprendre à comprendre la parole
   python3 tools/kit_finale.py --langue X -> s'il y a plusieurs langues
 
 Les textes français viennent de packs/<langue>/finale/*.csv. Une phrase déjà validée du corpus
 (colonne reprise, ou même français exactement) arrive pré-remplie : on ne la refait pas.
 """
-import collections, csv, json, pathlib, re, sys, unicodedata
+import collections, csv, json, pathlib, re, subprocess, sys, unicodedata
 try:
     from openpyxl import Workbook
 except ImportError:
     sys.exit("openpyxl manque. L'installer une fois : python -m pip install openpyxl")
 from openpyxl.formatting.rule import FormulaRule
-from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 racine = pathlib.Path(__file__).resolve().parent.parent
@@ -45,7 +53,7 @@ DEJA = PatternFill('solid', fgColor='E8EEF0')
 P1 = PatternFill('solid', fgColor='FDE2E1')
 TROP_LONG = PatternFill('solid', fgColor='F4B4AE')
 MINUTES_PAR_LIGNE = {'demandes': 4, 'dialogue': 2, 'nombres': 1, 'reponses': 4, 'courtes': 2,
-                     'menus': 1, 'termes': 5, 'test': 2, 'gsm7': 3, 'jury': 12, 'vocabulaire': 3, 'revus': 4}
+                     'menus': 1, 'termes': 5, 'test': 2, 'gsm7': 3, 'jury': 12, 'vocabulaire': 3, 'revus': 4, 'collecte': 2, 'voix': 3, 'lecture': 1}
 
 
 def lire(nom):
@@ -563,6 +571,136 @@ def classeur_jury():
     return wb
 
 
+# Collecte : 100 façons par scénario, réparties en cinq registres pour qu'elles ne se ressemblent pas
+REGISTRES = [(25, f'{NOM} courant, direct (comme sur WhatsApp ou par SMS, accents facultatifs)'),
+             (20, f'{NOM} poli, respectueux (salutation, formule d\'adresse)'),
+             (25, f'Mélange {LANGUE} et français, comme au quotidien'),
+             (15, 'Court, abrégé ou hésitant'),
+             (15, 'Variante d\'une autre région, ou expression imagée de chez nous')]
+VERT = PatternFill('solid', fgColor='DFF3E4')
+EPAIS = Border(*[Side(style='thick', color='0F6B5C')] * 4)
+ID_SCENARIO = 'ID Scénario'
+
+
+def recueilli(intentions):
+    """Toutes les formulations déjà recueillies pour ces intentions : à ne pas réécrire"""
+    if not (DOSSIER / 'finale' / 'formulations.csv').exists():
+        return ''
+    vues = [r['texte'] for r in lire('formulations.csv') if r['intention'] in intentions]
+    # Les mots du dialogue (« oui », « annuler »…) sont recueillis à part ; finale/comprendre.json dit ce que chacun veut dire
+    marques = DOSSIER / 'finale' / 'comprendre.json'
+    sens = json.load(open(marques, encoding='utf-8')).get('mots', {}) if marques.exists() else {}
+    vues += [r['texte'] for r in lire('mots.csv') if sens.get(r['ref']) in intentions]
+    return ' | '.join(dict.fromkeys(v for v in vues if not anciens_termes(v)))
+
+
+def reponse_validee(ref, francais):
+    """(traduction validée, traduit par, relu par) de la réponse, ou des cases vides s'il faut la traduire"""
+    id_, cible = deja_valide(ref, francais)
+    if not id_ or anciens_termes(cible):
+        return '', '', ''
+    noms = CORPUS[id_].get('valide_par', '').split(' / relu par ')
+    return cible, noms[0].strip(), (noms[1].strip() if len(noms) > 1 else '')
+
+
+def bloc_reponse(ws, scenario, francais):
+    cible, traduit, relu = reponse_validee(scenario['reponse'], francais)
+    lignes = [(ID_SCENARIO, scenario['id']), ('Nom du scénario', scenario['nom']),
+              ('Réponse système en français (modèle)', francais),
+              (f'Réponse unique validée en {LANGUE} (linguiste)', cible)]
+    for n, (titre, valeur) in enumerate(lignes, 1):
+        ws.cell(n, 1, titre).font = Font(bold=True)
+        ws.merge_cells(start_row=n, start_column=2, end_row=n, end_column=7)
+        ws.cell(n, 2, valeur).alignment = Alignment(wrap_text=True, vertical='center')
+    ws.cell(1, 8, scenario['reponse']).font = Font(color='7A7A7A')
+    for c in range(2, 8):
+        ws.cell(4, c).border, ws.cell(4, c).fill = EPAIS, VERT
+    ws.row_dimensions[3].height = ws.row_dimensions[4].height = 48
+    etat = (f'Déjà validée par {traduit} et {relu} : si elle convient, ne rien changer. Sinon, écrivez la correction '
+            'dans la case verte et signez de deux noms.') if cible else \
+        'À traduire : gardez les cases {…} et les chiffres, puis signez de deux noms.'
+    for col, valeur in ((1, 'Traduit par'), (2, traduit), (3, 'Relu par'), (4, relu), (5, etat)):
+        ws.cell(5, col, valeur).font = Font(bold=col in (1, 3))
+    ws.merge_cells(start_row=5, start_column=5, end_row=5, end_column=8)
+    ws.cell(5, 5).alignment = Alignment(wrap_text=True)
+    ws.row_dimensions[5].height = 32
+
+
+def tableau_formulations(ws, scenario, contextes):
+    # Les intentions qui font le scénario (au moins 30 % des lignes) : celles d'une réaction secondaire ont leur onglet
+    parts = collections.Counter(c['intention'] for c in contextes)
+    intentions = {i for i, n in parts.items() if n >= 0.3 * len(contextes)}
+    ws.cell(6, 1, 'Déjà recueilli (ne pas répéter)').font = Font(bold=True)
+    ws.merge_cells(start_row=6, start_column=2, end_row=6, end_column=8)
+    ws.cell(6, 2, recueilli(intentions) or 'Rien encore.').alignment = Alignment(wrap_text=True, vertical='top')
+    ws.cell(6, 2).fill = DEJA
+    ws.row_dimensions[6].height = 90
+    entetes = ['N°', 'Registre / variation attendue', 'Idée / contexte en français (aide)',
+               f'Formulation du client en {LANGUE} (à remplir)', 'Écrit par', 'Vérifié par', 'Notes / mots à éviter',
+               'Intention (ne pas changer)']
+    for col, titre in enumerate(entetes, 1):
+        c = ws.cell(7, col, titre)
+        c.fill, c.font, c.alignment = ENTETE, Font(bold=True, color='FFFFFF'), Alignment(wrap_text=True, vertical='center')
+    registres = [r for nombre, r in REGISTRES for _ in range(nombre)]
+    for n, contexte in enumerate(contextes, 1):
+        rang = 7 + n
+        valeurs = [n, registres[n - 1], contexte['contexte'], None, None, None, None, contexte['intention']]
+        for col, valeur in enumerate(valeurs, 1):
+            c = ws.cell(rang, col, valeur)
+            c.alignment = Alignment(wrap_text=True, vertical='top')
+            if col in (4, 5, 6):
+                c.fill = A_REMPLIR
+        ws.cell(rang, 8).fill, ws.cell(rang, 8).font = DEJA, Font(color='7A7A7A')
+        ws.row_dimensions[rang].height = 25
+    ws.freeze_panes = 'A8'
+
+
+def classeur_collecte():
+    wb = Workbook()
+    scenarios = lire('collecte-scenarios.csv')
+    modeles = {r['ref']: r['fr'] for r in lire('reponses.csv')}
+    contextes = collections.defaultdict(list)
+    for r in lire('collecte-contextes.csv'):
+        contextes[r['scenario']].append(r)
+    mode_emploi(wb, f"Comment un client parle à sa banque, en {LANGUE} : 100 façons par situation", [
+        "POURQUOI CE TABLEUR",
+        f"Devant le jury, des personnes parleront à la machine en {LANGUE}, chacune à sa manière. Plus la machine connaît "
+        "de façons réelles de demander, mieux elle comprend, que la personne écrive vite sur WhatsApp, parle poliment "
+        "au guichet ou mélange le français.",
+        "LA RÈGLE D'OR",
+        "• Ne traduisez pas le français mot à mot. Écrivez ce qu'une vraie personne dirait au village, au marché ou au téléphone.",
+        "• La colonne « Idée / contexte » n'est qu'une aide : c'est la situation, pas la phrase à traduire.",
+        "CE QU'ON VOUS DEMANDE, ONGLET PAR ONGLET",
+        "• En haut (lignes 1 à 5) : la réponse unique de la machine pour ce scénario, en français puis en "
+        f"{LANGUE} (case verte). Si elle est déjà validée, ses deux noms sont écrits : relisez-la, ne changez rien si elle "
+        "convient. Si la case verte est vide, traduisez-la en gardant les cases {…} et les chiffres, puis signez de deux noms.",
+        "• Ligne 6 (grise) : les façons déjà recueillies. Ne les recopiez pas, il en faut d'autres.",
+        "• Lignes 8 à 107 : 100 façons, une par ligne, dans le registre indiqué (colonne B) :",
+        *[f"   {sum(n for n, _ in REGISTRES[:i]) + 1} à {sum(n for n, _ in REGISTRES[:i + 1])} : {r}" for i, (_, r) in enumerate(REGISTRES)],
+        "• Chaque façon doit être vraiment différente des autres : un autre mot, un autre ordre, une autre façon de s'adresser.",
+        "• Les sommes, numéros et noms de la situation peuvent changer : dites-les comme vous les diriez.",
+        "• « Écrit par » : celui qui écrit. « Vérifié par » : une autre personne, qui confirme « on dit vraiment ainsi ». "
+        "Une ligne ne sert que si elle porte ces deux noms.",
+        "• « Notes / mots à éviter » : un mot vieilli, vulgaire, ou propre à un seul village ; un doute.",
+        "• La colonne grise « Intention » sert à la machine : ne la changez pas.",
+        "• L'onglet « 15 Hors sujet » : des demandes qui ne concernent pas la banque. Elles servent à vérifier que la "
+        "machine ne se trompe pas ; écrivez-les aussi naturellement que les autres.",
+        "• Ne reprenez jamais une phrase écrite pour un test à l'aveugle.",
+        *REGLES_COMMUNES,
+    ])
+    wb.active.title = 'Instructions_Locuteurs'
+    comptes = {}
+    for scenario in scenarios:
+        ws = wb.create_sheet(scenario['onglet'])
+        for col, largeur in enumerate([30, 34, 46, 48, 12, 12, 28, 14], 1):
+            ws.column_dimensions[get_column_letter(col)].width = largeur
+        bloc_reponse(ws, scenario, modeles.get(scenario['reponse'], ''))
+        tableau_formulations(ws, scenario, contextes[scenario['id']])
+        comptes[scenario['onglet']] = (len(contextes[scenario['id']]), 0, 'collecte')
+    recapitulatif(wb, comptes)
+    return wb
+
+
 def griser(ws, colonnes):
     """Cases déjà validées ou sans objet : grises."""
     for ligne in ws.iter_rows(min_row=2):
@@ -674,17 +812,368 @@ def classeur_test(source='test.csv', onglet='Test'):
     return wb
 
 
+# Expliquer un terme : 100 façons de demander un seul terme, un onglet par terme (situations de finale/collecte-termes.csv)
+def bloc_terme(ws, terme, explication, recue):
+    traduit, relu = (recue.get('traduit_par', ''), recue.get('relu_par', '')) if recue else ('', '')
+    national = GLOSSAIRE.get(terme['terme'].lower(), '')
+    lignes = [(ID_SCENARIO, f"TERM_EXPLANATION-{terme['ref']}"), ('Terme à faire expliquer', terme['terme'] + (f'  ({LANGUE} validé : {national})' if national else '')),
+              ('Explication de la machine en français', f"{explication['explication_fr']} {explication['exemple']}".strip()),
+              (f'Explication validée en {LANGUE} (linguiste)', recue.get('explication', '') if recue else '')]
+    for n, (titre, valeur) in enumerate(lignes, 1):
+        ws.cell(n, 1, titre).font = Font(bold=True)
+        ws.merge_cells(start_row=n, start_column=2, end_row=n, end_column=7)
+        ws.cell(n, 2, valeur).alignment = Alignment(wrap_text=True, vertical='center')
+    ws.cell(1, 8, terme['ref']).font = Font(color='7A7A7A')
+    for c in range(2, 8):
+        ws.cell(4, c).border, ws.cell(4, c).fill = EPAIS, VERT
+    ws.row_dimensions[3].height = ws.row_dimensions[4].height = 48
+    etat = (f'Déjà validée par {traduit} et {relu}. Elle sert de réponse : ce tableur ne recueille que les façons de demander.'
+            if traduit and relu else "Pas encore validée : elle se traduit dans le tableur des explications, pas ici.")
+    for col, valeur in ((1, 'Traduit par'), (2, traduit), (3, 'Relu par'), (4, relu), (5, etat)):
+        ws.cell(5, col, valeur).font = Font(bold=col in (1, 3))
+    ws.merge_cells(start_row=5, start_column=5, end_row=5, end_column=8)
+    ws.cell(5, 5).alignment = Alignment(wrap_text=True)
+    ws.row_dimensions[5].height = 32
+
+
+def demandes_du_terme(terme):
+    """Les demandes d'explication déjà recueillies qui nomment ce terme, en français ou dans la langue"""
+    formes = [sans_accents(f.strip().lower()) for f in terme.split('/')]
+    national = GLOSSAIRE.get(terme.lower(), '')
+    formes += [sans_accents(re.sub(r'\(.*?\)', '', national).strip().lower())] if national else []
+    vues = [r['texte'] for r in lire('formulations.csv')
+            if r['intention'] == 'expliquer' and any(f and f in sans_accents(r['texte'].lower()) for f in formes)]
+    return ' | '.join(dict.fromkeys(v for v in vues if not anciens_termes(v)))
+
+
+def classeur_termes_collecte():
+    wb = Workbook()
+    explications = {r['ref']: r for r in lire('termes.csv')}
+    recues = {r['ref']: r for r in lire('explications-recues.csv')} if (DOSSIER / 'finale' / 'explications-recues.csv').exists() else {}
+    situations = collections.defaultdict(list)
+    for r in lire('collecte-termes.csv'):
+        situations[(r['ref'], r['terme'])].append({'contexte': r['contexte'], 'intention': 'expliquer'})
+    mode_emploi(wb, f"Demander ce que veut dire un mot de la banque, en {LANGUE} : 100 façons par mot", [
+        "POURQUOI CE TABLEUR",
+        "Devant le jury, quelqu'un demandera à la machine d'expliquer un mot : « frais », « bénéficiaire » ou « plafond ». "
+        "Il faut que la machine comprenne la question, quelle que soit la façon de la poser.",
+        "CE QU'ON VOUS DEMANDE",
+        "• Un onglet par mot. En haut : le mot, l'explication que donne la machine (en français, puis en "
+        f"{LANGUE} dans la case verte, déjà validée). Vous n'avez pas à la changer.",
+        "• Ligne 6 (grise) : les façons déjà recueillies pour ce mot. Ne les recopiez pas.",
+        "• Lignes 8 à 107 : 100 façons de DEMANDER ce que veut dire ce mot, une par ligne, dans le registre de la colonne B :",
+        *[f"   {sum(n for n, _ in REGISTRES[:i]) + 1} à {sum(n for n, _ in REGISTRES[:i + 1])} : {r}" for i, (_, r) in enumerate(REGISTRES)],
+        "• On écrit la question du client, jamais l'explication.",
+        "• Chaque question doit nommer le mot (en français ou dans notre langue), sinon la machine ne sait pas lequel expliquer.",
+        "• Chaque façon doit être vraiment différente : un autre mot, un autre ordre, une autre façon de s'adresser.",
+        "• « Écrit par » : celui qui écrit. « Vérifié par » : une autre personne. Une ligne ne sert que si elle porte ces deux noms.",
+        "• La colonne grise « Intention » sert à la machine : ne la changez pas.",
+        "• Ne reprenez jamais une phrase écrite pour un test à l'aveugle.",
+        *REGLES_COMMUNES,
+    ])
+    wb.active.title = 'Instructions_Locuteurs'
+    comptes = {}
+    for (ref, terme), lignes in situations.items():
+        onglet = f"{ref} {terme}"[:31]
+        ws = wb.create_sheet(onglet)
+        for col, largeur in enumerate([30, 34, 46, 48, 12, 12, 28, 14], 1):
+            ws.column_dimensions[get_column_letter(col)].width = largeur
+        bloc_terme(ws, {'ref': ref, 'terme': terme}, explications[ref], recues.get(ref))
+        tableau_formulations(ws, {'id': f'TERM_EXPLANATION-{ref}'}, lignes)
+        ws.cell(6, 2, demandes_du_terme(terme) or 'Rien encore.')
+        comptes[onglet] = (len(lignes), 0, 'collecte')
+    recapitulatif(wb, comptes)
+    return wb
+
+
+# Onglets de collecte mis de côté : l'intention pré-remplie ne correspondait pas à ce que les locuteurs ont écrit. Leurs
+# phrases reviennent telles quelles ; ce sont eux qui disent ce que chacune veut dire, dans une liste en français simple
+REVUES = {
+    'CLARIFICATION_NEEDED': "Le client demande quelque chose d'incomplet ou de flou. Choisissez ce que veut dire chaque phrase. "
+                            "Une demande d'envoi sans montant ni personne reste « Envoyer de l'argent » : la machine demandera "
+                            "ce qui manque. Si on ne peut pas savoir ce que la personne veut (« Allo », « Euh »), choisissez "
+                            "« Phrase floue ».",
+    'INSUFFICIENT_FUNDS': "La machine vient de dire que l'argent ne suffit pas pour l'envoi. Choisissez ce que le client veut "
+                          "dire : envoyer moins (Corriger), laisser tomber (Annuler), connaître son solde, ou insister pour "
+                          "envoyer. Une phrase qui ne demande rien (un simple constat) : « Phrase floue ».",
+    'OMNICHANNEL_FLOW': "Le client commence une opération sur un canal (téléphone, application, site) et la continue sur un "
+                        "autre. Choisissez ce que veut dire chaque phrase. Recevoir un reçu par SMS, passer en appel ou "
+                        "parler à un agent : « Autre demande que la machine ne fait pas ».",
+}
+
+
+def entete_revue(ws, scenario, francais):
+    for col, largeur in enumerate([8, 30, 46, 48, 12, 12, 28, 34], 1):
+        ws.column_dimensions[get_column_letter(col)].width = largeur
+    bloc_reponse(ws, scenario, francais)
+    ws.cell(6, 1, 'La situation').font = Font(bold=True)
+    ws.merge_cells(start_row=6, start_column=2, end_row=6, end_column=8)
+    ws.cell(6, 2, REVUES[scenario['id']]).alignment = Alignment(wrap_text=True, vertical='top')
+    ws.cell(6, 2).fill = DEJA
+    ws.row_dimensions[6].height = 60
+    entetes = ['N°', 'Registre', 'Situation donnée (aide)', f'Votre phrase en {LANGUE} (à garder ou corriger)',
+               'Écrit par', 'Vérifié par', 'Notes', 'Que veut dire cette phrase ? (à choisir)']
+    for col, titre in enumerate(entetes, 1):
+        c = ws.cell(7, col, titre)
+        c.fill, c.font, c.alignment = ENTETE, Font(bold=True, color='FFFFFF'), Alignment(wrap_text=True, vertical='center')
+
+
+def phrases_revues(ws, ancien, liste):
+    """Les phrases des locuteurs, sans signature ni intention : ils les signent de nouveau avec le sens qu'ils choisissent"""
+    rang = 8
+    for r in ancien.iter_rows(min_row=8, max_row=107, values_only=True):
+        if not r[3] or not str(r[3]).strip():
+            continue
+        for col, valeur in enumerate([r[0], r[1], r[2], str(r[3]).strip(), None, None, r[6], None], 1):
+            c = ws.cell(rang, col, valeur)
+            c.alignment = Alignment(wrap_text=True, vertical='top')
+            if col in (4, 5, 6, 8):
+                c.fill = A_REMPLIR
+        liste.add(ws.cell(rang, 8))
+        ws.row_dimensions[rang].height = 25
+        rang += 1
+    ws.freeze_panes = 'A8'
+    return rang - 8
+
+
+def classeur_revue_collecte(source):
+    from openpyxl import load_workbook
+    rempli = load_workbook(source, data_only=True)
+    modeles = {r['ref']: r['fr'] for r in lire('reponses.csv')}
+    choix = [r['libelle'] for r in lire('collecte-choix.csv')]
+    wb = Workbook()
+    mode_emploi(wb, "Trois onglets à reprendre : dites ce que veut dire chaque phrase", [
+        "POURQUOI CE TABLEUR",
+        "Merci pour vos phrases. Dans ces trois onglets, la colonne « Intention » que nous avions pré-remplie était fausse : "
+        "elle disait « envoyer de l'argent » pour des phrases qui veulent dire autre chose. Ce n'est pas votre erreur. "
+        "Pour ne rien apprendre de faux à la machine, nous ne les avons pas encore utilisées.",
+        "CE QU'ON VOUS DEMANDE",
+        "• Vos phrases sont en colonne D, telles que vous les avez écrites. Vous pouvez les corriger ou les réécrire.",
+        "• Colonne H (jaune) : choisissez dans la liste ce que la phrase veut dire. C'est le plus important.",
+        "• Si une phrase ne correspond à aucune demande claire, choisissez « Phrase floue » : elle servira à vérifier "
+        "que la machine pose une question au lieu de deviner.",
+        "• En haut de chaque onglet, ligne 6 : ce qu'il faut savoir sur la situation.",
+        "• « Écrit par » et « Vérifié par » : signez de nouveau, deux personnes différentes. Une ligne sans choix en "
+        "colonne H ou sans deux noms n'est pas utilisée.",
+        "• La réponse de la machine (case verte) est déjà validée : ne la changez que si elle ne convient pas, en signant de deux noms.",
+        *REGLES_COMMUNES,
+    ])
+    wb.active.title = 'Instructions_Locuteurs'
+    # Une liste écrite dans la règle est limitée à 255 signes par Excel : les choix vivent dans leur onglet
+    sens = wb.create_sheet('Choix')
+    for n, libelle in enumerate(choix, 1):
+        sens.cell(n, 1, libelle)
+    sens.column_dimensions['A'].width = 52
+    sens.sheet_state = 'hidden'
+    comptes = {}
+    for scenario in lire('collecte-scenarios.csv'):
+        if scenario['id'] not in REVUES or scenario['onglet'] not in rempli.sheetnames:
+            continue
+        ws = wb.create_sheet(scenario['onglet'])
+        liste = DataValidation(type='list', formula1=f'Choix!$A$1:$A${len(choix)}', allow_blank=True)
+        ws.add_data_validation(liste)
+        entete_revue(ws, scenario, modeles.get(scenario['reponse'], ''))
+        comptes[scenario['onglet']] = (phrases_revues(ws, rempli[scenario['onglet']], liste), 0, 'collecte')
+    recapitulatif(wb, comptes)
+    return wb
+
+
+ECRANS_APPLI = 'Écrans appli'
+NOMS_ECRANS = {'commun': 'Partout (menu, boutons)', 'accueil': 'Accueil', 'envoi': "Envoyer de l'argent", 'paiement': 'Payer',
+               'relecture': 'Relecture avant confirmation', 'reçu': 'Reçu', 'historique': 'Historique', 'erreurs': "Messages d'erreur"}
+
+
+def ecrans_actuels(liste):
+    """Ce que Mayem affiche aujourd'hui pour chaque texte (tools/ecrans-actuels.js) : clé -> traduction validée ou ''"""
+    sortie = subprocess.run(['node', '--experimental-strip-types', '--disable-warning=ExperimentalWarning', str(racine / 'tools' / 'ecrans-actuels.js'),
+                             liste, '--langue', DOSSIER.name], cwd=racine, capture_output=True, text=True, encoding='utf-8', check=True)
+    return json.loads(sortie.stdout)
+
+
+def classeur_ecrans_appli(liste):
+    """Les textes d'une application bancaire (profiles/<service>-ecrans.csv), une ligne par texte. Mayem reconnaît
+    chaque texte à son français : la traduction signée sert pour tout écran qui dit la même chose."""
+    with open(racine / liste, encoding='utf-8-sig', newline='') as f:
+        textes = list(csv.DictReader(f))
+    actuels = ecrans_actuels(liste)
+    wb = Workbook()
+    mode_emploi(wb, f"Traduire les écrans de l'application bancaire en {LANGUE}", [
+        "L'application de la banque (sur téléphone et sur ordinateur) affiche des textes en français. Mayem les remplace par "
+        f"leur traduction en {LANGUE}, écran par écran. Ce tableur contient tous ces textes, un par ligne.",
+        '',
+        'CE QUE VOUS FAITES',
+        f"• Colonne H : écrivez la traduction en {LANGUE} du texte français de la colonne C.",
+        "• Quand la colonne H est déjà remplie, c'est une traduction déjà validée que Mayem affiche aujourd'hui : relisez-la. "
+        "Si elle convient pour cet écran, laissez-la et signez. Sinon, remplacez-la.",
+        '• Colonnes I et J : deux personnes différentes. Celle qui écrit, puis celle qui vérifie. Sans les deux noms, la ligne ne sert pas.',
+        "• Colonne L : une remarque si un texte n'est pas clair.",
+        '',
+        "LA PLACE SUR L'ÉCRAN",
+        "• Colonne E : le nombre de signes maximum (lettres et espaces), quand la place est comptée : onglets, boutons, pastilles. "
+        "La colonne K compte les signes de votre traduction ; elle devient rouge si c'est trop long. Une traduction trop longue "
+        "n'est pas affichée : cherchez un mot plus court qui garde le sens.",
+        '',
+        'LES CASES ENTRE ACCOLADES',
+        "• {name}, {amount}, {phone}, {operator}, {biller}, {fee}, {max}, {missing} sont remplis par l'application (un nom, un montant, "
+        "un numéro…). Gardez-les exactement, sans les traduire. Vous pouvez les déplacer dans la phrase. La colonne F les rappelle.",
+        '',
+        'QUELQUES TEXTES PARTICULIERS',
+        "• « Total à débiter » (relecture) : rien n'est encore retiré, la personne n'a pas confirmé. Ne pas écrire « total débité ».",
+        "• Les bulles d'aide (help) expliquent un mot de la banque à quelqu'un qui n'a jamais eu de compte : simple et concret.",
+        "• « Envoyer » n'a pas toujours le même sens : la colonne D dit si c'est un onglet, un bouton ou un titre.",
+        "• Colonne M : « à vérifier » veut dire que l'équipe n'a pas encore vu ce texte exact sur l'écran. Traduisez-le quand même.",
+        '',
+        *REGLES_COMMUNES,
+        '',
+        f'RETOUR : renvoyez le fichier rempli. Import : python tools/import_finale.py ecrans-appli-{LANGUE}.xlsx',
+    ])
+    ws = feuille(wb, ECRANS_APPLI, ['Clé', 'Écran', 'Texte français', "Ce que c'est", 'Place max (signes)', 'À garder tel quel',
+                                   f'Déjà validé dans Mayem', f'Traduction {LANGUE}', 'Écrit par', 'Vérifié par', 'Signes', 'Remarque',
+                                   "Texte vu sur l'écran"], [22, 18, 40, 30, 10, 18, 30, 40, 14, 14, 8, 26, 12])
+    ordre = list(NOMS_ECRANS)
+    for t in sorted(textes, key=lambda t: ordre.index(t['ecran']) if t['ecran'] in ordre else len(ordre)):
+        deja = actuels.get(t['cle'], '')
+        cases = ' '.join(sorted(set(re.findall(r'\{[a-z_]+\}', t['fr']))))
+        ws.append([t['cle'], NOMS_ECRANS.get(t['ecran'], t['ecran']), t['fr'], t['contexte'], int(t['max']) if t['max'] else '', cases,
+                   deja, deja, '', '', '', '', t['vu']])
+    mettre_en_forme(ws, {8, 9, 10})
+    for n in range(2, ws.max_row + 1):
+        for c in (1, 2, 3, 4, 5, 6, 7, 11, 13):
+            ws.cell(n, c).fill = DEJA
+    longueur(ws, 8, 11, 'E')
+    ws.auto_filter.ref = f'A1:M{ws.max_row}'
+    return wb
+
+
+def voix_actuelles():
+    """Ce que Mayem dit au téléphone (tools/voix-a-enregistrer.js) : réponses coupées à leurs cases, formulations"""
+    sortie = subprocess.run(['node', '--experimental-strip-types', '--disable-warning=ExperimentalWarning', str(racine / 'tools' / 'voix-a-enregistrer.js'),
+                             '--langue', DOSSIER.name], cwd=racine, capture_output=True, text=True, encoding='utf-8', check=True)
+    return json.loads(sortie.stdout)
+
+
+def voix_recues():
+    """Morceaux déjà enregistrés et signés (finale/voix-recues.csv) : fichier -> ligne"""
+    if not (DOSSIER / 'finale' / 'voix-recues.csv').exists():
+        return {}
+    return {r['fichier']: r for r in lire('voix-recues.csv')}
+
+
+def classeur_voix():
+    donnees, recues = voix_actuelles(), voix_recues()
+    wb = Workbook()
+    mode_emploi(wb, f"Enregistrer la voix de Mayem, en {LANGUE}", [
+        "POURQUOI CE TABLEUR",
+        f"Au téléphone, Mayem parlera {LANGUE} avec vos voix. Chaque phrase est déjà traduite et validée : il ne reste qu'à "
+        "la dire. Les montants, numéros, noms et dates ne sont jamais enregistrés : la machine les lit elle-même, entre vos "
+        "morceaux. C'est pourquoi une phrase qui contient une valeur est coupée en morceaux.",
+        "COMMENT ENREGISTRER",
+        "• Le plus simple : le studio de voix, sur le site de l'API (page /studio, adresse donnée par l'équipe). Il enregistre "
+        "avec le micro du téléphone, sans application, et donne à la fin un fichier .zip à envoyer.",
+        "• À défaut : le dictaphone du téléphone (fichier .m4a), jamais les messages vocaux de WhatsApp.",
+        "• Pièce calme : ni ventilateur, ni télévision, ni bruit de rue. Le téléphone à 20 cm de la bouche.",
+        "• Dites exactement le texte de la colonne « À DIRE », d'une voix naturelle, comme à un client : ni trop vite, ni trop lentement.",
+        "• Laissez une demi-seconde de silence avant de parler et après avoir fini.",
+        "• La colonne « Comment le dire » dit si la machine dit une valeur juste avant ou juste après votre morceau : dites-le "
+        "alors comme si la valeur était dite, sans hésiter, et sans faire retomber la voix comme en fin de phrase.",
+        "• Avec le dictaphone : un morceau = un fichier, nommé comme la colonne « Nom du fichier » (RF001-1.m4a, RF001-2.m4a…).",
+        "• Recommencez autant qu'il faut, et gardez la meilleure prise.",
+        "QUI SIGNE",
+        "• « Enregistré par » : la personne dont c'est la voix.",
+        "• « Écouté par » et « Écouté aussi par » : deux autres personnes, qui vérifient que le texte est dit exactement, "
+        "clairement, sans bruit. Une ligne compte quand elle porte trois noms différents.",
+        "• Si quelque chose ne va pas : écrivez-le dans « Commentaire », sans signer.",
+        "RENVOYER",
+        "Le tableur rempli et, à côté de lui, un dossier nommé « voix » qui contient les fichiers .zip du studio, ou les fichiers audio.",
+        "FORMULATIONS À LIRE (onglet à part)",
+        "Les mêmes lecteurs peuvent lire, dans la même séance, les demandes déjà signées : elles serviront à apprendre à "
+        "Mayem à comprendre la parole. Plusieurs lecteurs par phrase, c'est mieux. Fichier : F0001-<vos initiales>.m4a.",
+        "ACCORD DES LECTEURS",
+        "Chaque lecteur signe l'onglet « Accord des lecteurs » avant d'enregistrer. Aucun nom n'est jamais publié.",
+        "Cases jaunes : à remplir. Cases grises : déjà faites, ou à ne pas changer.",
+    ])
+    ws = feuille(wb, 'Voix à enregistrer', ['Réf.', 'Groupe', 'Phrase entière (français)', f'Phrase entière ({LANGUE}, validée)',
+                                            'À DIRE (ce morceau)', 'Comment le dire', 'Nom du fichier', 'Enregistré par',
+                                            'Écouté par', 'Écouté aussi par', 'Commentaire'],
+                 [8, 14, 34, 34, 34, 30, 12, 13, 13, 13, 24])
+    # Les morceaux des réponses, puis les valeurs dites dans la langue (chiffres, sommes, prénoms)
+    lignes = [(p['ref'], p['groupe'], p['fr'], p['modele'], m) for p in donnees['phrases'] for m in p['morceaux']]
+    lignes += [(v['fichier'], v['groupe'], '', v['texte'], v) for v in donnees['valeurs']]
+    for ref, groupe, francais, modele, m in lignes:
+        deja = recues.get(m['fichier'])
+        fait = deja and deja['texte'] == m['texte']
+        ws.append([ref, groupe, francais, modele, m['texte'], m['consigne'], m['fichier'],
+                   *([deja['enregistre_par'], deja['ecoute_par'], deja['ecoute_par_2']] if fait else [])])
+    morceaux = len(lignes)
+    mettre_en_forme(ws, [8, 9, 10])
+    griser(ws, [4, 5, 8, 9, 10])
+    ws.auto_filter.ref = f'A1:K{ws.max_row}'
+
+    ws = feuille(wb, "À traduire d'abord", ['Réf.', 'Groupe', 'Texte français', 'Où la traduire'], [8, 14, 50, 50])
+    manquantes = [p for p in donnees['phrases'] if not p['modele']]
+    for p in manquantes:
+        ws.append([p['ref'], p['groupe'], p['fr'], 'Tableur de retours : python3 tools/kit_finale.py --restants'])
+    mettre_en_forme(ws, [])
+
+    ws = feuille(wb, 'Formulations à lire', ['Fichier', 'Intention', f'Demande à lire ({LANGUE}, signée)', 'Lu par (initiales)', 'Commentaire'],
+                 [9, 14, 60, 18, 24])
+    for f in donnees['formulations']:
+        ws.append([f['fichier'], f['intention'], f['texte']])
+    mettre_en_forme(ws, [4])
+    griser(ws, [3])
+
+    ws = feuille(wb, 'Accord des lecteurs', ['Nom', 'Date', 'Voix de Mayem au téléphone (oui / non)',
+                                             'Apprendre à comprendre la parole (oui / non)', 'Signature'], [24, 12, 22, 24, 20])
+    ws.insert_rows(1, 3)
+    ws['A1'] = ("J'accepte que l'équipe Mayem enregistre ma voix et l'utilise pour ce que j'indique ci-dessous. Mon nom ne sera "
+                "jamais publié. Je peux retirer mon accord à tout moment : mes enregistrements seront alors retirés.")
+    ws['A2'] = "Modèle à faire relire avant tout usage commercial."
+    ws['A1'].alignment = Alignment(wrap_text=True, vertical='top')
+    ws.merge_cells('A1:E1')
+    ws.row_dimensions[1].height = 48
+    ws.freeze_panes = 'A5'
+    for _ in range(20):
+        ws.append([])
+    mettre_en_forme(ws, [1, 2, 3, 4, 5])
+
+    recapitulatif(wb, {'Voix à enregistrer': (morceaux, 0, 'voix'), 'Formulations à lire': (len(donnees['formulations']), 0, 'lecture')})
+    print(f"{morceaux} enregistrement(s) à faire ({sum(1 for p in donnees['phrases'] if p['modele'])} réponses, {len(donnees['valeurs'])} valeurs), "
+          f"{len(manquantes)} réponse(s) à traduire d'abord, {len(donnees['formulations'])} formulation(s) à lire")
+    return wb
+
+
 def main():
     autres = {'--complement': ('finale-1b-demandes', lambda: classeur_demandes(complement=True)),
               '--test2': ('finale-4b-test-aveugle-2', lambda: classeur_test('test-2.csv', 'Test 2')),
               '--jury': ('finale-jury', classeur_jury),
-              '--termes-revus': ('termes-revus', classeur_termes_revus)}
+              '--termes-revus': ('termes-revus', classeur_termes_revus),
+              '--voix': ('voix', classeur_voix)}
     for option, (nom, fabriquer) in autres.items():
         if option in sys.argv:
             chemin = racine / f'{nom}-{LANGUE}.xlsx'
             fabriquer().save(chemin)
             print(chemin.name)
             return
+    if '--ecrans-appli' in sys.argv:
+        chemin = racine / f'ecrans-appli-{LANGUE}.xlsx'
+        classeur_ecrans_appli(sys.argv[sys.argv.index('--ecrans-appli') + 1]).save(chemin)
+        print(chemin.name)
+        return
+    if '--collecte-termes' in sys.argv:
+        chemin = racine / f'collecte-termes-{LANGUE}.xlsx'
+        classeur_termes_collecte().save(chemin)
+        print(chemin.name)
+        return
+    if '--collecte-revue' in sys.argv:
+        chemin = racine / f'collecte-revue-{LANGUE}.xlsx'
+        classeur_revue_collecte(sys.argv[sys.argv.index('--collecte-revue') + 1]).save(chemin)
+        print(chemin.name)
+        return
+    if '--collecte' in sys.argv:
+        chemin = racine / f'collecte_corpus_{LANGUE}_bancaire.xlsx'
+        classeur_collecte().save(chemin)
+        print(chemin.name)
+        return
     if '--gsm7' in sys.argv:
         chemin = racine / f'ecriture-ussd-{LANGUE}.xlsx'
         classeur_gsm7().save(chemin)

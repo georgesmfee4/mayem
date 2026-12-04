@@ -42,7 +42,10 @@ export function lexiqueDuGlossaire(francais, pack) {
       if (cible && normaliser(cible).length >= 3) (intentions[intention] ||= {})[normaliser(cible)] = poids;
     }
   }
-  return { intentions, secondaires: [], periodes: {}, factures: {}, langues: {}, devises: [], multiplicateurs: {} };
+  // Ce qu'une correction veut changer, dit avec le terme validé (« montant », « bénéficiaire »)
+  const champs = Object.fromEntries(Object.entries(francais.champs || {}).map(([mot, champ]) => [termes.get(souple(mot)), champ])
+    .filter(([cible]) => cible && normaliser(cible).length >= 3).map(([cible, champ]) => [normaliser(cible), champ]));
+  return { intentions, champs, secondaires: [], periodes: {}, factures: {}, langues: {}, devises: [], multiplicateurs: {} };
 }
 
 const deuxNoms = (a, b) => Boolean(a && b && a.trim() && b.trim() && a.trim().toLowerCase() !== b.trim().toLowerCase());
@@ -92,6 +95,17 @@ export function variantesValidees(code) {
   return existsSync(chemin) ? lire(chemin).filter((v) => deuxNoms(v.traduit_par, v.relu_par)).map(({ ref, canal, cible }) => ({ ref, canal, cible })) : [];
 }
 
+// La phrase qui demande de confirmer (RF033) dit, dans sa traduction validée, quels mots répondre : le premier mot
+// entre guillemets confirme, le second annule. Ce que Mayem demande de dire, il doit le comprendre.
+export function lexiqueDeLaConsigne(pack, modeles) {
+  const francais = modeles.find((m) => m.ref === 'RF033')?.fr;
+  const phrase = francais && pack.phrases.find((p) => p.valide && p.cible && normaliser(p.fr) === normaliser(francais));
+  const cites = phrase ? [...phrase.cible.matchAll(/"([^"]+)"|«\s*([^»]+?)\s*»|“([^”]+)”/g)].map((m) => normaliser(m[1] || m[2] || m[3])) : [];
+  if (cites.length !== 2 || cites.some((mot) => mot.length < 2)) return null;
+  const [oui, annuler] = cites;
+  return { intentions: { oui: { [oui]: 3 }, annuler: { [annuler]: 3 } }, secondaires: ['oui'], periodes: {}, factures: {}, langues: {}, devises: [], multiplicateurs: {} };
+}
+
 // Traductions et termes validés de la langue nationale, sans les gloses entre parenthèses ni les cases
 const textesValides = (pack) => [...pack.phrases.filter((p) => p.valide && p.cible).map((p) => p.cible), ...pack.glossaire.filter(termeUtilisable).map((t) => t.cible)]
   .map((t) => String(t).replace(/\([^)]*\)/g, ' ').replace(/\{\w+\}/g, ' '));
@@ -119,21 +133,37 @@ export function donneesDuContexte(code = choisirLangue(), { provisoire = false, 
   const francais = lexiqueFrancais(pack.nom);
   const locuteurs = lexiqueDesLocuteurs(code, { provisoire });
   // Les textes validés de la langue disent quels mots sont courants : ils pèsent peu dans la comparaison des demandes
-  if (locuteurs) locuteurs.textes = textesValides(pack);
+  // Les demandes mêlent souvent les deux langues : un mot courant en français (« c'est », « le ») ne dit pas plus
+  // dans une phrase de la langue nationale, donc les phrases françaises du pack comptent aussi
+  if (locuteurs) locuteurs.textes = [...textesValides(pack), ...pack.phrases.map((p) => p.fr), ...modeles.map((m) => m.fr)];
   return {
     pack,
     modeles,
     explications,
     variantes: variantesValidees(code),
     fixes: [...explicationsValidees(code)],
-    lexiques: [francais, lexiqueDuGlossaire(francais, pack), locuteurs].filter(Boolean),
+    lexiques: [francais, lexiqueDuGlossaire(francais, pack), locuteurs, lexiqueDeLaConsigne(pack, modeles)].filter(Boolean),
     termes: explications.map(({ ref, terme }) => ({ ref, terme: avecTermeNational(terme, pack) })),
     nationale: { code, nom: pack.nom },
     typesFacture: [{ type: 'electricite', ref: 'U14' }, { type: 'eau', ref: 'U15' }],
     vocabulaires: [...vocabulaires(code, pack, francais, locuteurs, modeles)].map(([langue, mots]) => [langue, [...mots]]),
     gsm7: existsSync(finale + 'gsm7.csv') ? lire(finale + 'gsm7.csv').filter((l) => deuxNoms(l.decide_par, l.verifie_par)).map((l) => [l.lettre, l.ecriture]) : [],
     gsm7Gardes: existsSync(finale + 'gsm7-gardes.csv') ? lire(finale + 'gsm7-gardes.csv').map((l) => l.texte) : [],
+    // Textes d'écrans d'application traduits par les locuteurs, signés de deux noms ; les noms ne partent pas
+    ecrans: existsSync(finale + 'ecrans.csv') ? lire(finale + 'ecrans.csv').filter((l) => deuxNoms(l.ecrit_par, l.verifie_par)).map(({ fr, cible }) => ({ fr, cible })) : [],
+    reperes: lireJson(racine + 'service/ecrans-fr.json'),
+    voix: voixValidees(code),
   };
+}
+
+// Voix des locuteurs pour le téléphone (finale/voix-recues.csv) : signées de trois noms différents, fichier présent.
+// Seuls le morceau, son texte et son fichier partent ; jamais les noms
+export function voixValidees(code) {
+  const chemin = dossier(code) + 'finale/voix-recues.csv';
+  if (!existsSync(chemin)) return [];
+  const troisNoms = (...noms) => noms.every((n) => n?.trim()) && new Set(noms.map((n) => n.trim().toLowerCase())).size === 3;
+  return lire(chemin).filter((l) => troisNoms(l.enregistre_par, l.ecoute_par, l.ecoute_par_2) && existsSync(dossier(code) + 'voix/' + l.audio))
+    .map(({ fichier, texte, audio }) => ({ fichier, texte, audio }));
 }
 
 export function chargerContexte(code = choisirLangue(), banque = banqueSimulee(lireJson(racine + 'service/banque-essai.json')), { provisoire = false } = {}) {

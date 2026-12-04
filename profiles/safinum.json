@@ -3,13 +3,14 @@
   "nom": "Bac à sable de la finale",
   "langue": "bum",
   "middleware": {
-    "cle_env": "MAYEM_CLE_BANQUE",
-    "declaration": { "chemin": "sandbox/endpoint", "canaux": ["ussd", "mobile", "web"] },
+    "cle_env": "MAYEM_CLE_BANQUE", "appelants": { "equipes": [] },
+    "declaration": { "chemin": "sandbox/endpoint", "canaux": ["ussd", "mobile", "web", "sms", "atm", "ivr"] },
     "devise": "XAF",
     "langues": { "fr": "fr", "bum": "bum" },
     "intentions": {
       "solde": "BALANCE_INQUIRY",
       "transfert": "TRANSFER",
+      "retrait": "TRANSFER",
       "frais": "FEE_INQUIRY",
       "historique": "TRANSACTION_HISTORY",
       "depenses": "TRANSACTION_HISTORY",
@@ -21,13 +22,21 @@
       "annuler": "CANCEL",
       "corriger": "CORRECTION",
       "question": "CLARIFICATION_NEEDED",
-      "inconnue": "UNKNOWN"
+      "inconnue": "UNKNOWN",
+      "saluer": "UNKNOWN",
+      "terminer": "UNKNOWN",
+      "aide": "CLARIFICATION_NEEDED",
+      "oui": "CLARIFICATION_NEEDED",
+      "non": "CLARIFICATION_NEEDED",
+      "repeter": "CLARIFICATION_NEEDED",
+      "retenir": "UNKNOWN",
+      "oublier": "UNKNOWN"
     },
-    "statuts": { "aucune": "none", "attente": "pending", "executee": "completed", "annulee": "cancelled" },
+    "statuts": { "aucune": "none", "attente": "pending", "executee": "confirmed", "annulee": "cancelled" },
     "banque": {
       "base": "https://safinum.cm/api/v1",
       "entetes": { "cle": "X-Team-Key", "trace": "X-Trace-Id" },
-      "delai_ms": 2000,
+      "delai_ms": 6000,
       "plafond": 500000,
       "chemins": {
         "compte": "accounts/{phone}",
@@ -37,9 +46,10 @@
         "preparer": "transactions",
         "modifier": "transactions/{id}/update",
         "confirmer": "transactions/{id}/confirm",
-        "annuler": "transactions/{id}/cancel"
+        "annuler": "transactions/{id}/cancel",
+        "facturiers": "billers"
       },
-      "types": { "transfert": "transfer", "credit": "airtime", "facture": "bill" },
+      "types": { "transfert": "transfer", "credit": "airtime", "facture": "bill", "retrait": "withdrawal" },
       "refus": {
         "INSUFFICIENT_FUNDS": "solde_insuffisant",
         "LIMIT_EXCEEDED": "plafond_depasse",
@@ -50,11 +60,11 @@
         "TX_NOT_PENDING": "operation_expiree"
       },
       "champs": {
-        "titulaire": ["holder", "name", "owner"],
-        "solde": ["balance", "new_balance"],
-        "liste": ["transactions", "beneficiaries", "items", "data"],
+        "titulaire": ["holder", "name", "owner", "holder_name", "full_name", "data.holder", "account.holder"],
+        "solde": ["balance", "new_balance", "available_balance", "data.balance", "account.balance"],
+        "liste": ["transactions", "beneficiaries", "billers", "items", "data"],
         "nom": ["name", "counterparty", "beneficiary_name"],
-        "telephone": ["phone", "msisdn", "to"],
+        "telephone": ["phone", "msisdn", "to"], "depuis": ["from"], "statut": ["status"],
         "montant": ["amount"],
         "date": ["date", "created_at"],
         "sens": ["direction"],
@@ -63,11 +73,24 @@
         "total": ["total"],
         "id": ["id", "transaction_id"],
         "reference": ["reference", "id"],
-        "code": ["error.code", "code"]
+        "code": ["error.code", "error", "code"],
+        "facturier": ["code", "id", "name"], "facture_de": ["biller"]
       },
-      "entrant": ["in", "incoming", "credit"]
+      "entrant": ["in", "incoming", "credit"],
+      "ecartes": ["cancelled", "failed"],
+      "executes": ["confirmed", "completed"],
+      "facturiers": [
+        { "code": "ENEO", "type": "electricite" }, { "code": "CAMWATER", "type": "eau" },
+        { "code": "CANAL", "type": "television" }, { "code": "CAMTEL", "type": "internet" }
+      ]
     }
   },
+  "assistant": { "origines": ["https://safinum.cm", "https://www.safinum.cm"] },
+  "ivr": { "menu": [
+    { "ref": "V01", "demande": "Quel est mon solde ?" }, { "ref": "V02", "demande": "Je veux envoyer de l'argent" },
+    { "ref": "V03", "demande": "Mes dernières opérations" }, { "ref": "V04", "demande": "Je veux acheter du crédit" },
+    { "ref": "V05", "demande": "Je veux payer une facture" }
+  ] },
   "ussd": {
     "code": "*123#",
     "menu": [
@@ -76,7 +99,8 @@
       { "ref": "U03", "demande": "Mes dernières opérations" },
       { "ref": "U04", "demande": "Je veux acheter du crédit" },
       { "ref": "U05", "demande": "Je veux payer une facture" },
-      { "ref": "U06", "demande": "Quels sont les frais ?" }
+      { "ref": "U06", "demande": "Quels sont les frais ?" },
+      { "ref": "G03", "demande": "Je veux faire un retrait" }
     ]
   }
 }

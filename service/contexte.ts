@@ -5,8 +5,10 @@
 import type { Lexique, Terme } from '../core/comprendre.ts';
 import type { Pack } from '../core/types.ts';
 import type { Banque } from './banque.ts';
+import type { Reperes, TraductionEcran } from './ecrans.ts';
 import type { Contexte } from './conversation.ts';
 import { creerReponses, type Explication, type Modele, type Variante } from './reponses.ts';
+import type { Enregistrement } from './voix.ts';
 
 export interface DonneesContexte {
   pack: Pack;
@@ -24,6 +26,11 @@ export interface DonneesContexte {
   gsm7?: [string, string][];
   // Textes validés qui gardent leurs accents sur ce canal : sans eux, ils se confondraient avec un autre
   gsm7Gardes?: string[];
+  // Écrans d'application : traductions signées des locuteurs, et repères pour reconnaître un écran
+  ecrans?: TraductionEcran[];
+  reperes?: Reperes;
+  // Voix des locuteurs pour le téléphone, signées de trois noms ; les noms ne partent pas
+  voix?: Enregistrement[];
 }
 
 export function contexteDepuis(d: DonneesContexte, banque: Banque): Contexte {
@@ -37,5 +44,9 @@ export function contexteDepuis(d: DonneesContexte, banque: Banque): Contexte {
     vocabulaires: new Map(d.vocabulaires.map(([langue, mots]) => [langue, new Set(mots)])),
     gsm7: new Map(d.gsm7 || []),
     gsm7Gardes: new Set(d.gsm7Gardes || []),
+    pack: d.pack,
+    ecrans: d.ecrans || [],
+    reperes: d.reperes,
+    voix: new Map((d.voix || []).map((e) => [e.fichier, e])),
   };
 }

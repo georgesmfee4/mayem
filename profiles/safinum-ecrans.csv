@@ -1,0 +1,90 @@
+cle,ecran,fr,contexte,max,vu
+nav.home,commun,Accueil,Onglet du menu de navigation,12,oui
+nav.transfer,commun,Envoyer,Onglet du menu de navigation,12,oui
+nav.pay,commun,Payer,Onglet du menu de navigation,12,oui
+nav.history,commun,Historique,Onglet du menu de navigation,12,oui
+shell.greeting,commun,Bonjour {name},"En-tête, salutation du titulaire",,oui
+shell.logout,commun,Se déconnecter,Bouton,,à vérifier
+shell.secure,commun,Connexion sécurisée,Mention en bas d'écran,,à vérifier
+common.back,commun,Retour,Bouton,20,oui
+common.continue,commun,Continuer,Bouton principal,24,oui
+common.cancel,commun,Annuler,Bouton,20,oui
+common.loading,commun,Chargement,Indicateur d'attente,,oui
+common.listen,commun,Écouter,Bouton qui lit l'écran à voix haute,20,oui
+common.stop_listening,commun,Arrêter la lecture,Bouton qui coupe la lecture à voix haute,24,oui
+home.balance_label,accueil,Solde disponible,Libellé au-dessus du solde,,oui
+home.account,accueil,Compte {phone},Numéro du compte sous le solde,,oui
+home.quick_actions,accueil,Que voulez-vous faire ?,Titre de section,,oui
+home.action_transfer,accueil,Envoyer de l'argent,Tuile d'action,28,oui
+home.action_bill,accueil,Payer une facture,Tuile d'action,28,oui
+home.action_airtime,accueil,Acheter du crédit,Tuile d'action,28,oui
+home.action_history,accueil,Mes opérations,Tuile d'action,28,oui
+home.recent,accueil,Dernières opérations,Titre de section,,oui
+home.see_all,accueil,Tout voir,Lien,20,oui
+home.empty,accueil,Aucune opération pour le moment.,Liste vide,,oui
+tx.transfer_out,accueil,Envoi à {name},Ligne d'opération,,oui
+tx.transfer_in,accueil,Reçu de {name},Ligne d'opération,,oui
+tx.airtime,accueil,Crédit {operator},Ligne d'opération,,oui
+tx.bill,accueil,Facture {biller},Ligne d'opération,,oui
+tx.withdrawal,accueil,Retrait,Ligne d'opération,,oui
+tx.status.confirmed,accueil,Effectuée,Pastille de statut,16,oui
+tx.status.pending,accueil,En attente,Pastille de statut,16,oui
+tx.status.failed,accueil,Échouée,Pastille de statut,16,oui
+tx.status.cancelled,accueil,Annulée,Pastille de statut,16,oui
+transfer.title,envoi,Envoyer de l'argent,Titre de l'écran,,oui
+transfer.saved,envoi,Mes bénéficiaires,Titre de section,,oui
+transfer.to_label,envoi,Bénéficiaire,Libellé du champ,,oui
+transfer.to_hint,envoi,Numéro de téléphone ou nom,Texte d'aide dans le champ,,oui
+transfer.amount_label,envoi,Montant,Libellé du champ,,oui
+transfer.amount_hint,envoi,Jusqu'à {max} par opération,Texte d'aide sous le champ,,oui
+transfer.fee_preview,envoi,Frais : {fee},Aperçu des frais sous le champ,,à vérifier
+help.beneficiary,envoi,Le bénéficiaire est la personne qui reçoit l'argent.,"Bulle d'aide : explique un terme à quelqu'un qui n'a jamais eu de compte",,à vérifier
+help.limit,envoi,Le plafond est le montant maximum que vous pouvez envoyer en une fois.,"Bulle d'aide : explique un terme à quelqu'un qui n'a jamais eu de compte",,oui
+help.fee,relecture,Les frais sont la somme que la banque garde pour faire l'opération.,"Bulle d'aide : explique un terme à quelqu'un qui n'a jamais eu de compte",,oui
+pay.title,paiement,Payer,Titre de l'écran,,oui
+pay.tab_bill,paiement,Factures,Onglet,,oui
+pay.tab_airtime,paiement,Crédit téléphone,Onglet,,oui
+pay.biller_label,paiement,Choisissez le service,Libellé du choix du facturier,,à vérifier
+pay.phone_label,paiement,Numéro à recharger,Libellé du champ,,oui
+pay.phone_hint,paiement,Le vôtre ou celui d'un proche,Texte d'aide sous le champ,,oui
+pay.operator_label,paiement,Opérateur,Libellé,,à vérifier
+pay.operator_detected,paiement,Opérateur reconnu : {operator},Texte sous le numéro,,oui
+pay.amount_label,paiement,Montant,Libellé du champ,,oui
+biller.ENEO,paiement,Électricité,Nom du service à payer (ENEO),,à vérifier
+biller.CAMWATER,paiement,Eau,Nom du service à payer (CAMWATER),,à vérifier
+biller.CANAL,paiement,Télévision,Nom du service à payer (CANAL),,à vérifier
+biller.CAMTEL,paiement,Internet et téléphone,Nom du service à payer (CAMTEL),,à vérifier
+review.title,relecture,Vérifiez avant de confirmer,Titre de l'écran,,oui
+review.to,relecture,Bénéficiaire,Libellé de ligne,,oui
+review.service,relecture,Service,Libellé de ligne,,à vérifier
+review.amount,relecture,Montant,Libellé de ligne,,oui
+review.fee,relecture,Frais,Libellé de ligne,,oui
+review.total,relecture,Total à débiter,"Libellé de ligne, mis en avant. L'appli écrit « Total débité » avant la confirmation : Mayem dit « total à débiter », rien n'est encore retiré",,oui
+review.balance_after,relecture,Solde après l'opération,Libellé de ligne,,à vérifier
+review.warning,relecture,L'argent part dès que vous confirmez.,Avertissement avant de confirmer,,oui
+review.confirm,relecture,Confirmer,Bouton principal,,oui
+review.edit,relecture,Modifier,Bouton,,oui
+receipt.success,reçu,Opération réussie,Titre du reçu,,à vérifier
+receipt.transfer,reçu,{amount} envoyés à {name}.,Phrase du reçu,,oui
+receipt.airtime,reçu,Crédit {operator} de {amount} envoyé au {phone}.,Phrase du reçu,,à vérifier
+receipt.bill,reçu,Facture {biller} de {amount} payée.,Phrase du reçu,,à vérifier
+receipt.cancelled,reçu,Opération annulée. Rien n'a été débité.,Phrase du reçu,,à vérifier
+receipt.reference,reçu,Référence,Libellé de ligne,,oui
+receipt.new_balance,reçu,Nouveau solde,Libellé de ligne,,à vérifier
+receipt.done,reçu,Terminer,Bouton principal,,oui
+history.title,historique,Historique,Titre de l'écran,,à vérifier
+history.filter_all,historique,Tout,Filtre,,à vérifier
+history.filter_in,historique,Entrées,Filtre : l'argent reçu,12,oui
+history.filter_out,historique,Sorties,Filtre : l'argent envoyé ou payé,12,oui
+history.col_date,historique,Date,En-tête de colonne,,à vérifier
+history.col_label,historique,Opération,En-tête de colonne,,à vérifier
+history.col_amount,historique,Montant,En-tête de colonne,,à vérifier
+history.col_status,historique,Statut,En-tête de colonne,,à vérifier
+history.empty,historique,Aucune opération pour le moment.,Liste vide,,à vérifier
+error.INSUFFICIENT_FUNDS,erreurs,Solde insuffisant : il vous manque {missing}.,Message d'erreur,,oui
+error.LIMIT_EXCEEDED,erreurs,Montant trop élevé : le plafond est de {max} par opération.,Message d'erreur,,à vérifier
+error.INVALID_AMOUNT,erreurs,Montant invalide. Entrez un nombre entier.,Message d'erreur,,à vérifier
+error.UNKNOWN_BENEFICIARY,erreurs,Bénéficiaire introuvable. Vérifiez le numéro ou le nom.,Message d'erreur,,à vérifier
+error.AMBIGUOUS_BENEFICIARY,erreurs,Plusieurs bénéficiaires portent ce nom. Choisissez le bon.,Message d'erreur,,à vérifier
+error.UNKNOWN_BILLER,erreurs,Service inconnu. Choisissez dans la liste.,Message d'erreur,,à vérifier
+error.GENERIC,erreurs,L'opération n'a pas abouti. Réessayez.,Message d'erreur,,à vérifier

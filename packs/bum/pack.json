@@ -2,9 +2,9 @@
   "format": 2,
   "langue": "bum",
   "nom": "Bulu",
-  "version": "0.13.2",
-  "date": "2026-11-25",
-  "empreinte": "sha256-c518750c31667aad0c50111bf616eefbf73f42de8e2f47351eb50fe9161e154f",
+  "version": "0.13.4",
+  "date": "2026-11-27",
+  "empreinte": "sha256-749273c46bea3139a87b9ba58144d6897bb2b5bc197eabb2f8e13f482cf400bc",
   "producteur": "Équipe Mayem",
   "droits": "Tous droits réservés",
   "orthographe": "Alphabet de l'Église presbytérienne",
@@ -7010,7 +7010,11 @@
         "Environnement d'essai — données fictives, aucune transaction réelle.",
         "Plateforme de test — données fictives, aucune transaction réelle.",
         "Ceci est un site de test : les données sont fictives et aucune transaction n'est réelle.",
-        "Environnement de test. Les données affichées sont fictives et aucune transaction réelle n'est effectuée."
+        "Environnement de test. Les données affichées sont fictives et aucune transaction réelle n'est effectuée.",
+        "Environnement de test : données fictives, aucune transaction réelle.",
+        "Environnement d'essai, données fictives, aucune opération réelle.",
+        "Données fictives, aucune transaction réelle : environnement de test.",
+        "Environnement de démonstration : données fictives, aucune transaction réelle."
       ]
     },
     {
@@ -7031,7 +7035,13 @@
         "Protocole d'essai",
         "Déroulé du test",
         "Mode opératoire du test",
-        "Démarche de test"
+        "Démarche de test",
+        "Le protocole de test",
+        "Déroulement du test",
+        "Protocole des tests",
+        "Plan de test",
+        "Étapes du test",
+        "Méthode de test"
       ]
     },
     {
@@ -7053,7 +7063,9 @@
         "Retour à la page du hackathon",
         "Revenir sur le site du hackathon",
         "Retour au site du hackathon",
-        "Retour vers le hackathon"
+        "Retour vers le hackathon",
+        "Revenir à la page du hackathon",
+        "Aller au hackathon"
       ]
     },
     {
@@ -7075,7 +7087,9 @@
         "Banque sur internet",
         "Banque digitale",
         "Espace bancaire en ligne",
-        "Accès bancaire en ligne"
+        "Accès bancaire en ligne",
+        "La banque en ligne",
+        "Accès à la banque en ligne"
       ]
     },
     {
@@ -7090,7 +7104,15 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Ce qui reste sur le compte",
+        "Solde courant",
+        "Solde de votre compte bancaire",
+        "Solde à ce jour",
+        "Solde du jour",
+        "État du compte"
+      ]
     },
     {
       "id": "G06",
@@ -7113,7 +7135,19 @@
         "Frais de service",
         "Frais facturés",
         "Coût de l'opération",
-        "Frais associés"
+        "Frais associés",
+        "Les frais",
+        "Coût",
+        "Commission",
+        "Tarif",
+        "Coûts",
+        "Frais bancaires",
+        "Ce que coûte l'opération",
+        "Les coûts",
+        "Prix",
+        "Le prix",
+        "Commission bancaire",
+        "Les commissions"
       ]
     },
     {
@@ -7134,7 +7168,18 @@
         "Bénéficiaire de l'opération",
         "Destinataire des fonds",
         "Personne bénéficiaire",
-        "Destinataire de l'argent"
+        "Destinataire de l'argent",
+        "Personne qui reçoit",
+        "La personne qui reçoit l'argent",
+        "Receveur",
+        "Bénéficiaire de l'envoi",
+        "La personne qui reçoit",
+        "Bénéficiaire de l'argent",
+        "Celui qui reçoit",
+        "Celle qui reçoit",
+        "Le receveur",
+        "Destinataire du transfert",
+        "Qui reçoit l'argent"
       ]
     },
     {
@@ -7152,7 +7197,9 @@
       "valide": true,
       "variantes": [
         "Récapitulatif avant confirmation",
-        "Résumé avant confirmation"
+        "Résumé avant confirmation",
+        "Le récapitulatif",
+        "Vue d'ensemble"
       ]
     },
     {
@@ -7173,7 +7220,10 @@
         "Confirmation du transfert",
         "Confirmation de l'opération",
         "Validation du transfert",
-        "Confirmation finale"
+        "Confirmation finale",
+        "La confirmation",
+        "Validation",
+        "Accord final"
       ]
     },
     {
@@ -7198,7 +7248,11 @@
         "Safinum Pay — environnement de démonstration. Ne saisissez aucune donnée personnelle véritable.",
         "Safinum Pay — environnement de démonstration. N'indiquez aucune information personnelle réelle.",
         "Safinum Pay — mode démonstration. Aucune donnée personnelle réelle ne doit être saisie.",
-        "Safinum Pay — environnement de démonstration. N'utilisez aucune donnée personnelle réelle."
+        "Safinum Pay — environnement de démonstration. N'utilisez aucune donnée personnelle réelle.",
+        "Safinum Pay : environnement de démonstration. Ne saisissez aucune donnée personnelle réelle.",
+        "Safinum Pay, démonstration : ne saisissez aucune donnée personnelle réelle.",
+        "Safinum Pay est en mode démonstration. N'entrez aucune donnée personnelle réelle.",
+        "Démonstration Safinum Pay. Ne mettez aucune donnée personnelle réelle."
       ]
     },
     {
@@ -7219,7 +7273,12 @@
         "Votre espace compte",
         "Aperçu de votre compte",
         "Vue d'ensemble du compte",
-        "Synthèse du compte"
+        "Synthèse du compte",
+        "Le compte",
+        "Compte",
+        "Accès à votre compte",
+        "Compte personnel",
+        "Infos du compte"
       ]
     },
     {
@@ -7234,7 +7293,21 @@
       "relu_par": "Alexandre et Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Bonjour {name}",
+        "Salut {name}",
+        "Salut, {name}",
+        "Bonjour à vous, {name}",
+        "Bienvenue {name}",
+        "Bienvenue, {name}",
+        "Bonjour cher {name}",
+        "Bonjour {name}, bienvenue",
+        "Hello {name}",
+        "Bonsoir {name}",
+        "Bonsoir, {name}",
+        "Coucou {name}"
+      ]
     },
     {
       "id": "A03",
@@ -7248,7 +7321,18 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Salut",
+        "Bonjour à vous",
+        "Bonsoir",
+        "Hello",
+        "Coucou",
+        "Bonjour bonjour",
+        "Salutations",
+        "Bonjour madame",
+        "Bonjour monsieur"
+      ]
     },
     {
       "id": "A04",
@@ -7272,7 +7356,12 @@
         "Accédez à votre solde et lancez un transfert en toute sécurité.",
         "Consultez votre solde puis lancez un transfert en toute sécurité.",
         "Consultez votre solde et démarrez un transfert en toute sécurité.",
-        "Consultez votre solde et effectuez vos transferts de manière sécurisée."
+        "Consultez votre solde et effectuez vos transferts de manière sécurisée.",
+        "Consultez votre solde et faites un transfert en toute sécurité.",
+        "Vérifiez votre solde et lancez un transfert en sécurité.",
+        "Regardez votre solde et faites un envoi en toute sécurité.",
+        "Votre solde et vos transferts, en toute sécurité.",
+        "Consultez votre solde, puis lancez un transfert en toute sécurité."
       ]
     },
     {
@@ -7294,7 +7383,22 @@
         "Montant disponible",
         "Solde disponible du compte",
         "Solde actuellement disponible",
-        "Disponible sur votre compte"
+        "Disponible sur votre compte",
+        "Votre solde disponible",
+        "Disponible",
+        "Solde utilisable",
+        "Le solde disponible",
+        "Somme disponible",
+        "Ce qui est disponible",
+        "Solde dispo",
+        "Montant restant",
+        "Ce qu'il vous reste",
+        "Solde disponible sur le compte",
+        "Argent sur le compte",
+        "Solde dispo sur le compte",
+        "Montant utilisable",
+        "Somme utilisable",
+        "Solde actuel disponible"
       ]
     },
     {
@@ -7314,7 +7418,13 @@
         "Numéro de votre compte : {account}",
         "Numéro de compte bancaire : {account}",
         "Num. de compte : {account}",
-        "No de compte : {account}"
+        "No de compte : {account}",
+        "Numéro de compte {account}",
+        "Numéro du compte : {account}",
+        "Votre numéro de compte : {account}",
+        "Compte : {account}",
+        "Le numéro de compte est {account}",
+        "Compte numéro {account}"
       ]
     },
     {
@@ -7333,7 +7443,12 @@
       "variantes": [
         "Num. de compte",
         "No de compte",
-        "Numéro de compte bancaire"
+        "Numéro de compte bancaire",
+        "Numéro du compte",
+        "Votre numéro de compte",
+        "Le numéro de compte",
+        "Numéro de votre compte",
+        "Identifiant du compte"
       ]
     },
     {
@@ -7351,7 +7466,12 @@
       "valide": true,
       "variantes": [
         "Compte chèques",
-        "Compte à vue"
+        "Compte à vue",
+        "Le compte courant",
+        "Votre compte courant",
+        "Compte chèque",
+        "Compte principal",
+        "Compte de tous les jours"
       ]
     },
     {
@@ -7376,7 +7496,13 @@
         "Démarrer un transfert",
         "Procéder à un transfert",
         "Effectuer un transfert d'argent",
-        "Commencer un transfert"
+        "Commencer un transfert",
+        "Faire un envoi",
+        "Effectuer un envoi",
+        "Effectuer un virement",
+        "Lancer un envoi",
+        "Effectuer un envoi d'argent",
+        "Réaliser un envoi"
       ]
     },
     {
@@ -7397,7 +7523,14 @@
         "Vérifier les frais",
         "Consulter les tarifs",
         "Consulter la grille tarifaire",
-        "Découvrir les frais"
+        "Découvrir les frais",
+        "Voir les frais",
+        "Afficher les frais",
+        "Voir les tarifs",
+        "Combien ça coûte",
+        "Calculer les frais",
+        "Grille des frais",
+        "Voir le coût"
       ]
     },
     {
@@ -7419,7 +7552,19 @@
         "Mouvements récents",
         "Activité récente",
         "Historique récent",
-        "Dernières activités"
+        "Dernières activités",
+        "Opérations récentes",
+        "Dernières opérations",
+        "Transactions de ces derniers jours",
+        "Vos dernières transactions",
+        "Les dernières opérations",
+        "Les transactions récentes",
+        "Vos transactions récentes",
+        "Opérations les plus récentes",
+        "Transactions les plus récentes",
+        "Opérations de ces derniers jours",
+        "Vos dernières opérations",
+        "Mouvements de ces derniers jours"
       ]
     },
     {
@@ -7439,7 +7584,11 @@
         "Paiement chez un commerçant",
         "Paiement commerçant",
         "Règlement marchand",
-        "Achat chez un commerçant"
+        "Achat chez un commerçant",
+        "Paiement chez un marchand",
+        "Paiement à un marchand",
+        "Paiement en boutique",
+        "Paiement d'un commerçant"
       ]
     },
     {
@@ -7481,7 +7630,8 @@
         "Fonds reçus",
         "Transfert entrant",
         "Réception d'un transfert",
-        "Transfert crédité"
+        "Transfert crédité",
+        "Virement reçu"
       ]
     },
     {
@@ -7500,7 +7650,9 @@
       "variantes": [
         "Facture de courant",
         "Paiement facture d'électricité",
-        "Facture électrique"
+        "Facture électrique",
+        "Facture d'électricité",
+        "Note d'électricité"
       ]
     },
     {
@@ -7515,7 +7667,16 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "La sécurité",
+        "Votre sécurité",
+        "Sécurité du compte",
+        "Sûreté",
+        "Sécurité et confidentialité",
+        "Conseils de sécurité",
+        "Sécurité de vos opérations"
+      ]
     },
     {
       "id": "S02",
@@ -7539,7 +7700,12 @@
         "Vérifiez bien le nom et le numéro du bénéficiaire avant de confirmer tout transfert.",
         "Pensez toujours à vérifier le nom et le numéro du bénéficiaire avant de confirmer un transfert.",
         "Avant toute confirmation de transfert, vérifiez le nom et le numéro du bénéficiaire.",
-        "Il faut toujours vérifier le nom et le numéro du bénéficiaire avant de confirmer un transfert."
+        "Il faut toujours vérifier le nom et le numéro du bénéficiaire avant de confirmer un transfert.",
+        "Avant de confirmer un transfert, vérifiez toujours le nom et le numéro du bénéficiaire.",
+        "Contrôlez toujours le nom et le numéro du bénéficiaire avant de confirmer un transfert.",
+        "Vérifiez bien le nom et le numéro du destinataire avant de confirmer un transfert.",
+        "Avant de valider un transfert, vérifiez toujours le nom et le numéro du bénéficiaire.",
+        "Vérifiez toujours le nom et le numéro de la personne avant de confirmer un transfert."
       ]
     },
     {
@@ -7561,7 +7727,9 @@
         "Session sécurisée",
         "Liaison sécurisée",
         "Connexion protégée",
-        "Navigation sécurisée"
+        "Navigation sécurisée",
+        "Vous êtes connecté en sécurité",
+        "Connexion en toute sécurité"
       ]
     },
     {
@@ -7582,7 +7750,14 @@
         "Tarif du transfert",
         "Frais liés au transfert",
         "Frais applicables au transfert",
-        "Frais de transfert d'argent"
+        "Frais de transfert d'argent",
+        "Frais d'envoi",
+        "Frais du transfert",
+        "Frais pour un transfert",
+        "Combien coûte un transfert",
+        "Frais de virement",
+        "Coût de l'envoi",
+        "Frais sur les transferts"
       ]
     },
     {
@@ -7606,7 +7781,12 @@
         "Choisissez le mode de transfert et le montant. Les frais sont calculés automatiquement.",
         "Choisissez le type de transfert puis le montant. Les frais sont calculés automatiquement.",
         "Choisissez le type de transfert et le montant. Le calcul des frais se fait automatiquement.",
-        "Sélectionnez le type d'opération et le montant. Les frais sont calculés automatiquement."
+        "Sélectionnez le type d'opération et le montant. Les frais sont calculés automatiquement.",
+        "Choisissez le type de transfert et le montant : les frais sont calculés automatiquement.",
+        "Choisissez le type de transfert puis le montant. Les frais sont calculés tout seuls.",
+        "Indiquez le type de transfert et le montant. Les frais sont calculés automatiquement.",
+        "Choisissez un type de transfert et un montant. Les frais sont calculés automatiquement.",
+        "Sélectionnez le type d'envoi et le montant, les frais sont calculés automatiquement."
       ]
     },
     {
@@ -7626,7 +7806,13 @@
         "Type de transfert",
         "Nature de l'opération",
         "Catégorie d'opération",
-        "Mode de transfert"
+        "Mode de transfert",
+        "Type de l'opération",
+        "Type de transaction",
+        "Genre d'opération",
+        "Sorte d'opération",
+        "Type",
+        "Type d'envoi"
       ]
     },
     {
@@ -7646,7 +7832,13 @@
         "Vers un compte Safinum",
         "Compte Safinum Pay",
         "Transfert vers un compte Safinum",
-        "Entre comptes Safinum"
+        "Entre comptes Safinum",
+        "Le compte Safinum",
+        "Votre compte Safinum",
+        "Compte chez Safinum",
+        "Un compte Safinum",
+        "Safinum",
+        "Compte de la banque Safinum"
       ]
     },
     {
@@ -7668,7 +7860,10 @@
         "Transfert immédiat et sans frais",
         "Transfert en temps réel et gratuit",
         "Transfert en temps réel, sans frais",
-        "L'argent arrive tout de suite, sans frais"
+        "L'argent arrive tout de suite, sans frais",
+        "Envoi instantané et gratuit",
+        "Transfert gratuit et instantané",
+        "Gratuit et instantané"
       ]
     },
     {
@@ -7689,7 +7884,8 @@
         "Portefeuille mobile",
         "Monnaie mobile",
         "Vers un compte Mobile Money",
-        "Compte Mobile Money"
+        "Compte Mobile Money",
+        "Momo"
       ]
     },
     {
@@ -7725,7 +7921,11 @@
         "Autre établissement bancaire",
         "Banque tierce",
         "Transfert vers une autre banque",
-        "Banque externe"
+        "Banque externe",
+        "Une autre banque",
+        "Banque différente",
+        "Autre établissement",
+        "Une banque différente"
       ]
     },
     {
@@ -7747,7 +7947,11 @@
         "Montant que vous envoyez",
         "Saisissez le montant à envoyer",
         "Montant à envoyer au bénéficiaire",
-        "Quel montant souhaitez-vous envoyer ?"
+        "Quel montant souhaitez-vous envoyer ?",
+        "Montant à transférer",
+        "Somme à envoyer",
+        "Somme à transférer",
+        "Le montant à envoyer"
       ]
     },
     {
@@ -7767,7 +7971,10 @@
         "Frais offerts",
         "Zéro frais",
         "Entièrement gratuit",
-        "Gratuit, sans frais"
+        "Gratuit, sans frais",
+        "C'est gratuit",
+        "Offert",
+        "Gratuitement"
       ]
     },
     {
@@ -7789,7 +7996,13 @@
         "Total à payer",
         "Total qui sera débité",
         "Total à débiter de votre compte",
-        "Montant total à prélever"
+        "Montant total à prélever",
+        "Montant à débiter",
+        "Somme à débiter",
+        "Total à retirer du compte",
+        "Montant total à payer",
+        "Somme totale à débiter",
+        "Total à payer, frais compris"
       ]
     },
     {
@@ -7812,7 +8025,21 @@
         "Solde final",
         "Solde après débit",
         "Solde restant après l'opération",
-        "Solde une fois l'opération effectuée"
+        "Solde une fois l'opération effectuée",
+        "Solde après l'opération",
+        "Nouveau solde après l'opération",
+        "Solde après",
+        "Reste après l'opération",
+        "Solde après cette opération",
+        "Solde une fois l'opération faite",
+        "Solde après envoi",
+        "Solde ensuite",
+        "Votre solde après l'opération",
+        "Solde prévu après l'opération",
+        "Reste sur le compte après",
+        "Solde après transaction",
+        "Solde après cette transaction",
+        "Votre solde ensuite"
       ]
     },
     {
@@ -7831,7 +8058,17 @@
       "variantes": [
         "Étape suivante",
         "Passer à l'étape suivante",
-        "Continuer vers l'étape suivante"
+        "Continuer vers l'étape suivante",
+        "Poursuivre",
+        "Valider et continuer",
+        "Avancer",
+        "Continuer l'opération",
+        "OK, continuer",
+        "Passer à la suite",
+        "Continuez",
+        "Continuer l'envoi",
+        "Valider pour continuer",
+        "Continuer vers la suite"
       ]
     },
     {
@@ -7852,7 +8089,15 @@
         "Étape précédente",
         "Retour en arrière",
         "Revenir à l'étape précédente",
-        "Page précédente"
+        "Page précédente",
+        "Revenir",
+        "Précédent",
+        "Retourner",
+        "En arrière",
+        "Arrière",
+        "Retour à l'étape précédente",
+        "Retour à la page précédente",
+        "Revenir à la page précédente"
       ]
     },
     {
@@ -7877,7 +8122,12 @@
         "Renseignez les informations du destinataire. Vérifiez systématiquement le numéro avant de valider.",
         "Renseignez les informations du destinataire. Vérifiez toujours le numéro de téléphone avant de valider.",
         "Renseignez les informations du destinataire. Contrôlez bien le numéro avant toute validation.",
-        "Indiquez les informations du destinataire, puis vérifiez toujours le numéro avant de valider."
+        "Indiquez les informations du destinataire, puis vérifiez toujours le numéro avant de valider.",
+        "Renseignez les informations du bénéficiaire. Vérifiez toujours le numéro avant de valider.",
+        "Indiquez les informations du destinataire. Vérifiez toujours le numéro avant de valider.",
+        "Remplissez les informations du destinataire et vérifiez toujours le numéro avant de valider.",
+        "Saisissez les informations du destinataire. Vérifiez bien le numéro avant de valider.",
+        "Entrez les informations du destinataire. Contrôlez toujours le numéro avant de valider."
       ]
     },
     {
@@ -7902,7 +8152,9 @@
         "Ce bénéficiaire n'a jamais été utilisé sur ce compte. Contrôlez le numéro avant d'aller plus loin.",
         "C'est la première fois que vous utilisez ce bénéficiaire sur ce compte. Vérifiez le numéro avant de continuer.",
         "Ce bénéficiaire n'a jamais été utilisé sur ce compte. Vérifiez le numéro de téléphone avant de continuer.",
-        "Bénéficiaire jamais utilisé sur ce compte. Vérifiez le numéro avant de continuer."
+        "Bénéficiaire jamais utilisé sur ce compte. Vérifiez le numéro avant de continuer.",
+        "Vous n'avez jamais utilisé ce bénéficiaire sur ce compte. Vérifiez le numéro avant de continuer.",
+        "Ce destinataire n'a jamais été utilisé sur ce compte. Vérifiez le numéro avant de continuer."
       ]
     },
     {
@@ -7921,7 +8173,13 @@
       "variantes": [
         "Nom complet du bénéficiaire",
         "Nom et prénom du bénéficiaire",
-        "Nom du bénéficiaire du transfert"
+        "Nom du bénéficiaire du transfert",
+        "Nom du destinataire",
+        "Le nom du bénéficiaire",
+        "Nom de la personne",
+        "Nom de la personne qui reçoit",
+        "Nom du receveur",
+        "Qui reçoit (nom)"
       ]
     },
     {
@@ -7943,7 +8201,13 @@
         "Numéro de téléphone mobile",
         "Numéro de téléphone portable",
         "No de téléphone",
-        "Num. de téléphone"
+        "Num. de téléphone",
+        "Le numéro de téléphone",
+        "Numéro de tél.",
+        "Votre numéro de téléphone",
+        "Numéro",
+        "Téléphone portable",
+        "Numéro de mobile"
       ]
     },
     {
@@ -7966,7 +8230,12 @@
         "Description du transfert",
         "Objet de l'opération",
         "Motif de l'opération",
-        "Pourquoi envoyez-vous cet argent ?"
+        "Pourquoi envoyez-vous cet argent ?",
+        "Motif de l'envoi",
+        "Pourquoi ce transfert",
+        "Motif",
+        "Raison de l'envoi",
+        "Objet de l'envoi"
       ]
     },
     {
@@ -7989,7 +8258,9 @@
         "Message (optionnel)",
         "Remarque (facultatif)",
         "Note (non obligatoire)",
-        "Ajouter une note (optionnel)"
+        "Ajouter une note (optionnel)",
+        "Note facultative",
+        "Commentaire facultatif"
       ]
     },
     {
@@ -8014,7 +8285,10 @@
         "Je déclare avoir vérifié le nom et le numéro du bénéficiaire.",
         "Je reconnais avoir vérifié le nom et le numéro du bénéficiaire.",
         "J'atteste avoir vérifié le nom et le numéro du bénéficiaire.",
-        "J'ai pris soin de vérifier le nom et le numéro du bénéficiaire."
+        "J'ai pris soin de vérifier le nom et le numéro du bénéficiaire.",
+        "J'ai bien vérifié le nom et le numéro du bénéficiaire.",
+        "J'ai vérifié le nom et le numéro du destinataire.",
+        "J'ai vérifié le nom et le numéro de la personne."
       ]
     },
     {
@@ -8039,7 +8313,25 @@
         "Vérifiez le récapitulatif avant de confirmer le transfert.",
         "Vérifiez les informations saisies avant de confirmer le transfert.",
         "Relisez attentivement les informations avant de valider le transfert.",
-        "Vérifiez les données avant de confirmer le transfert."
+        "Vérifiez les données avant de confirmer le transfert.",
+        "Vérifiez les informations avant de confirmer.",
+        "Vérifiez avant de confirmer",
+        "Vérifiez avant de confirmer le transfert",
+        "Contrôlez les informations avant de confirmer le transfert.",
+        "Vérifiez bien les informations avant de confirmer le transfert.",
+        "Avant de confirmer le transfert, vérifiez les informations.",
+        "Relisez avant de confirmer",
+        "Vérifiez tout avant de confirmer.",
+        "Vérifiez les informations du transfert avant de confirmer.",
+        "Vérifiez les informations avant de confirmer l'envoi.",
+        "Vérifiez les détails avant de confirmer",
+        "Vérifiez tout avant de confirmer le transfert.",
+        "Vérifiez bien avant de confirmer",
+        "Contrôlez avant de confirmer",
+        "Relisez les informations avant de confirmer.",
+        "Vérifiez l'opération avant de confirmer",
+        "Vérifiez les informations, puis confirmez le transfert.",
+        "Vérifiez avant de valider"
       ]
     },
     {
@@ -8056,7 +8348,12 @@
       "retraduction": "Montant",
       "valide": true,
       "variantes": [
-        "Montant de l'opération"
+        "Montant de l'opération",
+        "Somme",
+        "Le montant",
+        "Valeur",
+        "Montant de la transaction",
+        "Valeur de l'opération"
       ]
     },
     {
@@ -8080,7 +8377,9 @@
         "Total retiré du compte",
         "Somme totale débitée",
         "Total payé",
-        "Montant total débité de votre compte"
+        "Montant total débité de votre compte",
+        "Total retiré",
+        "Montant retiré du compte"
       ]
     },
     {
@@ -8098,7 +8397,11 @@
       "valide": true,
       "variantes": [
         "Téléphone du bénéficiaire",
-        "Tél. du bénéficiaire"
+        "Tél. du bénéficiaire",
+        "Tél.",
+        "Portable",
+        "Mobile",
+        "Le téléphone"
       ]
     },
     {
@@ -8119,7 +8422,16 @@
         "Numéro de référence",
         "Réf. de l'opération",
         "Référence du transfert",
-        "Code de référence"
+        "Code de référence",
+        "Réf.",
+        "La référence",
+        "Identifiant de l'opération",
+        "Votre référence",
+        "Réf. opération",
+        "Numéro de l'opération",
+        "Numéro de transaction",
+        "Référence de la transaction",
+        "Code de l'opération"
       ]
     },
     {
@@ -8134,7 +8446,10 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Mouvement"
+      ]
     },
     {
       "id": "R07",
@@ -8160,7 +8475,10 @@
         "Je confirme que les informations saisies sont correctes.",
         "Je confirme l'exactitude des informations fournies.",
         "Je certifie que les informations fournies sont exactes.",
-        "Je confirme que les données ci-dessus sont correctes."
+        "Je confirme que les données ci-dessus sont correctes.",
+        "Je confirme que les informations sont exactes.",
+        "Je certifie que les informations ci-dessus sont correctes.",
+        "J'atteste que les informations ci-dessus sont exactes."
       ]
     },
     {
@@ -8181,7 +8499,20 @@
         "Corriger les informations",
         "Modifier les détails",
         "Éditer les informations",
-        "Modifier le transfert"
+        "Modifier le transfert",
+        "Corriger",
+        "Changer",
+        "Éditer",
+        "Faire une modification",
+        "Rectifier",
+        "Modifier l'opération",
+        "Changer les informations",
+        "Modifiez",
+        "Changer l'opération",
+        "Corriger l'opération",
+        "Revenir modifier",
+        "Modifier l'envoi",
+        "Apporter une modification"
       ]
     },
     {
@@ -8202,7 +8533,15 @@
         "Confirmer et envoyer",
         "Je confirme le transfert",
         "Valider et envoyer",
-        "Confirmer l'envoi d'argent"
+        "Confirmer l'envoi d'argent",
+        "Confirmer l'envoi",
+        "Confirmer le virement",
+        "Valider l'envoi",
+        "Oui, confirmer le transfert",
+        "Confirmer cet envoi",
+        "Valider cet envoi",
+        "Confirmer ce transfert",
+        "Valider ce transfert"
       ]
     },
     {
@@ -8223,7 +8562,11 @@
         "Transfert accompli",
         "Transfert exécuté",
         "Opération de transfert réussie",
-        "Transfert finalisé"
+        "Transfert finalisé",
+        "Transfert fait",
+        "Le transfert est fait",
+        "Envoi fait",
+        "Transfert validé"
       ]
     },
     {
@@ -8265,7 +8608,10 @@
         "Statut de l'opération",
         "État de l'opération",
         "Statut du transfert",
-        "État du transfert"
+        "État du transfert",
+        "État",
+        "Le statut",
+        "Situation"
       ]
     },
     {
@@ -8300,7 +8646,11 @@
         "Faire un nouveau transfert",
         "Effectuer un autre transfert",
         "Autre transfert",
-        "Faire un autre transfert"
+        "Faire un autre transfert",
+        "Un nouveau transfert",
+        "Refaire un transfert",
+        "Nouveau virement",
+        "Lancer un nouveau transfert"
       ]
     },
     {
@@ -8324,7 +8674,9 @@
         "Désolé, une erreur est survenue",
         "Un incident est survenu",
         "Quelque chose s'est mal passé",
-        "Une anomalie est survenue"
+        "Une anomalie est survenue",
+        "Un problème est survenu",
+        "Une erreur est arrivée"
       ]
     },
     {
@@ -8342,7 +8694,11 @@
       "valide": true,
       "variantes": [
         "Avertissement de sécurité",
-        "Mise en garde de sécurité"
+        "Mise en garde de sécurité",
+        "Alerte sécurité",
+        "Attention, sécurité",
+        "Alerte de sûreté",
+        "Sécurité : attention"
       ]
     },
     {
@@ -8361,7 +8717,11 @@
       "variantes": [
         "Fermer le message",
         "Fermer la fenêtre",
-        "Fermer l'alerte"
+        "Fermer l'alerte",
+        "Quitter",
+        "Terminer",
+        "Fermer ce message",
+        "Clore"
       ]
     },
     {
@@ -8381,7 +8741,11 @@
         "Information importante",
         "Avis important",
         "Note importante",
-        "Communication importante"
+        "Communication importante",
+        "Message important à lire",
+        "Important",
+        "À lire",
+        "Attention, message important"
       ]
     },
     {
@@ -8404,7 +8768,8 @@
         "Le montant doit être strictement positif.",
         "Le montant doit dépasser zéro.",
         "Montant supérieur à zéro obligatoire.",
-        "Vous devez saisir un montant supérieur à zéro."
+        "Vous devez saisir un montant supérieur à zéro.",
+        "Le montant doit être positif."
       ]
     },
     {
@@ -8428,7 +8793,10 @@
         "Solde insuffisant pour réaliser ce transfert.",
         "Provision insuffisante pour effectuer ce transfert.",
         "Solde insuffisant : impossible d'effectuer ce transfert.",
-        "Votre solde est trop faible pour effectuer ce transfert."
+        "Votre solde est trop faible pour effectuer ce transfert.",
+        "Le solde est insuffisant pour faire ce transfert.",
+        "Solde trop faible pour effectuer ce transfert.",
+        "Votre solde est insuffisant pour ce transfert."
       ]
     },
     {
@@ -8452,7 +8820,12 @@
         "Le nom et le numéro du bénéficiaire doivent être renseignés.",
         "Nom et numéro du bénéficiaire requis.",
         "Veuillez renseigner le nom et le numéro de téléphone du bénéficiaire.",
-        "Veuillez fournir le nom et le numéro du bénéficiaire."
+        "Veuillez fournir le nom et le numéro du bénéficiaire.",
+        "Veuillez indiquer le nom et le numéro du bénéficiaire.",
+        "Indiquez le nom et le numéro du bénéficiaire.",
+        "Saisissez le nom et le numéro du bénéficiaire.",
+        "Entrez le nom et le numéro du bénéficiaire.",
+        "Merci de renseigner le nom et le numéro du bénéficiaire."
       ]
     },
     {
@@ -8473,7 +8846,10 @@
         "Alerte de sécurité : vérifiez le numéro du bénéficiaire avant de poursuivre.",
         "Alerte de sécurité : vérifiez bien le numéro du bénéficiaire avant d'aller plus loin.",
         "Alerte de sécurité : vérifiez le numéro de téléphone du bénéficiaire avant de continuer.",
-        "Mise en garde : vérifiez le numéro du bénéficiaire avant de continuer."
+        "Mise en garde : vérifiez le numéro du bénéficiaire avant de continuer.",
+        "Alerte sécurité : vérifiez le numéro du bénéficiaire avant de continuer.",
+        "Sécurité : contrôlez le numéro du bénéficiaire avant de continuer.",
+        "Alerte de sécurité : contrôlez le numéro du destinataire avant de continuer."
       ]
     },
     {
@@ -8497,7 +8873,11 @@
         "Alerte de sécurité : nouveau bénéficiaire, jamais utilisé sur ce compte.",
         "Alerte de sécurité : bénéficiaire jamais utilisé sur ce compte.",
         "Alerte de sécurité : c'est la première fois que vous utilisez ce bénéficiaire sur ce compte.",
-        "Mise en garde : ce bénéficiaire n'a jamais été utilisé sur ce compte."
+        "Mise en garde : ce bénéficiaire n'a jamais été utilisé sur ce compte.",
+        "Alerte de sécurité : vous n'avez jamais utilisé ce bénéficiaire sur ce compte.",
+        "Alerte sécurité : ce bénéficiaire n'a jamais été utilisé sur ce compte.",
+        "Attention : ce bénéficiaire n'a jamais été utilisé sur ce compte.",
+        "Alerte de sécurité : ce destinataire n'a jamais été utilisé sur ce compte."
       ]
     },
     {
@@ -8522,7 +8902,11 @@
         "Erreur réseau : le service est provisoirement indisponible. Réessayez.",
         "Erreur réseau : le service est temporairement hors service. Réessayez.",
         "Erreur réseau : le service est temporairement indisponible. Essayez à nouveau.",
-        "Erreur réseau, service temporairement indisponible : réessayez dans quelques instants."
+        "Erreur réseau, service temporairement indisponible : réessayez dans quelques instants.",
+        "Erreur réseau : le service est momentanément indisponible. Réessayez.",
+        "Problème de réseau : le service est temporairement indisponible. Réessayez.",
+        "Erreur de réseau : service temporairement indisponible. Réessayez.",
+        "Erreur réseau, le service est indisponible pour le moment. Réessayez."
       ]
     },
     {
@@ -8546,7 +8930,9 @@
         "Vous devez confirmer les informations avant de finaliser le transfert.",
         "Vous devez confirmer les données avant de valider le transfert.",
         "Vous devez confirmer les informations avant de procéder au transfert.",
-        "Veuillez d'abord confirmer les informations, puis validez le transfert."
+        "Veuillez d'abord confirmer les informations, puis validez le transfert.",
+        "Vous devez confirmer les informations avant de valider.",
+        "Il faut confirmer les informations avant de valider le transfert."
       ]
     },
     {
@@ -8564,7 +8950,11 @@
       "valide": true,
       "variantes": [
         "Soyez le bienvenu",
-        "Bienvenue sur votre espace"
+        "Bienvenue sur votre espace",
+        "Soyez la bienvenue",
+        "Bienvenue à vous",
+        "Bienvenue chez nous",
+        "Bienvenue sur l'application"
       ]
     },
     {
@@ -8582,7 +8972,10 @@
       "valide": true,
       "variantes": [
         "Mon espace client",
-        "Mon compte client"
+        "Mon compte client",
+        "Mon espace",
+        "Mon profil",
+        "Mes informations"
       ]
     },
     {
@@ -8604,7 +8997,17 @@
         "Revenir à la page d'accueil",
         "Retourner à l'accueil",
         "Page d'accueil",
-        "Retour vers l'accueil"
+        "Retour vers l'accueil",
+        "Retour accueil",
+        "Revenir au début",
+        "Retour au menu principal",
+        "Menu principal",
+        "Retour au début",
+        "Revenir au menu",
+        "Retour au menu",
+        "Retourner au menu principal",
+        "Aller au menu principal",
+        "Retour sur l'accueil"
       ]
     },
     {
@@ -8619,7 +9022,20 @@
       "relu_par": "Alexandre et Ronald",
       "retraduit_par": "John",
       "retraduction": "Fermer",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Annulez",
+        "Abandonner",
+        "Arrêter",
+        "Laisser tomber",
+        "Stop",
+        "Interrompre",
+        "Annuler la demande",
+        "Abandonner l'opération",
+        "Arrêter l'opération",
+        "Annuler tout",
+        "Laisser"
+      ]
     },
     {
       "id": "X05",
@@ -8637,7 +9053,15 @@
       "variantes": [
         "Fermer la session",
         "Quitter la session",
-        "Déconnexion du compte"
+        "Déconnexion du compte",
+        "Se déconnecter",
+        "Déconnecter",
+        "Sortir",
+        "Fin de session",
+        "Quitter l'application",
+        "Se déconnecter du compte",
+        "Déconnecter le compte",
+        "Terminer la session"
       ]
     },
     {
@@ -8657,7 +9081,16 @@
         "Historique du compte",
         "Liste des transactions",
         "Historique des mouvements",
-        "Journal des transactions"
+        "Journal des transactions",
+        "Historique des opérations",
+        "Toutes les opérations",
+        "Liste des opérations",
+        "Historique de compte",
+        "Opérations du compte",
+        "Transactions du compte",
+        "Anciennes opérations",
+        "Toutes vos opérations",
+        "Journal des opérations"
       ]
     },
     {
@@ -8679,7 +9112,9 @@
         "Vérifier mon solde",
         "Connaître mon solde",
         "Interrogation de solde",
-        "Consultation du solde"
+        "Consultation du solde",
+        "Consulter le solde du compte",
+        "Connaître le solde"
       ]
     },
     {
@@ -8706,7 +9141,14 @@
         "Le solde de votre compte s'élève à {amount}",
         "Vous disposez d'un solde de {amount}",
         "Votre compte affiche un solde de {amount}",
-        "Votre compte présente un solde de {amount}"
+        "Votre compte présente un solde de {amount}",
+        "Votre compte a {amount}",
+        "Solde disponible : {amount}",
+        "Votre solde disponible est de {amount}",
+        "Il vous reste {amount} sur votre compte",
+        "Solde actuel : {amount}",
+        "Votre compte affiche {amount}",
+        "Montant disponible : {amount}"
       ]
     },
     {
@@ -8726,7 +9168,11 @@
         "Envoyer des fonds",
         "Transférer des fonds",
         "Envoi d'argent",
-        "Faire un envoi d'argent"
+        "Faire un envoi d'argent",
+        "Envoyer de l'argent à quelqu'un",
+        "Envoyer un montant",
+        "Envoyer à quelqu'un",
+        "Envoyer à un proche"
       ]
     },
     {
@@ -8745,7 +9191,12 @@
       "variantes": [
         "Numéro de téléphone du bénéficiaire",
         "Numéro mobile du bénéficiaire",
-        "No du bénéficiaire"
+        "No du bénéficiaire",
+        "Numéro du destinataire",
+        "Le numéro du bénéficiaire",
+        "Numéro de la personne",
+        "Numéro de celui qui reçoit",
+        "Numéro du receveur"
       ]
     },
     {
@@ -8765,7 +9216,11 @@
         "Téléphone du bénéficiaire : {phone}",
         "Numéro de téléphone du bénéficiaire : {phone}",
         "Tél. du bénéficiaire : {phone}",
-        "Numéro mobile du bénéficiaire : {phone}"
+        "Numéro mobile du bénéficiaire : {phone}",
+        "Numéro du destinataire : {phone}",
+        "Numéro du bénéficiaire {phone}",
+        "Bénéficiaire : {phone}",
+        "Le numéro du bénéficiaire est {phone}"
       ]
     },
     {
@@ -8788,7 +9243,13 @@
         "Frais de service : {amount}",
         "Frais facturés : {amount}",
         "Montant des frais : {amount}",
-        "Frais prélevés : {amount}"
+        "Frais prélevés : {amount}",
+        "Frais : {amount}",
+        "Frais de transaction : {amount}",
+        "Les frais sont de {amount}",
+        "Frais de l'envoi : {amount}",
+        "Commission : {amount}",
+        "Frais d'opération : {amount}"
       ]
     },
     {
@@ -8803,7 +9264,12 @@
       "relu_par": "John",
       "retraduit_par": "Joseph",
       "retraduction": "Vous allez envoyer {amount} à {name}",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous allez transférer {amount} à {name}",
+        "Vous allez virer {amount} à {name}",
+        "Vous allez envoyer {amount} à {name} maintenant"
+      ]
     },
     {
       "id": "X14",
@@ -8825,7 +9291,11 @@
         "Total payé : {amount}",
         "Total retiré du compte : {amount}",
         "Somme totale débitée : {amount}",
-        "Total débité du compte : {amount}"
+        "Total débité du compte : {amount}",
+        "Montant débité : {amount}",
+        "Total retiré : {amount}",
+        "Débité au total : {amount}",
+        "Somme débitée : {amount}"
       ]
     },
     {
@@ -8844,7 +9314,12 @@
       "variantes": [
         "Confirmer l'opération",
         "Valider l'opération",
-        "Oui, confirmer"
+        "Oui, confirmer",
+        "Confirmez",
+        "Accepter",
+        "Confirmer maintenant",
+        "Oui, valider",
+        "Approuver"
       ]
     },
     {
@@ -8869,7 +9344,9 @@
         "Vérifiez le nom et le numéro du bénéficiaire avant de confirmer : une opération confirmée ne peut plus être annulée.",
         "Vérifiez le nom et le numéro du bénéficiaire avant de confirmer. Après confirmation, l'opération ne peut pas être annulée.",
         "Avant de confirmer, vérifiez le nom et le numéro du bénéficiaire : toute opération confirmée est irréversible.",
-        "Vérifiez le nom et le numéro du bénéficiaire avant de confirmer. Une opération confirmée ne peut être annulée."
+        "Vérifiez le nom et le numéro du bénéficiaire avant de confirmer. Une opération confirmée ne peut être annulée.",
+        "Vérifiez le nom et le numéro du bénéficiaire avant de confirmer : une opération confirmée ne peut pas être annulée.",
+        "Vérifiez le nom et le numéro du destinataire avant de confirmer. Une fois confirmée, l'opération ne peut pas être annulée."
       ]
     },
     {
@@ -8890,7 +9367,8 @@
         "Opération réalisée avec succès",
         "Opération accomplie",
         "Opération exécutée",
-        "Opération finalisée"
+        "Opération finalisée",
+        "Opération validée"
       ]
     },
     {
@@ -8912,7 +9390,11 @@
         "Opération en traitement",
         "Traitement en cours, veuillez patienter",
         "Opération en cours d'exécution",
-        "Votre demande est en cours de traitement"
+        "Votre demande est en cours de traitement",
+        "Votre opération est en cours de traitement",
+        "En cours de traitement",
+        "Transaction en cours",
+        "Patientez, traitement en cours"
       ]
     },
     {
@@ -8935,7 +9417,11 @@
         "Code de référence : {ref}",
         "Identifiant de l'opération : {ref}",
         "ID de transaction : {ref}",
-        "Numéro de transaction : {ref}"
+        "Numéro de transaction : {ref}",
+        "Référence : {ref}",
+        "Référence de la transaction : {ref}",
+        "Votre référence : {ref}",
+        "Réf. : {ref}"
       ]
     },
     {
@@ -8958,7 +9444,13 @@
         "Vous n'avez pas assez d'argent",
         "Montant disponible insuffisant",
         "Solde du compte insuffisant",
-        "Fonds disponibles insuffisants"
+        "Fonds disponibles insuffisants",
+        "Fonds insuffisants pour cette opération",
+        "Argent insuffisant",
+        "Votre solde est trop faible",
+        "Montant supérieur au solde",
+        "Fonds insuffisants sur le compte",
+        "Solde trop bas"
       ]
     },
     {
@@ -8982,7 +9474,13 @@
         "Ce numéro n'est pas valide",
         "Numéro de téléphone incorrect",
         "Numéro saisi invalide",
-        "Le numéro saisi est incorrect"
+        "Le numéro saisi est incorrect",
+        "Ce numéro est invalide",
+        "Mauvais numéro",
+        "Numéro inconnu ou invalide",
+        "Numéro faux",
+        "Le numéro est incorrect",
+        "Numéro mal saisi"
       ]
     },
     {
@@ -9008,7 +9506,12 @@
         "Un incident est survenu. Veuillez réessayer.",
         "Quelque chose s'est mal passé. Veuillez réessayer.",
         "Une erreur a eu lieu. Veuillez réessayer.",
-        "Une erreur est survenue. Veuillez réessayer dans quelques instants."
+        "Une erreur est survenue. Veuillez réessayer dans quelques instants.",
+        "Une erreur est survenue. Réessayez.",
+        "Une erreur est survenue, merci de réessayer.",
+        "Un problème est survenu. Veuillez réessayer.",
+        "Une erreur est survenue. Merci de réessayer.",
+        "L'opération a échoué. Veuillez réessayer."
       ]
     },
     {
@@ -9030,7 +9533,13 @@
         "Montant erroné",
         "Le montant saisi est invalide",
         "Montant saisi incorrect",
-        "Ce montant n'est pas valide"
+        "Ce montant n'est pas valide",
+        "Ce montant est invalide",
+        "Mauvais montant",
+        "Somme invalide",
+        "Le montant est incorrect",
+        "Montant mal saisi",
+        "Somme incorrecte"
       ]
     },
     {
@@ -9053,7 +9562,9 @@
         "Attention : ne partagez jamais votre code secret. Aucun agent ne vous le demandera jamais.",
         "Attention : ne révélez jamais votre code secret. Aucun agent ne vous le demandera.",
         "Attention : ne transmettez jamais votre code secret. Aucun agent ne vous le demandera.",
-        "Mise en garde : ne partagez jamais votre code secret. Aucun agent ne vous le demandera."
+        "Mise en garde : ne partagez jamais votre code secret. Aucun agent ne vous le demandera.",
+        "Attention : ne communiquez jamais votre code secret. Aucun agent ne vous le demandera.",
+        "Ne partagez jamais votre code secret : aucun agent ne vous le demandera."
       ]
     },
     {
@@ -9074,7 +9585,12 @@
         "Composez votre code PIN",
         "Saisissez votre code confidentiel",
         "Saisissez votre PIN",
-        "Introduisez votre code PIN"
+        "Introduisez votre code PIN",
+        "Saisissez votre code secret",
+        "Entrez votre code secret",
+        "Votre code PIN",
+        "Code PIN",
+        "Indiquez votre code PIN"
       ]
     },
     {
@@ -9098,7 +9614,10 @@
         "Votre code de confirmation est {code}. Ne le transmettez à personne.",
         "Votre code OTP est {code}. Ne le partagez avec personne.",
         "Votre code de sécurité est {code}. Ne le partagez avec personne.",
-        "Votre code de confirmation est {code}. Ne le révélez à personne."
+        "Votre code de confirmation est {code}. Ne le révélez à personne.",
+        "Votre code de confirmation : {code}. Ne le partagez avec personne.",
+        "Code de confirmation : {code}. Ne le partagez avec personne.",
+        "Voici votre code de confirmation : {code}. Ne le communiquez à personne."
       ]
     },
     {
@@ -9122,7 +9641,11 @@
         "Aucune annulation n'est possible pour cette opération",
         "Il n'est pas possible d'annuler cette opération",
         "Cette opération est sans retour",
-        "Cette opération ne peut être annulée"
+        "Cette opération ne peut être annulée",
+        "Cette opération est définitive",
+        "Opération irréversible",
+        "Attention, opération irréversible",
+        "Une fois faite, cette opération est définitive"
       ]
     },
     {
@@ -9142,7 +9665,10 @@
         "Résumé de l'opération",
         "Récapitulatif du transfert",
         "Résumé du transfert",
-        "Synthèse de l'opération"
+        "Synthèse de l'opération",
+        "Récapitulatif de la transaction",
+        "Détail de l'opération",
+        "Détails de l'opération"
       ]
     },
     {
@@ -9176,7 +9702,12 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous avez reçu {amount} de la part de {name}. Nouveau solde : {amount_2}.",
+        "Vous avez reçu {amount} de {name}. Votre nouveau solde est de {amount_2}.",
+        "Vous avez reçu {amount} de {name}. Solde : {amount_2}."
+      ]
     },
     {
       "id": "MSG002",
@@ -9188,7 +9719,13 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Transfert de {amount} à {name} effectué. Frais : {fee}.",
+        "Votre transfert de {amount} vers {name} est effectué. Frais : {fee}.",
+        "Envoi de {amount} à {name} effectué. Frais : {fee}.",
+        "Transfert de {amount} vers {name} réussi. Frais : {fee}."
+      ]
     },
     {
       "id": "MSG003",
@@ -9200,7 +9737,13 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Retrait de {amount} réussi. Frais : {fee}. Nouveau solde : {amount_2}.",
+        "Vous avez retiré {amount}. Frais : {fee}. Nouveau solde : {amount_2}.",
+        "Retrait de {amount} effectué. Frais : {fee}. Votre nouveau solde est de {amount_2}.",
+        "Retrait effectué : {amount}. Frais : {fee}. Nouveau solde : {amount_2}."
+      ]
     },
     {
       "id": "MSG004",
@@ -9212,7 +9755,14 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Un dépôt de {amount} a été fait sur votre compte.",
+        "Dépôt de {amount} réussi sur votre compte.",
+        "{amount} ont été déposés sur votre compte.",
+        "Votre compte a reçu un dépôt de {amount}.",
+        "Dépôt de {amount} crédité sur votre compte."
+      ]
     },
     {
       "id": "MSG005",
@@ -9224,7 +9774,14 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Paiement de {amount} au commerçant {name} effectué.",
+        "Vous avez payé {amount} au marchand {name}.",
+        "Paiement de {amount} chez {name} effectué.",
+        "Paiement de {amount} au marchand {name} réussi.",
+        "Votre paiement de {amount} au marchand {name} est effectué."
+      ]
     },
     {
       "id": "MSG006",
@@ -9236,7 +9793,13 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Votre facture de {amount} est payée. Référence : {ref}.",
+        "Facture de {amount} payée. Référence : {ref}.",
+        "Le paiement de votre facture de {amount} est effectué. Référence : {ref}.",
+        "Votre facture de {amount} a bien été payée. Référence : {ref}."
+      ]
     },
     {
       "id": "MSG007",
@@ -9248,7 +9811,13 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Votre code de confirmation : {code}. Il expire dans 5 minutes.",
+        "Code de confirmation : {code}. Il expire dans 5 minutes.",
+        "Votre code de confirmation est {code}. Il est valable 5 minutes.",
+        "Voici votre code de confirmation : {code}. Il expire dans 5 minutes."
+      ]
     },
     {
       "id": "MSG008",
@@ -9260,7 +9829,13 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Code PIN faux. Il vous reste {count} essais.",
+        "Mauvais code PIN. Il vous reste {count} essais.",
+        "Code PIN incorrect. Encore {count} essais.",
+        "Code PIN incorrect : il vous reste {count} essais."
+      ]
     },
     {
       "id": "MSG010",
@@ -9272,7 +9847,13 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Votre compte est bloqué. Appelez le service client.",
+        "Compte bloqué. Contactez le service client.",
+        "Votre compte a été bloqué. Contactez le service client.",
+        "Votre compte est bloqué : contactez le service client."
+      ]
     },
     {
       "id": "MSG011",
@@ -9284,7 +9865,13 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Solde insuffisant : votre solde est de {amount}.",
+        "Votre solde est insuffisant. Il est de {amount}.",
+        "Solde insuffisant. Il vous reste {amount}.",
+        "Fonds insuffisants. Votre solde est de {amount}."
+      ]
     },
     {
       "id": "MSG012",
@@ -9296,7 +9883,12 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous avez atteint votre limite journalière.",
+        "Vous avez atteint la limite du jour.",
+        "Vous avez atteint le plafond de la journée."
+      ]
     },
     {
       "id": "MSG013",
@@ -9308,7 +9900,13 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Opération en attente. Tapez #150# pour la confirmer.",
+        "Opération en attente : composez #150# pour la confirmer.",
+        "Votre opération est en attente. Composez #150# pour la confirmer.",
+        "En attente. Composez #150# pour confirmer l'opération."
+      ]
     },
     {
       "id": "MSG014",
@@ -9320,7 +9918,16 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Opération annulée. Aucun argent n'a été débité.",
+        "L'opération est annulée. Aucun montant n'a été débité.",
+        "Transaction annulée. Aucun montant n'a été débité.",
+        "Opération annulée. Aucune somme n'a été débitée.",
+        "Annulé. Aucun montant n'a été débité.",
+        "L'opération a été annulée. Aucun montant n'a été débité.",
+        "Opération annulée. Aucun argent n'a été retiré."
+      ]
     },
     {
       "id": "MSG015",
@@ -9332,7 +9939,10 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Le service est indisponible pour l'instant. Réessayez plus tard."
+      ]
     },
     {
       "id": "MSG016",
@@ -9344,7 +9954,13 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Votre prêt de {amount} est approuvé.",
+        "Votre demande de prêt de {amount} a été acceptée.",
+        "Prêt de {amount} approuvé.",
+        "Votre prêt de {amount} a été accepté."
+      ]
     },
     {
       "id": "MSG017",
@@ -9356,7 +9972,12 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Votre échéance de {amount} est prévue pour le {date}.",
+        "Échéance de {amount} prévue le {date}.",
+        "Votre prochaine échéance de {amount} est le {date}."
+      ]
     },
     {
       "id": "MSG019",
@@ -9368,7 +9989,13 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Votre cotisation de {amount} est enregistrée.",
+        "Cotisation de {amount} enregistrée.",
+        "Votre cotisation de {amount} a bien été enregistrée.",
+        "Nous avons enregistré votre cotisation de {amount}."
+      ]
     },
     {
       "id": "MSG020",
@@ -9380,7 +10007,11 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Attention : un agent ne vous demandera jamais votre code secret.",
+        "Un agent ne vous demandera jamais votre code PIN."
+      ]
     },
     {
       "id": "MSG021",
@@ -9392,7 +10023,12 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Ne répondez pas aux messages qui vous annoncent un gain. C'est une arnaque.",
+        "Un message vous annonce un gain ? Ne répondez pas, c'est une arnaque.",
+        "Ne répondez pas aux messages de gain. C'est une arnaque."
+      ]
     },
     {
       "id": "MSG022",
@@ -9404,7 +10040,11 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Si cette opération ne vient pas de vous, appelez le service client.",
+        "Si vous n'êtes pas à l'origine de cette opération, contactez le service client."
+      ]
     },
     {
       "id": "MSG023",
@@ -9416,7 +10056,14 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vérifiez le nom du destinataire avant de confirmer.",
+        "Avant de confirmer, vérifiez le nom du bénéficiaire.",
+        "Contrôlez le nom du bénéficiaire avant de confirmer.",
+        "Vérifiez bien le nom du bénéficiaire avant de confirmer.",
+        "Vérifiez le nom du bénéficiaire avant de valider."
+      ]
     },
     {
       "id": "MSG024",
@@ -9428,7 +10075,10 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Ce numéro n'est pas enregistré sur le Mobile Money."
+      ]
     },
     {
       "id": "MSG025",
@@ -9440,7 +10090,12 @@
       "relu_par": "Sylvie",
       "retraduit_par": "Carrel",
       "retraduction": "Même sens que le français, confirmé à l'oral",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Le destinataire recevra {amount}.",
+        "Le bénéficiaire touchera {amount}.",
+        "La personne recevra {amount}."
+      ]
     },
     {
       "id": "MSG026",
@@ -9452,7 +10107,13 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Frais inclus : {fee}. Montant total : {amount}.",
+        "Frais compris : {fee}. Total : {amount}.",
+        "Frais : {fee}. Montant total : {amount}.",
+        "Dont frais : {fee}. Montant total : {amount}."
+      ]
     },
     {
       "id": "RF001",
@@ -9464,7 +10125,13 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Bonjour {name}, que voulez-vous faire ?",
+        "Bonjour {name}. Que souhaitez-vous faire ?",
+        "Bonjour {name}, que souhaitez-vous faire ?",
+        "Bonjour {name} ! Que voulez-vous faire ?"
+      ]
     },
     {
       "id": "RF002",
@@ -9476,7 +10143,17 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Qu'est-ce que vous voulez faire ?",
+        "Dites ou écrivez ce que vous voulez faire.",
+        "Dites ou tapez ce que vous souhaitez faire.",
+        "Tapez ce que vous voulez faire.",
+        "Dites ce que vous voulez faire.",
+        "Écrivez ce que vous voulez faire.",
+        "Dites ou écrivez ce que vous souhaitez faire.",
+        "Tapez ce que vous souhaitez faire."
+      ]
     },
     {
       "id": "RF011",
@@ -9488,7 +10165,12 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Au {date}, votre solde disponible est de {amount}.",
+        "Votre solde disponible le {date} est de {amount}.",
+        "Solde disponible au {date} : {amount}."
+      ]
     },
     {
       "id": "RF012",
@@ -9500,7 +10182,12 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Il vous restera {amount} après cette opération.",
+        "Après l'opération, il vous restera {amount}.",
+        "Après cette opération, votre solde sera de {amount}."
+      ]
     },
     {
       "id": "RF020",
@@ -9512,7 +10199,13 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Voici vos {count} dernières transactions.",
+        "Vos {count} dernières opérations :",
+        "Voici les {count} dernières opérations.",
+        "Voici vos {count} opérations les plus récentes."
+      ]
     },
     {
       "id": "RF021",
@@ -9536,7 +10229,11 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "{date} : vous avez reçu {amount} de la part de {name}.",
+        "Le {date}, vous avez reçu {amount} de {name}."
+      ]
     },
     {
       "id": "RF023",
@@ -9548,7 +10245,10 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "{date} : achat de {amount} de crédit."
+      ]
     },
     {
       "id": "RF024",
@@ -9560,7 +10260,10 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "{date} : paiement d'une facture de {amount}."
+      ]
     },
     {
       "id": "RF025",
@@ -9572,7 +10275,12 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous n'avez fait aucune opération sur cette période.",
+        "Vous n'avez aucune transaction sur cette période.",
+        "Vous n'avez encore aucune opération."
+      ]
     },
     {
       "id": "RF027",
@@ -9584,7 +10292,13 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour la suite, tapez 9.",
+        "Tapez 9 pour voir la suite.",
+        "Pour voir plus, tapez 9.",
+        "Pour continuer la liste, tapez 9."
+      ]
     },
     {
       "id": "RF030",
@@ -9596,7 +10310,15 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Quel montant voulez-vous envoyer ?",
+        "Combien souhaitez-vous envoyer ?",
+        "Quelle somme voulez-vous envoyer ?",
+        "Combien d'argent voulez-vous envoyer ?",
+        "Combien d'argent souhaitez-vous envoyer ?",
+        "Quel montant voulez-vous transférer ?"
+      ]
     },
     {
       "id": "RF031",
@@ -9608,7 +10330,15 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "À qui voulez-vous envoyer ?",
+        "À qui souhaitez-vous envoyer l'argent ?",
+        "À qui voulez-vous transférer l'argent ?",
+        "À qui voulez-vous envoyer de l'argent ?",
+        "À quelle personne voulez-vous envoyer l'argent ?",
+        "À qui souhaitez-vous envoyer ?"
+      ]
     },
     {
       "id": "RF033",
@@ -9620,7 +10350,12 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Dites oui ou tapez 1 pour confirmer. Dites non ou tapez 2 pour annuler.",
+        "Pour confirmer, dites oui ou appuyez sur 1. Pour annuler, dites non ou appuyez sur 2.",
+        "Tapez 1 ou dites oui pour confirmer. Tapez 2 ou dites non pour annuler."
+      ]
     },
     {
       "id": "RF035",
@@ -9632,7 +10367,14 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Votre nouveau solde est {amount}.",
+        "Nouveau solde : {amount}.",
+        "Votre nouveau solde : {amount}.",
+        "Votre nouveau solde s'élève à {amount}.",
+        "Nouveau solde de votre compte : {amount}."
+      ]
     },
     {
       "id": "RF040",
@@ -9644,7 +10386,12 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "D'accord, je corrige : {amount} à la place de {amount_2}.",
+        "D'accord, je mets {amount} au lieu de {amount_2}.",
+        "Je corrige : {amount} au lieu de {amount_2}."
+      ]
     },
     {
       "id": "RF041",
@@ -9656,7 +10403,10 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "D'accord, je corrige : vous envoyez désormais à {name}."
+      ]
     },
     {
       "id": "RF043",
@@ -9668,7 +10418,11 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Voici l'opération modifiée.",
+        "Voici le récapitulatif corrigé."
+      ]
     },
     {
       "id": "RF050",
@@ -9680,7 +10434,11 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous avez plusieurs contacts {name}. Lequel choisissez-vous ?",
+        "Il y a plusieurs contacts nommés {name}. Lequel voulez-vous ?"
+      ]
     },
     {
       "id": "RF051",
@@ -9692,7 +10450,10 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous n'avez pas indiqué le montant. Combien voulez-vous envoyer à {name} ?"
+      ]
     },
     {
       "id": "RF053",
@@ -9704,7 +10465,12 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Voulez-vous envoyer de l'argent ou acheter du crédit téléphonique ?",
+        "Souhaitez-vous envoyer de l'argent ou acheter du crédit ?",
+        "Envoyer de l'argent ou acheter du crédit ?"
+      ]
     },
     {
       "id": "RF054",
@@ -9716,7 +10482,11 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Je n'ai pas compris le montant. Pouvez-vous le redire ?",
+        "Je n'ai pas bien compris le montant. Pouvez-vous le répéter ?"
+      ]
     },
     {
       "id": "RF055",
@@ -9728,7 +10498,11 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Voulez-vous bien dire {amount} ?",
+        "C'est bien {amount} ?"
+      ]
     },
     {
       "id": "RF056",
@@ -9740,7 +10514,16 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Je n'ai pas compris. Pouvez-vous le dire autrement ?",
+        "Je n'ai pas compris votre demande. Pouvez-vous reformuler ?",
+        "Je n'ai pas compris votre demande. Pouvez-vous la redire autrement ?",
+        "Désolé, je n'ai pas compris votre demande. Pouvez-vous la dire autrement ?",
+        "Je n'ai pas bien compris. Pouvez-vous le dire autrement ?",
+        "Je n'ai pas compris votre demande. Pouvez-vous la répéter autrement ?",
+        "Pardon, je n'ai pas compris. Pouvez-vous le dire autrement ?"
+      ]
     },
     {
       "id": "RF057",
@@ -9752,7 +10535,11 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Ce contact n'est pas dans votre carnet. Donnez son numéro.",
+        "Ce nom n'est pas dans votre carnet. Donnez son numéro de téléphone."
+      ]
     },
     {
       "id": "RF060",
@@ -9764,7 +10551,11 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Solde insuffisant : vous avez {amount}, il faut {amount_2} avec les frais.",
+        "Votre solde est insuffisant : vous avez {amount}, mais il faut {amount_2} frais compris."
+      ]
     },
     {
       "id": "RF061",
@@ -9776,7 +10567,11 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Il manque {amount}. Vous pouvez envoyer moins, ou approvisionner votre compte.",
+        "Il vous manque {amount}. Vous pouvez envoyer une somme plus petite, ou approvisionner votre compte."
+      ]
     },
     {
       "id": "RF062",
@@ -9788,7 +10583,15 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Le montant maximum par opération est de {amount}.",
+        "Le plafond par opération est de {amount}.",
+        "Montant maximal par opération : {amount}.",
+        "Le plafond est de {amount} par opération.",
+        "Maximum {amount} par opération.",
+        "Au plus {amount} par opération."
+      ]
     },
     {
       "id": "RF063",
@@ -9800,7 +10603,11 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Ce numéro n'est pas valide. Vérifiez-le.",
+        "Ce numéro de téléphone n'est pas correct. Vérifiez-le."
+      ]
     },
     {
       "id": "RF064",
@@ -9812,7 +10619,12 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Le service ne répond pas. Aucun argent n'a été retiré. Réessayez plus tard.",
+        "Le service ne répond pas pour le moment. Aucun argent n'a été retiré. Réessayez dans quelques minutes.",
+        "Le service ne répond pas pour l'instant. Aucun argent n'a été retiré. Réessayez dans quelques minutes."
+      ]
     },
     {
       "id": "RF065",
@@ -9824,7 +10636,13 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Votre session a expiré. Recommencez.",
+        "Session expirée. Recommencez depuis le début.",
+        "Votre session est expirée. Recommencez depuis le début.",
+        "La session a expiré. Recommencez depuis le début."
+      ]
     },
     {
       "id": "RF070",
@@ -9836,7 +10654,11 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour un envoi de {amount}, les frais sont de {fee}. Au total, {amount_2} seront retirés de votre compte.",
+        "Envoyer {amount} coûte {fee} de frais. Au total, {amount_2} seront retirés de votre compte."
+      ]
     },
     {
       "id": "RF071",
@@ -9848,7 +10670,11 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Les transferts vers un compte de la même banque sont gratuits.",
+        "Les envois vers la même banque sont gratuits."
+      ]
     },
     {
       "id": "RF072",
@@ -9860,7 +10686,12 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Les frais sont de {percent} du montant, au minimum {amount} et au maximum {amount_2}.",
+        "Les frais représentent {percent} du montant, au moins {amount} et au plus {amount_2}.",
+        "Frais : {percent} du montant, au moins {amount}, au plus {amount_2}."
+      ]
     },
     {
       "id": "RF073",
@@ -9872,7 +10703,12 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Les frais sont l'argent que la banque garde pour faire l'opération. Ils s'ajoutent au montant envoyé.",
+        "Les frais, c'est l'argent que la banque prend pour faire l'opération. Ils s'ajoutent au montant envoyé.",
+        "Les frais sont la somme que la banque prend pour faire l'opération. Ils s'ajoutent au montant envoyé."
+      ]
     },
     {
       "id": "RF080",
@@ -9884,7 +10720,12 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour quel numéro voulez-vous du crédit ?",
+        "Pour quel numéro achetez-vous du crédit ?",
+        "Pour quel numéro souhaitez-vous acheter du crédit ?"
+      ]
     },
     {
       "id": "RF081",
@@ -9896,7 +10737,10 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous allez acheter {amount} de crédit pour le numéro {phone}. Confirmez-vous ?"
+      ]
     },
     {
       "id": "RF082",
@@ -9908,7 +10752,11 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Le crédit de {amount} est envoyé au {phone}.",
+        "{amount} de crédit ont été envoyés au {phone}."
+      ]
     },
     {
       "id": "RF090",
@@ -9920,7 +10768,12 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Quelle facture souhaitez-vous payer ?",
+        "Quelle facture payez-vous ?",
+        "Quel service voulez-vous payer ?"
+      ]
     },
     {
       "id": "RF091",
@@ -9932,7 +10785,15 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Saisissez le numéro de votre facture.",
+        "Tapez le numéro de votre facture.",
+        "Entrez le numéro de la facture.",
+        "Donnez le numéro de votre facture.",
+        "Numéro de la facture ?",
+        "Indiquez le numéro de votre facture."
+      ]
     },
     {
       "id": "RF092",
@@ -9944,7 +10805,12 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Facture {ref} : {amount} à régler. Voulez-vous la payer ?",
+        "Facture {ref}, {amount} à payer. Voulez-vous la payer ?",
+        "Facture {ref} : montant à payer {amount}. La payer ?"
+      ]
     },
     {
       "id": "RF094",
@@ -9956,7 +10822,10 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Ce numéro ne correspond à aucune facture."
+      ]
     },
     {
       "id": "RF100",
@@ -9968,7 +10837,13 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "D'accord, on continue en bulu.",
+        "Très bien, nous continuons en bulu.",
+        "D'accord, nous parlons maintenant en bulu.",
+        "D'accord, la suite en bulu."
+      ]
     },
     {
       "id": "RF110",
@@ -9980,7 +10855,11 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous pouvez voir votre solde, envoyer de l'argent, voir vos opérations, acheter du crédit ou payer une facture.",
+        "Vous pouvez consulter votre solde, faire un envoi, voir vos opérations, acheter du crédit ou payer une facture."
+      ]
     },
     {
       "id": "RF111",
@@ -9992,7 +10871,13 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Je le répète.",
+        "Je redis.",
+        "Je vous le répète.",
+        "Je répète encore."
+      ]
     },
     {
       "id": "RF112",
@@ -10004,7 +10889,12 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Merci, à bientôt.",
+        "Merci et à bientôt.",
+        "Merci beaucoup. À bientôt."
+      ]
     },
     {
       "id": "RF113",
@@ -10016,7 +10906,14 @@
       "relu_par": "Lesly",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Un moment, je vérifie.",
+        "Un instant s'il vous plaît, je vérifie.",
+        "Patientez, je vérifie.",
+        "Je vérifie, un instant.",
+        "Un petit instant, je vérifie."
+      ]
     },
     {
       "id": "MU03",
@@ -10040,7 +10937,16 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Achat de crédit",
+        "Crédit téléphone",
+        "Recharger du crédit",
+        "Acheter du crédit téléphone",
+        "Recharger du crédit téléphone",
+        "Acheter du crédit d'appel",
+        "Recharge de crédit"
+      ]
     },
     {
       "id": "MU05",
@@ -10052,7 +10958,15 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Paiement de facture",
+        "Payer la facture",
+        "Payer une note",
+        "Paiement de factures",
+        "Paiement d'une facture",
+        "Payer les factures"
+      ]
     },
     {
       "id": "MU07",
@@ -10064,7 +10978,14 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Besoin d'aide",
+        "Assistance",
+        "Obtenir de l'aide",
+        "Centre d'aide",
+        "Assistance client"
+      ]
     },
     {
       "id": "MU08",
@@ -10076,7 +10997,13 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Changer de langue",
+        "Choix de la langue",
+        "Langues",
+        "Langue de l'application"
+      ]
     },
     {
       "id": "MU10",
@@ -10088,7 +11015,12 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Accueil principal",
+        "Début",
+        "Écran d'accueil"
+      ]
     },
     {
       "id": "MU11",
@@ -10100,7 +11032,12 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Page suivante",
+        "Voir la suite",
+        "La suite"
+      ]
     },
     {
       "id": "MU14",
@@ -10112,7 +11049,10 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Électricité (ENEO)"
+      ]
     },
     {
       "id": "MU15",
@@ -10124,7 +11064,13 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Eau (CAMWATER)",
+        "Facture d'eau",
+        "L'eau",
+        "Service des eaux"
+      ]
     },
     {
       "id": "MU17",
@@ -10136,7 +11082,15 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Tapez votre option",
+        "Choisissez une option",
+        "Entrez votre choix",
+        "Faites votre choix",
+        "Tapez le numéro de votre choix",
+        "Votre choix"
+      ]
     },
     {
       "id": "MU18",
@@ -10148,7 +11102,17 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Saisissez le montant",
+        "Tapez le montant",
+        "Indiquez le montant",
+        "Entrez la somme",
+        "Quel montant ?",
+        "Saisissez la somme",
+        "Tapez la somme",
+        "Indiquez la somme"
+      ]
     },
     {
       "id": "MU19",
@@ -10160,7 +11124,14 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Saisissez le numéro du bénéficiaire",
+        "Tapez le numéro du bénéficiaire",
+        "Entrez le numéro du destinataire",
+        "Indiquez le numéro du bénéficiaire",
+        "Numéro de téléphone ou nom"
+      ]
     },
     {
       "id": "MG01",
@@ -10172,7 +11143,10 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Insérez la carte"
+      ]
     },
     {
       "id": "MG03",
@@ -10184,7 +11158,12 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Retirer de l'argent",
+        "Retrait d'argent",
+        "Retirer"
+      ]
     },
     {
       "id": "MG04",
@@ -10196,7 +11175,13 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Un autre montant",
+        "Choisir un autre montant",
+        "Montant différent",
+        "Autre somme"
+      ]
     },
     {
       "id": "MG05",
@@ -10208,7 +11193,12 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Souhaitez-vous un reçu ?",
+        "Un reçu ?",
+        "Imprimer un reçu ?"
+      ]
     },
     {
       "id": "MG06",
@@ -10220,7 +11210,10 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Reprenez la carte"
+      ]
     },
     {
       "id": "MG08",
@@ -10232,7 +11225,13 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Opération en cours, veuillez patienter",
+        "Patientez, opération en cours",
+        "Traitement en cours, patientez",
+        "Un instant, opération en cours"
+      ]
     },
     {
       "id": "MV01",
@@ -10244,7 +11243,13 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour connaître votre solde, appuyez sur 1.",
+        "Tapez 1 pour connaître votre solde.",
+        "Pour votre solde, tapez 1.",
+        "Pour consulter votre solde, tapez 1."
+      ]
     },
     {
       "id": "MV02",
@@ -10256,7 +11261,12 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour envoyer de l'argent, appuyez sur 2.",
+        "Tapez 2 pour envoyer de l'argent.",
+        "Pour transférer de l'argent, tapez 2."
+      ]
     },
     {
       "id": "MV03",
@@ -10268,7 +11278,13 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour vos dernières opérations, appuyez sur 3.",
+        "Tapez 3 pour vos dernières opérations.",
+        "Pour voir vos dernières opérations, tapez 3.",
+        "Pour l'historique, tapez 3."
+      ]
     },
     {
       "id": "MV04",
@@ -10280,7 +11296,12 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour acheter du crédit, appuyez sur 4.",
+        "Tapez 4 pour acheter du crédit.",
+        "Pour recharger du crédit, tapez 4."
+      ]
     },
     {
       "id": "MV05",
@@ -10292,7 +11313,11 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour payer une facture, appuyez sur 5.",
+        "Tapez 5 pour payer une facture."
+      ]
     },
     {
       "id": "MV08",
@@ -10304,7 +11329,12 @@
       "relu_par": "Carrel",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour parler en français, appuyez sur 8.",
+        "Tapez 8 pour parler en français.",
+        "Pour continuer en français, tapez 8."
+      ]
     },
     {
       "id": "RF032",
@@ -10316,7 +11346,10 @@
       "relu_par": "Ronald",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous allez envoyer {amount} à {name}, au {phone}. Frais : {fee}. Total retiré de votre compte : {amount_2}. Confirmez-vous ?"
+      ]
     },
     {
       "id": "RF026",
@@ -10328,7 +11361,10 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Oui, l'argent de {name} est bien arrivé : {amount}, le {date}."
+      ]
     },
     {
       "id": "RF034",
@@ -10340,7 +11376,12 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "C'est fait. {name} a bien reçu {amount}. Référence : {ref}.",
+        "C'est fait : {name} a reçu {amount}. Référence : {ref}.",
+        "Envoi réussi. {name} a reçu {amount}. Référence : {ref}."
+      ]
     },
     {
       "id": "RF042",
@@ -10352,7 +11393,11 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "D'accord, je corrige le numéro : c'est le {phone}.",
+        "Je corrige le numéro : {phone}."
+      ]
     },
     {
       "id": "RF052",
@@ -10376,7 +11421,11 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Ne communiquez jamais votre code PIN, même à un agent de la banque.",
+        "Ne partagez jamais votre code PIN avec personne, même un agent de la banque."
+      ]
     },
     {
       "id": "RF036",
@@ -10388,7 +11437,13 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour valider, tapez votre code PIN.",
+        "Pour valider, saisissez votre code PIN.",
+        "Entrez votre code PIN pour valider.",
+        "Pour confirmer, entrez votre code PIN."
+      ]
     },
     {
       "id": "RF102",
@@ -10400,7 +11455,12 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Quelle langue voulez-vous ?",
+        "Sélectionnez votre langue.",
+        "Dans quelle langue voulez-vous continuer ?"
+      ]
     },
     {
       "id": "RF101",
@@ -10424,7 +11484,10 @@
       "relu_par": "Sylvie",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous avez dépensé {amount} aujourd'hui."
+      ]
     },
     {
       "id": "RF015",
@@ -10436,7 +11499,10 @@
       "relu_par": "Sylvie",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous avez dépensé {amount} hier."
+      ]
     },
     {
       "id": "RF016",
@@ -10448,7 +11514,11 @@
       "relu_par": "Sylvie",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous avez dépensé {amount} ces 7 derniers jours.",
+        "Sur les 7 derniers jours, vous avez dépensé {amount}."
+      ]
     },
     {
       "id": "RF017",
@@ -10460,7 +11530,11 @@
       "relu_par": "Sylvie",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Vous avez dépensé {amount} ce mois-ci.",
+        "Ce mois, vous avez dépensé {amount}."
+      ]
     },
     {
       "id": "RF044",
@@ -10472,7 +11546,13 @@
       "relu_par": "Sylvie",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "D'accord. Quel est le numéro correct ?",
+        "D'accord. Donnez le bon numéro.",
+        "D'accord. Quel est le bon numéro de téléphone ?",
+        "Quel est le bon numéro ?"
+      ]
     },
     {
       "id": "RF067",
@@ -10484,7 +11564,10 @@
       "relu_par": "Sylvie",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "C'est noté, je ne fais rien. Aucun argent n'a été envoyé."
+      ]
     },
     {
       "id": "RF068",
@@ -10496,7 +11579,10 @@
       "relu_par": "Sylvie",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Aucune opération n'est en cours."
+      ]
     },
     {
       "id": "RF083",
@@ -10508,7 +11594,12 @@
       "relu_par": "Sylvie",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Combien de crédit voulez-vous acheter ?",
+        "Pour quel montant voulez-vous du crédit ?",
+        "Quel montant de crédit voulez-vous acheter ?"
+      ]
     },
     {
       "id": "RF095",
@@ -10520,7 +11611,12 @@
       "relu_par": "Sylvie",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Cette facture a déjà été payée.",
+        "Facture déjà payée.",
+        "Cette facture est payée depuis."
+      ]
     },
     {
       "id": "MG07",
@@ -10532,7 +11628,10 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Prenez votre argent"
+      ]
     },
     {
       "id": "MV06",
@@ -10544,7 +11643,12 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour réécouter, appuyez sur étoile.",
+        "Tapez étoile pour réécouter.",
+        "Pour entendre à nouveau, tapez étoile."
+      ]
     },
     {
       "id": "MV07",
@@ -10556,7 +11660,12 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Pour revenir au menu, appuyez sur dièse.",
+        "Tapez dièse pour revenir au menu.",
+        "Pour retourner au menu, tapez dièse."
+      ]
     },
     {
       "id": "MU20",
@@ -10568,7 +11677,10 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Tapez votre code secret"
+      ]
     },
     {
       "id": "MU16",
@@ -10580,7 +11692,13 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Autres",
+        "Autre choix",
+        "Autre option",
+        "Divers"
+      ]
     },
     {
       "id": "MG02",
@@ -10592,7 +11710,10 @@
       "relu_par": "Georges",
       "retraduit_par": "",
       "retraduction": "",
-      "valide": true
+      "valide": true,
+      "variantes": [
+        "Quelle langue ?"
+      ]
     }
   ]
 }

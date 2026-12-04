@@ -15,6 +15,8 @@ export interface Lexique {
   periodes: Record<string, string>;
   factures: Record<string, string>;
   langues: Record<string, string>;
+  // Mot -> ce qu'une correction veut changer : 'montant' ou 'beneficiaire'
+  champs?: Record<string, string>;
   devises: string[];
   multiplicateurs: Record<string, number>;
   nombres?: MotsNombres;
@@ -50,8 +52,12 @@ export interface Comprehension {
   facture: string | null;
   typeFacture: string | null;
   terme: Terme | null;
+  // Le terme est toute la demande (« Plafond ? ») : une demande d'explication, sauf en réponse à une question
+  termeSeul?: boolean;
   periode: string | null;
   langue: string | null;
+  // Ce que la demande nomme parmi les valeurs d'une opération (« changer le montant ») : 'montant' ou 'beneficiaire'
+  champ: string | null;
   negation: boolean;
   // Le texte n'est qu'une touche ou un choix de menu : « 1 », « 2 »
   touche: string | null;
@@ -73,7 +79,28 @@ export function normaliser(texte: string): string {
 }
 
 const echapper = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const motif = (expression: string) => new RegExp(`(?<![a-z0-9])${echapper(normaliser(expression))}(?![a-z0-9])`, 'g');
+// Les expressions viennent des données (vocabulaire, carnet) : chacune est compilée une fois, pas à chaque demande.
+// Le compteur d'une expression globale est remis à zéro à chaque emploi
+const motifs = new Map<string, RegExp>();
+function motif(expression: string): RegExp {
+  let m = motifs.get(expression);
+  if (!m) {
+    if (motifs.size > 20000) motifs.clear();
+    m = new RegExp(`(?<![a-z0-9])${echapper(normaliser(expression))}(?![a-z0-9])`, 'g');
+    motifs.set(expression, m);
+  }
+  m.lastIndex = 0;
+  return m;
+}
+const normalises = new Map<string, string>();
+function motNormalise(mot: string): string {
+  let n = normalises.get(mot);
+  if (n === undefined) {
+    if (normalises.size > 20000) normalises.clear();
+    normalises.set(mot, n = normaliser(mot));
+  }
+  return n;
+}
 const masquer = (texte: string, debut: number, fin: number) => texte.slice(0, debut) + '#'.repeat(fin - debut) + texte.slice(fin);
 
 // Valeur écartée par celui qui parle : « pas 5 000 », « non pas à Paul », « au lieu de 5 000 », « sa'ake Paul »
@@ -151,11 +178,16 @@ function premier(normal: string, table: Record<string, string>): string | null {
   return trouves.length ? trouves[0].sens : null;
 }
 
+// Une forme contenue dans une plus longue (« débité » dans « total débité ») lui cède ; entre deux termes distincts,
+// celui qu'on demande est nommé d'abord (« le plafond du transfert », « frais d'opération »)
 function terme(normal: string, termes: Terme[]): Terme | null {
-  const trouves = termes.flatMap((t) => t.terme.split('/').map((forme) => ({ t, forme: forme.trim() })))
-    .filter(({ forme }) => forme && motif(forme).test(normal))
-    .sort((a, b) => b.forme.length - a.forme.length);
-  return trouves.length ? trouves[0].t : null;
+  const trouves = termes.flatMap((t) => t.terme.split('/').map((forme) => forme.trim()).filter(Boolean).flatMap((forme) => {
+    const m = motif(forme).exec(normal);
+    return m ? [{ t, debut: m.index, fin: m.index + m[0].length }] : [];
+  }));
+  const contenu = (a: typeof trouves[number]) => trouves.some((b) => b.debut <= a.debut && b.fin >= a.fin && b.fin - b.debut > a.fin - a.debut);
+  const gardes = trouves.filter((a) => !contenu(a)).sort((a, b) => a.debut - b.debut);
+  return gardes.length ? gardes[0].t : null;
 }
 
 // Négation d'une action : « n'envoie pas », « ne paie jamais », « surtout pas ». « Je n'ai pas compris »
@@ -207,21 +239,68 @@ function avecCaseTerme(normal: string, termes: Terme[]): string {
 // c'est à la personne de dire laquelle
 const ECART_PROCHE = 0.1;
 
+// « oui », « non », « merci » sont à eux seuls une réponse, dont le vocabulaire validé fixe le sens : ils ne disent
+// rien de la façon de demander, et ne rapprochent donc pas une demande d'une formulation
+const dialogueParLexiques = new WeakMap<Lexique[], Set<string>>();
+function motsDeDialogue(lexiques: Lexique[]): Set<string> {
+  let mots = dialogueParLexiques.get(lexiques);
+  if (!mots) {
+    const secondaires = new Set(lexiques.flatMap((l) => l.secondaires || []));
+    mots = new Set(lexiques.flatMap((l) => [...secondaires].flatMap((s) => Object.keys(l.intentions[s] || {})))
+      .map((m) => normaliser(m)).filter((m) => !m.includes(' ')));
+    dialogueParLexiques.set(lexiques, mots);
+  }
+  return mots;
+}
+
+// Les mots de chaque formulation ne changent pas d'une demande à l'autre : découpés une fois par lexique (et par liste
+// de termes, pour les formulations d'explication où le terme devient une case)
+type Formulation = NonNullable<Lexique['formulations']>[number];
+interface Preparee { f: Formulation; tous: Set<string>; avecTerme: Set<string> }
+const prepareesParLexique = new WeakMap<Lexique, { termes: Terme[]; liste: Preparee[] }>();
+function formulationsPreparees(lexique: Lexique, termes: Terme[]): Preparee[] {
+  let deja = prepareesParLexique.get(lexique);
+  if (!deja || deja.termes !== termes) {
+    const sansCase = new Set([CASE_TERME]);
+    const liste = (lexique.formulations || []).map((f) => ({
+      f, tous: motsDe(f.texte, new Set()),
+      avecTerme: f.intention === 'expliquer' && termes.length ? motsDe(avecCaseTerme(normaliser(f.texte), termes), sansCase) : new Set<string>(),
+    }));
+    deja = { termes, liste };
+    prepareesParLexique.set(lexique, deja);
+  }
+  return deja.liste;
+}
+const sauf = (mots: Set<string>, retires: Set<string>) =>
+  retires.size && [...mots].some((m) => retires.has(m)) ? new Set([...mots].filter((m) => !retires.has(m))) : mots;
+
 // La formulation validée la plus proche de la demande, si elle l'est assez et sans rivale d'une autre intention
 export function plusProche(normal: string, lexiques: Lexique[], ignores: Set<string>, termes: Terme[] = []) {
   const parIntention = new Map<string, { ref: string; intention: string; texte: string; proximite: number }>();
   // Seulement si la demande nomme elle-même un terme : sans terme, une formulation d'explication privée du sien ne
   // garde que de petits mots, qui ressembleraient à n'importe quoi
+  const dialogue = motsDeDialogue(lexiques);
   const remplacee = termes.length ? avecCaseTerme(normal, termes) : normal;
-  const avecCase = remplacee.includes(CASE_TERME) ? motsDe(remplacee, ignores) : null;
+  // La case elle-même ne compte pas, comme un nom du carnet : le terme est repéré à part (bonus d'explication), et
+  // seule la façon de demander rapproche (« Frais jé ? » ne garde que « jé », un mot seul, qui ne décide pas)
+  const sansCase = new Set([...ignores, CASE_TERME]);
+  const avecCase = remplacee.includes(CASE_TERME) ? motsDe(remplacee, sansCase) : null;
+  // Une demande d'un seul mot (« retrait ») n'a pas de façon de demander à comparer : ce qu'elle veut dire est
+  // l'affaire du vocabulaire validé, pas d'une ressemblance avec « Frais retrait »
+  // Les noms et les montants comptent : « lôm Pierre 3 000 F » dit plus qu'un mot
+  if (motsDe(normal, new Set()).size + (/\d/.test(normal) ? 1 : 0) < 2) return null;
+  const ordinaire = motsDe(normal, ignores);
   for (const lexique of lexiques) {
     const poids = poidsDes(lexique);
     const masse = (mots: Set<string>) => [...mots].reduce((t, m) => t + (poids.get(m) ?? Math.log(2)), 0);
-    for (const f of lexique.formulations || []) {
+    for (const { f, tous, avecTerme } of formulationsPreparees(lexique, termes)) {
       const explication = f.intention === 'expliquer' && avecCase;
-      const demande = explication ? avecCase : motsDe(normal, ignores);
-      const mots = explication ? motsDe(avecCaseTerme(normaliser(f.texte), termes), ignores) : motsDe(f.texte, ignores);
-      const communs = new Set([...mots].filter((m) => demande.has(m)));
+      const demande = explication ? avecCase : ordinaire;
+      const mots = sauf(explication ? avecTerme : tous, ignores);
+      // Un mot seul (« Te'e », « Frais ? », « Non, 20000 ») n'est pas une façon de demander : ce qu'il veut dire
+      // seul est l'affaire du vocabulaire validé, pas d'une ressemblance
+      if ((explication ? mots : tous).size < 2) continue;
+      const communs = new Set([...mots].filter((m) => demande.has(m) && !dialogue.has(m)));
       if (!communs.size) continue;
       const proximite = (2 * masse(communs)) / (masse(mots) + masse(demande));
       if (proximite > (parIntention.get(f.intention)?.proximite ?? 0)) parIntention.set(f.intention, { ...f, proximite });
@@ -244,9 +323,15 @@ function uneLettre(a: string, b: string): boolean {
 }
 // Seul un mot de la demande que le moteur ne connaît pas peut être un mot connu mal écrit : un mot déjà reconnu
 // (« envoyer ») ne compte jamais une seconde fois pour un voisin (« envoyez »)
+const connusParLexique = new WeakMap<Lexique, Set<string>>();
+function connusDe(lexique: Lexique): Set<string> {
+  let connus = connusParLexique.get(lexique);
+  if (!connus) connusParLexique.set(lexique, connus = new Set(Object.values(lexique.intentions).flatMap(Object.keys).map((m) => normaliser(m))));
+  return connus;
+}
 function malEcrits(normal: string, lexiques: Lexique[]): Set<string> {
-  const connus = new Set(lexiques.flatMap((l) => Object.values(l.intentions).flatMap(Object.keys)).map((m) => normaliser(m)));
-  return new Set(normal.split(' ').filter((m) => m.length >= LONGUEUR_TOLEREE && !connus.has(m)));
+  const connus = lexiques.map(connusDe);
+  return new Set(normal.split(' ').filter((m) => m.length >= LONGUEUR_TOLEREE && !connus.some((c) => c.has(m))));
 }
 
 function noter(normal: string, lexiques: Lexique[], bonus: Record<string, number>, ignores: Set<string>, termes: Terme[] = []): Note[] {
@@ -259,7 +344,7 @@ function noter(normal: string, lexiques: Lexique[], bonus: Record<string, number
       const note = notes.get(intention) || { intention, score: 0, mots: [] };
       for (const [mot, poids] of Object.entries(mots)) {
         if (note.mots.some((m) => m === mot || m.startsWith(`${mot} `))) continue;
-        const cherche = normaliser(mot);
+        const cherche = motNormalise(mot);
         const voisin = cherche.length >= LONGUEUR_TOLEREE && !cherche.includes(' ') ? [...inconnus].find((m) => uneLettre(m, cherche)) : undefined;
         if (motif(mot).test(normal)) { note.score += poids; note.mots.push(mot); } else if (voisin && !note.mots.some((m) => m.endsWith(`(${voisin})`))) {
           note.score += poids;
@@ -274,6 +359,15 @@ function noter(normal: string, lexiques: Lexique[], bonus: Record<string, number
     if (note && note.score > 0) note.score += points;
   }
   return [...notes.values()].filter((n) => n.score > 0).sort((a, b) => b.score - a.score);
+}
+
+// Une salutation ou un merci ouvre ou ferme une demande : ce n'est l'intention que si la phrase ne dit presque rien
+// d'autre (« Mbolo a mvo'e »). Sinon le reste n'a pas été compris (« Mbolo, lite ma mam ya dene ») : une question
+const POLITESSE = new Set(['saluer', 'terminer']);
+function politesseSeule(normal: string, notes: Note[], ignores: Set<string>): boolean {
+  // Une formulation reconnue (« proche de D34 « Mbamba tyié » ») compte par ses mots
+  const reconnus = new Set(notes.flatMap((n) => n.mots.flatMap((m) => normaliser(m.match(/« (.*) »$/)?.[1] ?? m).split(' '))));
+  return [...motsDe(normal, ignores)].filter((m) => !reconnus.has(m)).length < 2;
 }
 
 function choisir(notes: Note[], secondaires: Set<string>) {
@@ -302,21 +396,47 @@ export function comprendre(texte: string, { lexiques, carnet = [], termes = [] }
   const toutes = valeurs(normal, masque, reunis, ecartee);
   const trouve = terme(normal, termes);
   const secondaires = new Set(lexiques.flatMap((l) => l.secondaires));
-  const ignores = new Set(carnet.flatMap((c) => [c.nom, ...c.alias]).flatMap((n) => normaliser(n).split(' ')));
+  // Les petits mots d'un surnom (« ma » de « ma sœur », « mon » de « mon frère ») ne sont pas des noms : ignorés, ils
+  // effaceraient de toutes les demandes des mots courants de la langue
+  const surnoms = carnet.flatMap((c) => c.alias).flatMap((a) => normaliser(a).split(' ')).filter((m) => m.length > 3);
+  const ignores = new Set([...carnet.flatMap((c) => normaliser(c.nom).split(' ')), ...surnoms]);
   const notes = noter(normal, lexiques, trouve ? { expliquer: 2 } : {}, ignores, termes);
-  const { note, hesitation } = choisir(notes, secondaires);
+  const choix = choisir(notes, secondaires);
+  // Un mot d'explication du vocabulaire validé (« explique », « c'est quoi ») devant un terme du glossaire : c'est le
+  // terme qu'on demande d'expliquer, même s'il ressemble à une autre demande (« explique-moi les frais »). Une
+  // formulation d'explication des locuteurs, reconnue le terme mis à part, vaut ce mot : le terme y est ce qu'on veut
+  // comprendre, pas ce qu'on demande (« minkuk (be frais), mi ne jé ? » n'est pas une question sur les frais)
+  const explication = trouve ? notes.find((n) => n.intention === 'expliquer') : undefined;
+  const motExplication = explication?.mots.some((m) => !m.startsWith('proche de'));
+  // Un mot de correction du vocabulaire validé devant une valeur d'opération nommée (« change de bénéficiaire »), sans
+  // mot d'explication : c'est cette valeur qu'on veut changer, pas le mot qu'on veut comprendre
+  const champ = lexiques.map((l) => premier(normal, l.champs || {})).find(Boolean) || null;
+  const correction = champ && !motExplication && (explication || choix.note?.intention === 'expliquer') ? notes.find((n) => n.intention === 'corriger' && n.score >= SEUIL && n.mots.some((m) => !m.startsWith('proche de'))) : undefined;
+  const retenue = correction || (explication && explication.score >= SEUIL ? explication : choix.note);
+  const note = retenue && POLITESSE.has(retenue.intention) && !politesseSeule(normal, notes, ignores) ? null : retenue;
+  const hesitation = (explication && explication.score >= SEUIL) || correction ? [] : choix.hesitation;
   const montants = toutes.filter((v) => v.monnaie);
   const mentions = contacts(normal, carnet, ecartee);
   // « 10 000 à Pierre » : une somme et un bénéficiaire, sans verbe, ne peuvent vouloir dire qu'un envoi.
   // Rien ne part pour autant : l'envoi attend toujours la confirmation de l'utilisateur.
   const envoiSansVerbe = !note && !hesitation.length && montants.some((v) => !v.rejete)
     && (mentions.some((m) => !m.rejete) || tel.some((t) => !t.rejete));
+  const langue = lexiques.map((l) => premier(normal, l.langues)).find(Boolean) || null;
+  // Le nom d'une langue du vocabulaire validé (« fulasi », « french »), sans autre demande ni valeur : c'est
+  // cette langue qu'on demande, quelle que soit la façon de le dire autour
+  const langueSeule = !note && !hesitation.length && !envoiSansVerbe && !!langue && !montants.length && !tel.length;
+  // Un terme du glossaire, seul (« Plafond ? »), sans autre mot ni valeur : on demande ce qu'il veut dire. Un terme qui
+  // est aussi un mot de demande (« frais », « solde ») garde le sens que le vocabulaire validé lui donne
+  const termeSeul = !note && !hesitation.length && !!trouve && !toutes.length && !tel.length && !langueSeule
+    && motsDe(trouve.terme.split('/').reduce((t, f) => (f.trim() ? t.replace(motif(f.trim()), ' ') : t), normal), ignores).size === 0;
   return {
     texte, normal,
-    intention: envoiSansVerbe ? 'transfert' : hesitation.length ? null : note ? note.intention : null,
-    score: note ? note.score : envoiSansVerbe ? SEUIL : 0,
+    intention: envoiSansVerbe ? 'transfert' : langueSeule ? 'langue' : termeSeul ? 'expliquer' : hesitation.length ? null : note ? note.intention : null,
+    score: note ? note.score : envoiSansVerbe || langueSeule || termeSeul ? SEUIL : 0,
     hesitation,
-    raison: note ? `mots reconnus : ${note.mots.join(', ')}` : envoiSansVerbe ? 'une somme et un bénéficiaire, sans autre demande' : 'aucun mot connu',
+    termeSeul,
+    raison: note ? `mots reconnus : ${note.mots.join(', ')}` : envoiSansVerbe ? 'une somme et un bénéficiaire, sans autre demande'
+      : langueSeule ? `nom de langue : ${langue}` : termeSeul ? `terme seul : ${trouve!.terme}` : 'aucun mot connu',
     montants,
     nombres: toutes.filter((v) => !v.monnaie),
     telephones: tel,
@@ -325,7 +445,8 @@ export function comprendre(texte: string, { lexiques, carnet = [], termes = [] }
     typeFacture: lexiques.map((l) => premier(normal, l.factures)).find(Boolean) || null,
     terme: trouve,
     periode: lexiques.map((l) => premier(normal, l.periodes)).find(Boolean) || null,
-    langue: lexiques.map((l) => premier(normal, l.langues)).find(Boolean) || null,
+    langue,
+    champ,
     negation: negation(normal, lexiques),
     touche: /^\d{1,2}$/.test(normal) ? normal : null,
   };

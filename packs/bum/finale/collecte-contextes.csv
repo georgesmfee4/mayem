@@ -1,0 +1,1501 @@
+scenario,numero,contexte,intention
+BALANCE_INQUIRY,1,Vous voulez savoir combien il vous reste en fin de mois.,solde
+BALANCE_INQUIRY,2,"Vous vérifiez si votre voisine vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,3,Vous craignez que votre compte soit vide en fin de mois.,solde
+BALANCE_INQUIRY,4,On vous a dit que votre salaire est arrivé : vous regardez votre solde en fin de mois.,solde
+BALANCE_INQUIRY,5,Vous n'avez pas bien entendu votre solde et vous le redemandez.,solde
+BALANCE_INQUIRY,6,"Vous voulez le solde exact, au franc près, avant de payer l'école des enfants.",solde
+BALANCE_INQUIRY,7,"Vous voulez savoir si vous avez de quoi payer 15 000 F au marché, sans rien envoyer.",solde
+BALANCE_INQUIRY,8,"Vous demandez simplement ce qui reste sur votre compte, pendant que vous êtes au marché.",solde
+BALANCE_INQUIRY,9,"Vous voulez savoir s'il reste assez d'argent pour un deuil, avant de voyager.",solde
+BALANCE_INQUIRY,10,"Vous demandez votre solde parce que une collègue, Marie vous a dit avoir envoyé quelque chose.",solde
+BALANCE_INQUIRY,11,Vous voulez savoir combien il vous reste pendant que vous êtes au marché.,solde
+BALANCE_INQUIRY,12,"Vous vérifiez si votre cousine à Douala vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,13,Vous craignez que votre compte soit vide pendant que vous êtes au marché.,solde
+BALANCE_INQUIRY,14,On vous a dit que votre salaire est arrivé : vous regardez votre solde avant d'acheter un sac de riz.,solde
+BALANCE_INQUIRY,15,"Vous voulez le solde exact, au franc près, pendant que vous êtes au marché.",solde
+BALANCE_INQUIRY,16,"Vous voulez savoir si vous avez de quoi payer 50 000 F au marché, sans rien envoyer.",solde
+BALANCE_INQUIRY,17,"Vous demandez simplement ce qui reste sur votre compte, le matin avant le travail.",solde
+BALANCE_INQUIRY,18,"Vous voulez savoir s'il reste assez d'argent pour les médicaments, en fin de mois.",solde
+BALANCE_INQUIRY,19,Vous demandez votre solde parce que votre cousine à Douala vous a dit avoir envoyé quelque chose.,solde
+BALANCE_INQUIRY,20,Vous voulez savoir combien il vous reste avant une fête de famille.,solde
+BALANCE_INQUIRY,21,"Vous vérifiez si votre maman vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,22,Vous craignez que votre compte soit vide avant d'aller au marché.,solde
+BALANCE_INQUIRY,23,On vous a dit que votre salaire est arrivé : vous regardez votre solde avant d'aller au marché.,solde
+BALANCE_INQUIRY,24,"Vous voulez le solde exact, au franc près, le matin avant le travail.",solde
+BALANCE_INQUIRY,25,"Vous voulez savoir si vous avez de quoi payer 3 000 F au marché, sans rien envoyer.",solde
+BALANCE_INQUIRY,26,"Vous demandez simplement ce qui reste sur votre compte, avant de payer l'école des enfants.",solde
+BALANCE_INQUIRY,27,"Vous voulez savoir s'il reste assez d'argent pour un mariage, en fin de mois.",solde
+BALANCE_INQUIRY,28,Vous demandez votre solde parce que votre fils à l'internat vous a dit avoir envoyé quelque chose.,solde
+BALANCE_INQUIRY,29,Vous voulez savoir combien il vous reste après avoir reçu votre salaire.,solde
+BALANCE_INQUIRY,30,"Vous vérifiez si le propriétaire de la maison vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,31,Vous craignez que votre compte soit vide avant d'acheter un sac de riz.,solde
+BALANCE_INQUIRY,32,On vous a dit que votre salaire est arrivé : vous regardez votre solde avant de payer l'école des enfants.,solde
+BALANCE_INQUIRY,33,"Vous voulez le solde exact, au franc près, en fin de mois.",solde
+BALANCE_INQUIRY,34,"Vous voulez savoir si vous avez de quoi payer 7 500 F au marché, sans rien envoyer.",solde
+BALANCE_INQUIRY,35,"Vous demandez simplement ce qui reste sur votre compte, avant de voyager.",solde
+BALANCE_INQUIRY,36,"Vous voulez savoir s'il reste assez d'argent pour la ration du mois, avant d'aller au marché.",solde
+BALANCE_INQUIRY,37,Vous demandez votre solde parce que votre maman vous a dit avoir envoyé quelque chose.,solde
+BALANCE_INQUIRY,38,Vous voulez savoir combien il vous reste avant de voyager.,solde
+BALANCE_INQUIRY,39,"Vous vérifiez si une collègue, Marie vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,40,Vous craignez que votre compte soit vide après avoir reçu votre salaire.,solde
+BALANCE_INQUIRY,41,On vous a dit que votre salaire est arrivé : vous regardez votre solde avant une fête de famille.,solde
+BALANCE_INQUIRY,42,"Vous voulez le solde exact, au franc près, avant une fête de famille.",solde
+BALANCE_INQUIRY,43,"Vous voulez savoir si vous avez de quoi payer 10 000 F au marché, sans rien envoyer.",solde
+BALANCE_INQUIRY,44,"Vous demandez simplement ce qui reste sur votre compte, avant d'aller au marché.",solde
+BALANCE_INQUIRY,45,"Vous voulez savoir s'il reste assez d'argent pour une tontine, pendant que vous êtes au marché.",solde
+BALANCE_INQUIRY,46,Vous demandez votre solde parce que votre grand-mère vous a dit avoir envoyé quelque chose.,solde
+BALANCE_INQUIRY,47,Vous voulez savoir combien il vous reste au retour des champs.,solde
+BALANCE_INQUIRY,48,"Vous vérifiez si votre oncle à Ebolowa vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,49,Vous craignez que votre compte soit vide le matin avant le travail.,solde
+BALANCE_INQUIRY,50,On vous a dit que votre salaire est arrivé : vous regardez votre solde au retour des champs.,solde
+BALANCE_INQUIRY,51,"Vous voulez le solde exact, au franc près, avant d'aller au marché.",solde
+BALANCE_INQUIRY,52,"Vous voulez savoir si vous avez de quoi payer 100 000 F au marché, sans rien envoyer.",solde
+BALANCE_INQUIRY,53,"Vous demandez simplement ce qui reste sur votre compte, après avoir reçu votre salaire.",solde
+BALANCE_INQUIRY,54,"Vous voulez savoir s'il reste assez d'argent pour un mariage, au retour des champs.",solde
+BALANCE_INQUIRY,55,"Vous demandez votre solde parce que un ami, Paul vous a dit avoir envoyé quelque chose.",solde
+BALANCE_INQUIRY,56,Vous voulez savoir combien il vous reste avant d'aller au marché.,solde
+BALANCE_INQUIRY,57,"Vous vérifiez si votre fils à l'internat vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,58,Vous craignez que votre compte soit vide avant une fête de famille.,solde
+BALANCE_INQUIRY,59,On vous a dit que votre salaire est arrivé : vous regardez votre solde pendant que vous êtes au marché.,solde
+BALANCE_INQUIRY,60,"Vous voulez le solde exact, au franc près, avant d'acheter un sac de riz.",solde
+BALANCE_INQUIRY,61,"Vous voulez savoir si vous avez de quoi payer 2 500 F au marché, sans rien envoyer.",solde
+BALANCE_INQUIRY,62,"Vous demandez simplement ce qui reste sur votre compte, avant d'acheter un sac de riz.",solde
+BALANCE_INQUIRY,63,"Vous voulez savoir s'il reste assez d'argent pour une tontine, avant une fête de famille.",solde
+BALANCE_INQUIRY,64,Vous demandez votre solde parce que votre oncle à Ebolowa vous a dit avoir envoyé quelque chose.,solde
+BALANCE_INQUIRY,65,Vous voulez savoir combien il vous reste avant de payer l'école des enfants.,solde
+BALANCE_INQUIRY,66,"Vous vérifiez si votre tante au village vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,67,Vous craignez que votre compte soit vide avant de payer l'école des enfants.,solde
+BALANCE_INQUIRY,68,On vous a dit que votre salaire est arrivé : vous regardez votre solde le matin avant le travail.,solde
+BALANCE_INQUIRY,69,"Vous voulez le solde exact, au franc près, au retour des champs.",solde
+BALANCE_INQUIRY,70,"Vous voulez savoir si vous avez de quoi payer 5 000 F au marché, sans rien envoyer.",solde
+BALANCE_INQUIRY,71,"Vous demandez simplement ce qui reste sur votre compte, en fin de mois.",solde
+BALANCE_INQUIRY,72,"Vous voulez savoir s'il reste assez d'argent pour l'hôpital, avant de payer l'école des enfants.",solde
+BALANCE_INQUIRY,73,Vous demandez votre solde parce que votre voisine vous a dit avoir envoyé quelque chose.,solde
+BALANCE_INQUIRY,74,Vous voulez savoir combien il vous reste le matin avant le travail.,solde
+BALANCE_INQUIRY,75,"Vous vérifiez si le mécanicien vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,76,Vous craignez que votre compte soit vide avant de voyager.,solde
+BALANCE_INQUIRY,77,On vous a dit que votre salaire est arrivé : vous regardez votre solde avant de voyager.,solde
+BALANCE_INQUIRY,78,"Vous voulez le solde exact, au franc près, avant de voyager.",solde
+BALANCE_INQUIRY,79,"Vous voulez savoir si vous avez de quoi payer 20 000 F au marché, sans rien envoyer.",solde
+BALANCE_INQUIRY,80,"Vous demandez simplement ce qui reste sur votre compte, avant une fête de famille.",solde
+BALANCE_INQUIRY,81,"Vous voulez savoir s'il reste assez d'argent pour l'hôpital, pendant que vous êtes au marché.",solde
+BALANCE_INQUIRY,82,Vous demandez votre solde parce que le mécanicien vous a dit avoir envoyé quelque chose.,solde
+BALANCE_INQUIRY,83,Vous voulez savoir combien il vous reste avant d'acheter un sac de riz.,solde
+BALANCE_INQUIRY,84,"Vous vérifiez si un ami, Paul vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,85,Vous craignez que votre compte soit vide au retour des champs.,solde
+BALANCE_INQUIRY,86,On vous a dit que votre salaire est arrivé : vous regardez votre solde après avoir reçu votre salaire.,solde
+BALANCE_INQUIRY,87,"Vous voulez le solde exact, au franc près, après avoir reçu votre salaire.",solde
+BALANCE_INQUIRY,88,"Vous voulez savoir si vous avez de quoi payer 25 000 F au marché, sans rien envoyer.",solde
+BALANCE_INQUIRY,89,"Vous demandez simplement ce qui reste sur votre compte, au retour des champs.",solde
+BALANCE_INQUIRY,90,"Vous voulez savoir s'il reste assez d'argent pour un mariage, après avoir reçu votre salaire.",solde
+BALANCE_INQUIRY,91,Vous demandez votre solde parce que votre petit frère vous a dit avoir envoyé quelque chose.,solde
+BALANCE_INQUIRY,92,"Vous vérifiez si votre petit frère vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,93,"Vous voulez savoir s'il reste assez d'argent pour le loyer, pendant que vous êtes au marché.",solde
+BALANCE_INQUIRY,94,Vous demandez votre solde parce que votre tante au village vous a dit avoir envoyé quelque chose.,solde
+BALANCE_INQUIRY,95,"Vous vérifiez si votre grand-mère vous a déjà envoyé l'argent promis, en regardant votre solde.",solde
+BALANCE_INQUIRY,96,"Vous voulez savoir s'il reste assez d'argent pour un mariage, pendant que vous êtes au marché.",solde
+BALANCE_INQUIRY,97,Vous demandez votre solde parce que le propriétaire de la maison vous a dit avoir envoyé quelque chose.,solde
+BALANCE_INQUIRY,98,"Vous voulez savoir s'il reste assez d'argent pour un mariage, avant de payer l'école des enfants.",solde
+BALANCE_INQUIRY,99,"Vous voulez savoir s'il reste assez d'argent pour l'hôpital, avant de voyager.",solde
+BALANCE_INQUIRY,100,"Vous voulez savoir s'il reste assez d'argent pour un deuil, avant d'aller au marché.",solde
+TRANSFER,1,"Vous envoyez 7 500 F à une collègue, Marie pour les médicaments.",transfert
+TRANSFER,2,"Vous donnez le montant (7 500 F) et le numéro du mécanicien, sans dire son nom.",transfert
+TRANSFER,3,"Vous demandez d'envoyer 100 000 F à un ami, Paul tout de suite, c'est urgent pour l'hôpital.",transfert
+TRANSFER,4,"Vous commencez par la raison (pour la ration du mois), puis vous dites d'envoyer 50 000 F au mécanicien.",transfert
+TRANSFER,5,"Vous voulez faire un transfert vers votre petit frère, en disant la somme en lettres (25 000 F).",transfert
+TRANSFER,6,Vous rappelez que vous aviez promis 5 000 F au mécanicien et vous demandez de les envoyer.,transfert
+TRANSFER,7,"Vous demandez d'envoyer 100 000 F à votre oncle à Ebolowa, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,8,"Vous demandez d'envoyer 7 500 F à votre voisine pour le transport, en hésitant sur le montant.",transfert
+TRANSFER,9,Vous envoyez 100 000 F à votre fils à l'internat pour l'école.,transfert
+TRANSFER,10,"Vous donnez le montant (3 000 F) et le numéro de votre grand-mère, sans dire son nom.",transfert
+TRANSFER,11,"Vous demandez d'envoyer 15 000 F à votre tante au village tout de suite, c'est urgent pour le loyer.",transfert
+TRANSFER,12,"Vous commencez par la raison (pour l'hôpital), puis vous dites d'envoyer 100 000 F au mécanicien.",transfert
+TRANSFER,13,"Vous voulez faire un transfert vers un ami, Paul, en disant la somme en lettres (2 500 F).",transfert
+TRANSFER,14,Vous rappelez que vous aviez promis 2 500 F au mécanicien et vous demandez de les envoyer.,transfert
+TRANSFER,15,"Vous demandez d'envoyer 10 000 F à un ami, Paul, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,16,"Vous demandez d'envoyer 2 500 F à votre fils à l'internat pour un mariage, en hésitant sur le montant.",transfert
+TRANSFER,17,Vous envoyez 3 000 F à votre cousine à Douala pour les médicaments.,transfert
+TRANSFER,18,"Vous donnez le montant (5 000 F) et le numéro de un ami, Paul, sans dire son nom.",transfert
+TRANSFER,19,"Vous demandez d'envoyer 15 000 F à votre grand-mère tout de suite, c'est urgent pour un mariage.",transfert
+TRANSFER,20,"Vous commencez par la raison (pour un mariage), puis vous dites d'envoyer 5 000 F à votre voisine.",transfert
+TRANSFER,21,"Vous voulez faire un transfert vers le propriétaire de la maison, en disant la somme en lettres (5 000 F).",transfert
+TRANSFER,22,"Vous rappelez que vous aviez promis 100 000 F à une collègue, Marie et vous demandez de les envoyer.",transfert
+TRANSFER,23,"Vous demandez d'envoyer 2 500 F à votre maman, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,24,"Vous demandez d'envoyer 2 500 F à votre voisine pour l'hôpital, en hésitant sur le montant.",transfert
+TRANSFER,25,Vous envoyez 100 000 F à votre grand-mère pour le loyer.,transfert
+TRANSFER,26,"Vous donnez le montant (2 500 F) et le numéro de une collègue, Marie, sans dire son nom.",transfert
+TRANSFER,27,"Vous demandez d'envoyer 5 000 F au mécanicien tout de suite, c'est urgent pour la ration du mois.",transfert
+TRANSFER,28,"Vous commencez par la raison (pour une tontine), puis vous dites d'envoyer 3 000 F à votre maman.",transfert
+TRANSFER,29,"Vous voulez faire un transfert vers votre cousine à Douala, en disant la somme en lettres (2 500 F).",transfert
+TRANSFER,30,Vous rappelez que vous aviez promis 20 000 F à votre voisine et vous demandez de les envoyer.,transfert
+TRANSFER,31,"Vous demandez d'envoyer 100 000 F à votre cousine à Douala, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,32,"Vous demandez d'envoyer 7 500 F à votre maman pour réparer la moto, en hésitant sur le montant.",transfert
+TRANSFER,33,Vous envoyez 50 000 F à votre oncle à Ebolowa pour un mariage.,transfert
+TRANSFER,34,"Vous donnez le montant (20 000 F) et le numéro de votre oncle à Ebolowa, sans dire son nom.",transfert
+TRANSFER,35,"Vous demandez d'envoyer 25 000 F à votre voisine tout de suite, c'est urgent pour l'école.",transfert
+TRANSFER,36,"Vous commencez par la raison (pour un mariage), puis vous dites d'envoyer 3 000 F à un ami, Paul.",transfert
+TRANSFER,37,"Vous voulez faire un transfert vers votre cousine à Douala, en disant la somme en lettres (5 000 F).",transfert
+TRANSFER,38,"Vous rappelez que vous aviez promis 50 000 F à un ami, Paul et vous demandez de les envoyer.",transfert
+TRANSFER,39,"Vous demandez d'envoyer 3 000 F à votre cousine à Douala, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,40,"Vous demandez d'envoyer 10 000 F à votre fils à l'internat pour réparer la moto, en hésitant sur le montant.",transfert
+TRANSFER,41,"Vous envoyez 10 000 F à un ami, Paul pour le loyer.",transfert
+TRANSFER,42,"Vous donnez le montant (10 000 F) et le numéro de votre tante au village, sans dire son nom.",transfert
+TRANSFER,43,"Vous demandez d'envoyer 50 000 F à votre cousine à Douala tout de suite, c'est urgent pour une tontine.",transfert
+TRANSFER,44,"Vous commencez par la raison (pour un deuil), puis vous dites d'envoyer 15 000 F à votre maman.",transfert
+TRANSFER,45,"Vous voulez faire un transfert vers votre grand-mère, en disant la somme en lettres (15 000 F).",transfert
+TRANSFER,46,Vous rappelez que vous aviez promis 50 000 F à votre voisine et vous demandez de les envoyer.,transfert
+TRANSFER,47,"Vous demandez d'envoyer 3 000 F à un ami, Paul, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,48,"Vous demandez d'envoyer 100 000 F à votre oncle à Ebolowa pour l'école, en hésitant sur le montant.",transfert
+TRANSFER,49,Vous envoyez 7 500 F au propriétaire de la maison pour l'école.,transfert
+TRANSFER,50,"Vous donnez le montant (50 000 F) et le numéro de votre cousine à Douala, sans dire son nom.",transfert
+TRANSFER,51,"Vous demandez d'envoyer 5 000 F à votre oncle à Ebolowa tout de suite, c'est urgent pour la ration du mois.",transfert
+TRANSFER,52,"Vous commencez par la raison (pour les médicaments), puis vous dites d'envoyer 50 000 F à votre oncle à Ebolowa.",transfert
+TRANSFER,53,"Vous voulez faire un transfert vers votre oncle à Ebolowa, en disant la somme en lettres (10 000 F).",transfert
+TRANSFER,54,Vous rappelez que vous aviez promis 5 000 F à votre grand-mère et vous demandez de les envoyer.,transfert
+TRANSFER,55,"Vous demandez d'envoyer 10 000 F au propriétaire de la maison, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,56,"Vous demandez d'envoyer 7 500 F au propriétaire de la maison pour la ration du mois, en hésitant sur le montant.",transfert
+TRANSFER,57,Vous envoyez 15 000 F à votre maman pour un deuil.,transfert
+TRANSFER,58,"Vous donnez le montant (15 000 F) et le numéro de votre tante au village, sans dire son nom.",transfert
+TRANSFER,59,"Vous demandez d'envoyer 5 000 F à une collègue, Marie tout de suite, c'est urgent pour l'école.",transfert
+TRANSFER,60,"Vous commencez par la raison (pour l'école), puis vous dites d'envoyer 10 000 F au mécanicien.",transfert
+TRANSFER,61,"Vous voulez faire un transfert vers le mécanicien, en disant la somme en lettres (3 000 F).",transfert
+TRANSFER,62,Vous rappelez que vous aviez promis 7 500 F à votre petit frère et vous demandez de les envoyer.,transfert
+TRANSFER,63,"Vous demandez d'envoyer 100 000 F à votre voisine, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,64,"Vous demandez d'envoyer 2 500 F à votre grand-mère pour un mariage, en hésitant sur le montant.",transfert
+TRANSFER,65,"Vous envoyez 5 000 F à un ami, Paul pour le loyer.",transfert
+TRANSFER,66,"Vous donnez le montant (2 500 F) et le numéro de votre tante au village, sans dire son nom.",transfert
+TRANSFER,67,"Vous demandez d'envoyer 20 000 F à votre tante au village tout de suite, c'est urgent pour le transport.",transfert
+TRANSFER,68,"Vous commencez par la raison (pour l'école), puis vous dites d'envoyer 5 000 F à votre tante au village.",transfert
+TRANSFER,69,"Vous voulez faire un transfert vers votre oncle à Ebolowa, en disant la somme en lettres (100 000 F).",transfert
+TRANSFER,70,"Vous rappelez que vous aviez promis 15 000 F à un ami, Paul et vous demandez de les envoyer.",transfert
+TRANSFER,71,"Vous demandez d'envoyer 2 500 F au mécanicien, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,72,"Vous demandez d'envoyer 7 500 F à votre grand-mère pour l'hôpital, en hésitant sur le montant.",transfert
+TRANSFER,73,Vous envoyez 100 000 F au mécanicien pour la ration du mois.,transfert
+TRANSFER,74,"Vous donnez le montant (20 000 F) et le numéro de une collègue, Marie, sans dire son nom.",transfert
+TRANSFER,75,"Vous demandez d'envoyer 2 500 F à votre petit frère tout de suite, c'est urgent pour la ration du mois.",transfert
+TRANSFER,76,"Vous commencez par la raison (pour la ration du mois), puis vous dites d'envoyer 25 000 F à une collègue, Marie.",transfert
+TRANSFER,77,"Vous voulez faire un transfert vers le mécanicien, en disant la somme en lettres (100 000 F).",transfert
+TRANSFER,78,Vous rappelez que vous aviez promis 2 500 F à votre cousine à Douala et vous demandez de les envoyer.,transfert
+TRANSFER,79,"Vous demandez d'envoyer 2 500 F au propriétaire de la maison, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,80,"Vous demandez d'envoyer 100 000 F à votre grand-mère pour les médicaments, en hésitant sur le montant.",transfert
+TRANSFER,81,Vous envoyez 20 000 F au mécanicien pour l'école.,transfert
+TRANSFER,82,"Vous donnez le montant (2 500 F) et le numéro de votre maman, sans dire son nom.",transfert
+TRANSFER,83,"Vous demandez d'envoyer 100 000 F à votre cousine à Douala tout de suite, c'est urgent pour le transport.",transfert
+TRANSFER,84,"Vous commencez par la raison (pour un mariage), puis vous dites d'envoyer 5 000 F à votre fils à l'internat.",transfert
+TRANSFER,85,"Vous voulez faire un transfert vers votre cousine à Douala, en disant la somme en lettres (15 000 F).",transfert
+TRANSFER,86,Vous rappelez que vous aviez promis 5 000 F au propriétaire de la maison et vous demandez de les envoyer.,transfert
+TRANSFER,87,"Vous demandez d'envoyer 20 000 F au propriétaire de la maison, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,88,"Vous demandez d'envoyer 5 000 F à votre fils à l'internat pour l'école, en hésitant sur le montant.",transfert
+TRANSFER,89,Vous envoyez 100 000 F à votre tante au village pour l'hôpital.,transfert
+TRANSFER,90,"Vous donnez le montant (20 000 F) et le numéro du mécanicien, sans dire son nom.",transfert
+TRANSFER,91,"Vous demandez d'envoyer 100 000 F à votre maman tout de suite, c'est urgent pour une tontine.",transfert
+TRANSFER,92,"Vous commencez par la raison (pour le loyer), puis vous dites d'envoyer 5 000 F à votre tante au village.",transfert
+TRANSFER,93,"Vous voulez faire un transfert vers un ami, Paul, en disant la somme en lettres (20 000 F).",transfert
+TRANSFER,94,Vous rappelez que vous aviez promis 7 500 F à votre voisine et vous demandez de les envoyer.,transfert
+TRANSFER,95,"Vous demandez d'envoyer 100 000 F à votre grand-mère, en désignant la personne par son lien de parenté.",transfert
+TRANSFER,96,"Vous demandez d'envoyer 10 000 F au mécanicien pour le transport, en hésitant sur le montant.",transfert
+TRANSFER,97,"Vous envoyez 50 000 F à une collègue, Marie pour le transport.",transfert
+TRANSFER,98,"Vous donnez le montant (25 000 F) et le numéro de votre petit frère, sans dire son nom.",transfert
+TRANSFER,99,"Vous demandez d'envoyer 50 000 F au propriétaire de la maison tout de suite, c'est urgent pour les médicaments.",transfert
+TRANSFER,100,"Vous commencez par la raison (pour un mariage), puis vous dites d'envoyer 25 000 F à votre grand-mère.",transfert
+FEE_INQUIRY,1,Vous demandez combien coûte l'envoi de 7 500 F avant du faire.,frais
+FEE_INQUIRY,2,Vous voulez savoir combien la banque prend si vous envoyez 10 000 F au mécanicien.,frais
+FEE_INQUIRY,3,Vous trouvez que les frais sont chers et vous demandez le montant exact pour 10 000 F.,frais
+FEE_INQUIRY,4,Vous voulez savoir combien sortira de votre compte au total pour envoyer 5 000 F.,frais
+FEE_INQUIRY,5,Vous comparez : vous demandez les frais pour 2 500 F.,frais
+FEE_INQUIRY,6,Vous demandez si l'envoi de 50 000 F est gratuit ou payant.,frais
+FEE_INQUIRY,7,"Vous voulez connaître la commission sur 7 500 F, avant une fête de famille.",frais
+FEE_INQUIRY,8,Vous demandez combien coûte l'envoi de 10 000 F avant du faire.,frais
+FEE_INQUIRY,9,Vous voulez savoir combien la banque prend si vous envoyez 5 000 F à votre fils à l'internat.,frais
+FEE_INQUIRY,10,Vous trouvez que les frais sont chers et vous demandez le montant exact pour 15 000 F.,frais
+FEE_INQUIRY,11,Vous voulez savoir combien sortira de votre compte au total pour envoyer 10 000 F.,frais
+FEE_INQUIRY,12,Vous comparez : vous demandez les frais pour 20 000 F.,frais
+FEE_INQUIRY,13,Vous demandez si l'envoi de 3 000 F est gratuit ou payant.,frais
+FEE_INQUIRY,14,"Vous voulez connaître la commission sur 100 000 F, avant d'acheter un sac de riz.",frais
+FEE_INQUIRY,15,Vous demandez combien coûte l'envoi de 25 000 F avant du faire.,frais
+FEE_INQUIRY,16,Vous voulez savoir combien la banque prend si vous envoyez 15 000 F à votre voisine.,frais
+FEE_INQUIRY,17,Vous trouvez que les frais sont chers et vous demandez le montant exact pour 50 000 F.,frais
+FEE_INQUIRY,18,Vous voulez savoir combien sortira de votre compte au total pour envoyer 2 500 F.,frais
+FEE_INQUIRY,19,Vous comparez : vous demandez les frais pour 7 500 F.,frais
+FEE_INQUIRY,20,Vous demandez si l'envoi de 100 000 F est gratuit ou payant.,frais
+FEE_INQUIRY,21,"Vous voulez connaître la commission sur 3 000 F, pendant que vous êtes au marché.",frais
+FEE_INQUIRY,22,Vous demandez combien coûte l'envoi de 50 000 F avant du faire.,frais
+FEE_INQUIRY,23,Vous voulez savoir combien la banque prend si vous envoyez 50 000 F à votre tante au village.,frais
+FEE_INQUIRY,24,Vous trouvez que les frais sont chers et vous demandez le montant exact pour 25 000 F.,frais
+FEE_INQUIRY,25,Vous voulez savoir combien sortira de votre compte au total pour envoyer 50 000 F.,frais
+FEE_INQUIRY,26,Vous comparez : vous demandez les frais pour 15 000 F.,frais
+FEE_INQUIRY,27,Vous demandez si l'envoi de 2 500 F est gratuit ou payant.,frais
+FEE_INQUIRY,28,"Vous voulez connaître la commission sur 15 000 F, au retour des champs.",frais
+FEE_INQUIRY,29,Vous demandez combien coûte l'envoi de 100 000 F avant du faire.,frais
+FEE_INQUIRY,30,Vous voulez savoir combien la banque prend si vous envoyez 3 000 F à votre petit frère.,frais
+FEE_INQUIRY,31,Vous trouvez que les frais sont chers et vous demandez le montant exact pour 3 000 F.,frais
+FEE_INQUIRY,32,Vous voulez savoir combien sortira de votre compte au total pour envoyer 15 000 F.,frais
+FEE_INQUIRY,33,Vous comparez : vous demandez les frais pour 3 000 F.,frais
+FEE_INQUIRY,34,Vous demandez si l'envoi de 5 000 F est gratuit ou payant.,frais
+FEE_INQUIRY,35,"Vous voulez connaître la commission sur 3 000 F, au retour des champs.",frais
+FEE_INQUIRY,36,Vous demandez combien coûte l'envoi de 5 000 F avant du faire.,frais
+FEE_INQUIRY,37,Vous voulez savoir combien la banque prend si vous envoyez 50 000 F à votre voisine.,frais
+FEE_INQUIRY,38,Vous trouvez que les frais sont chers et vous demandez le montant exact pour 2 500 F.,frais
+FEE_INQUIRY,39,Vous voulez savoir combien sortira de votre compte au total pour envoyer 20 000 F.,frais
+FEE_INQUIRY,40,Vous comparez : vous demandez les frais pour 5 000 F.,frais
+FEE_INQUIRY,41,Vous demandez si l'envoi de 20 000 F est gratuit ou payant.,frais
+FEE_INQUIRY,42,"Vous voulez connaître la commission sur 10 000 F, avant une fête de famille.",frais
+FEE_INQUIRY,43,Vous demandez combien coûte l'envoi de 3 000 F avant du faire.,frais
+FEE_INQUIRY,44,"Vous voulez savoir combien la banque prend si vous envoyez 15 000 F à une collègue, Marie.",frais
+FEE_INQUIRY,45,Vous trouvez que les frais sont chers et vous demandez le montant exact pour 100 000 F.,frais
+FEE_INQUIRY,46,Vous voulez savoir combien sortira de votre compte au total pour envoyer 7 500 F.,frais
+FEE_INQUIRY,47,Vous comparez : vous demandez les frais pour 10 000 F.,frais
+FEE_INQUIRY,48,Vous demandez si l'envoi de 25 000 F est gratuit ou payant.,frais
+FEE_INQUIRY,49,"Vous voulez connaître la commission sur 7 500 F, avant de payer l'école des enfants.",frais
+FEE_INQUIRY,50,Vous demandez combien coûte l'envoi de 15 000 F avant du faire.,frais
+FEE_INQUIRY,51,"Vous voulez savoir combien la banque prend si vous envoyez 100 000 F à un ami, Paul.",frais
+FEE_INQUIRY,52,Vous trouvez que les frais sont chers et vous demandez le montant exact pour 20 000 F.,frais
+FEE_INQUIRY,53,Vous voulez savoir combien sortira de votre compte au total pour envoyer 100 000 F.,frais
+FEE_INQUIRY,54,Vous comparez : vous demandez les frais pour 100 000 F.,frais
+FEE_INQUIRY,55,Vous demandez si l'envoi de 7 500 F est gratuit ou payant.,frais
+FEE_INQUIRY,56,"Vous voulez connaître la commission sur 5 000 F, avant d'aller au marché.",frais
+FEE_INQUIRY,57,Vous demandez combien coûte l'envoi de 2 500 F avant du faire.,frais
+FEE_INQUIRY,58,"Vous voulez savoir combien la banque prend si vous envoyez 15 000 F à un ami, Paul.",frais
+FEE_INQUIRY,59,Vous trouvez que les frais sont chers et vous demandez le montant exact pour 5 000 F.,frais
+FEE_INQUIRY,60,Vous voulez savoir combien sortira de votre compte au total pour envoyer 25 000 F.,frais
+FEE_INQUIRY,61,Vous comparez : vous demandez les frais pour 25 000 F.,frais
+FEE_INQUIRY,62,Vous demandez si l'envoi de 10 000 F est gratuit ou payant.,frais
+FEE_INQUIRY,63,"Vous voulez connaître la commission sur 25 000 F, après avoir reçu votre salaire.",frais
+FEE_INQUIRY,64,Vous demandez combien coûte l'envoi de 20 000 F avant du faire.,frais
+FEE_INQUIRY,65,Vous voulez savoir combien la banque prend si vous envoyez 20 000 F à votre cousine à Douala.,frais
+FEE_INQUIRY,66,Vous trouvez que les frais sont chers et vous demandez le montant exact pour 7 500 F.,frais
+FEE_INQUIRY,67,Vous voulez savoir combien sortira de votre compte au total pour envoyer 3 000 F.,frais
+FEE_INQUIRY,68,Vous comparez : vous demandez les frais pour 50 000 F.,frais
+FEE_INQUIRY,69,Vous demandez si l'envoi de 15 000 F est gratuit ou payant.,frais
+FEE_INQUIRY,70,"Vous voulez connaître la commission sur 100 000 F, avant de payer l'école des enfants.",frais
+FEE_INQUIRY,71,Vous voulez savoir combien la banque prend si vous envoyez 2 500 F au propriétaire de la maison.,frais
+FEE_INQUIRY,72,"Vous voulez connaître la commission sur 20 000 F, avant d'acheter un sac de riz.",frais
+FEE_INQUIRY,73,"Vous voulez savoir combien la banque prend si vous envoyez 50 000 F à un ami, Paul.",frais
+FEE_INQUIRY,74,"Vous voulez connaître la commission sur 100 000 F, au retour des champs.",frais
+FEE_INQUIRY,75,Vous voulez savoir combien la banque prend si vous envoyez 7 500 F à votre grand-mère.,frais
+FEE_INQUIRY,76,"Vous voulez connaître la commission sur 25 000 F, avant de payer l'école des enfants.",frais
+FEE_INQUIRY,77,Vous voulez savoir combien la banque prend si vous envoyez 5 000 F au mécanicien.,frais
+FEE_INQUIRY,78,"Vous voulez connaître la commission sur 5 000 F, avant de voyager.",frais
+FEE_INQUIRY,79,Vous voulez savoir combien la banque prend si vous envoyez 7 500 F à votre oncle à Ebolowa.,frais
+FEE_INQUIRY,80,"Vous voulez connaître la commission sur 2 500 F, le matin avant le travail.",frais
+FEE_INQUIRY,81,Vous voulez savoir combien la banque prend si vous envoyez 50 000 F à votre maman.,frais
+FEE_INQUIRY,82,"Vous voulez connaître la commission sur 50 000 F, avant d'acheter un sac de riz.",frais
+FEE_INQUIRY,83,Vous voulez savoir combien la banque prend si vous envoyez 2 500 F à votre grand-mère.,frais
+FEE_INQUIRY,84,"Vous voulez connaître la commission sur 5 000 F, pendant que vous êtes au marché.",frais
+FEE_INQUIRY,85,Vous voulez savoir combien la banque prend si vous envoyez 2 500 F à votre oncle à Ebolowa.,frais
+FEE_INQUIRY,86,"Vous voulez connaître la commission sur 10 000 F, en fin de mois.",frais
+FEE_INQUIRY,87,Vous voulez savoir combien la banque prend si vous envoyez 25 000 F au mécanicien.,frais
+FEE_INQUIRY,88,"Vous voulez connaître la commission sur 10 000 F, avant de payer l'école des enfants.",frais
+FEE_INQUIRY,89,"Vous voulez savoir combien la banque prend si vous envoyez 10 000 F à un ami, Paul.",frais
+FEE_INQUIRY,90,"Vous voulez connaître la commission sur 25 000 F, au retour des champs.",frais
+FEE_INQUIRY,91,Vous voulez savoir combien la banque prend si vous envoyez 50 000 F à votre cousine à Douala.,frais
+FEE_INQUIRY,92,"Vous voulez connaître la commission sur 5 000 F, avant une fête de famille.",frais
+FEE_INQUIRY,93,Vous voulez savoir combien la banque prend si vous envoyez 50 000 F au propriétaire de la maison.,frais
+FEE_INQUIRY,94,"Vous voulez connaître la commission sur 2 500 F, en fin de mois.",frais
+FEE_INQUIRY,95,Vous voulez savoir combien la banque prend si vous envoyez 2 500 F à votre cousine à Douala.,frais
+FEE_INQUIRY,96,"Vous voulez connaître la commission sur 100 000 F, en fin de mois.",frais
+FEE_INQUIRY,97,Vous voulez savoir combien la banque prend si vous envoyez 25 000 F à votre tante au village.,frais
+FEE_INQUIRY,98,"Vous voulez connaître la commission sur 10 000 F, le matin avant le travail.",frais
+FEE_INQUIRY,99,Vous voulez savoir combien la banque prend si vous envoyez 100 000 F à votre maman.,frais
+FEE_INQUIRY,100,"Vous voulez connaître la commission sur 15 000 F, pendant que vous êtes au marché.",frais
+TRANSACTION_HISTORY,1,"Vous voulez voir vos dernières opérations, le mois dernier.",historique
+TRANSACTION_HISTORY,2,Vous vérifiez si l'argent de votre voisine est arrivé depuis le début du mois.,historique
+TRANSACTION_HISTORY,3,Vous voulez savoir combien vous avez dépensé aujourd'hui.,depenses
+TRANSACTION_HISTORY,4,"Vous cherchez un envoi que vous avez fait à une collègue, Marie le mois dernier.",historique
+TRANSACTION_HISTORY,5,Vous voulez la liste de ce qui est entré et sorti de votre compte depuis lundi.,historique
+TRANSACTION_HISTORY,6,Vous ne vous rappelez plus si vous avez payé la facture depuis le début du mois : vous regardez vos opérations.,historique
+TRANSACTION_HISTORY,7,"Vous demandez vos cinq dernières transactions, ce mois-ci.",historique
+TRANSACTION_HISTORY,8,"Vous voulez voir vos dernières opérations, depuis le début du mois.",historique
+TRANSACTION_HISTORY,9,Vous vérifiez si l'argent de votre grand-mère est arrivé hier.,historique
+TRANSACTION_HISTORY,10,Vous voulez savoir combien vous avez dépensé le mois dernier.,depenses
+TRANSACTION_HISTORY,11,Vous cherchez un envoi que vous avez fait à votre voisine le mois dernier.,historique
+TRANSACTION_HISTORY,12,Vous voulez la liste de ce qui est entré et sorti de votre compte cette semaine.,historique
+TRANSACTION_HISTORY,13,Vous ne vous rappelez plus si vous avez payé la facture hier : vous regardez vos opérations.,historique
+TRANSACTION_HISTORY,14,"Vous demandez vos cinq dernières transactions, hier.",historique
+TRANSACTION_HISTORY,15,"Vous voulez voir vos dernières opérations, ce mois-ci.",historique
+TRANSACTION_HISTORY,16,Vous vérifiez si l'argent du mécanicien est arrivé les sept derniers jours.,historique
+TRANSACTION_HISTORY,17,Vous voulez savoir combien vous avez dépensé depuis lundi.,depenses
+TRANSACTION_HISTORY,18,"Vous cherchez un envoi que vous avez fait à une collègue, Marie depuis lundi.",historique
+TRANSACTION_HISTORY,19,Vous voulez la liste de ce qui est entré et sorti de votre compte les sept derniers jours.,historique
+TRANSACTION_HISTORY,20,Vous ne vous rappelez plus si vous avez payé la facture aujourd'hui : vous regardez vos opérations.,historique
+TRANSACTION_HISTORY,21,"Vous demandez vos cinq dernières transactions, cette semaine.",historique
+TRANSACTION_HISTORY,22,"Vous voulez voir vos dernières opérations, les sept derniers jours.",historique
+TRANSACTION_HISTORY,23,"Vous vérifiez si l'argent de une collègue, Marie est arrivé hier.",historique
+TRANSACTION_HISTORY,24,Vous voulez savoir combien vous avez dépensé hier.,depenses
+TRANSACTION_HISTORY,25,Vous cherchez un envoi que vous avez fait à votre tante au village cette semaine.,historique
+TRANSACTION_HISTORY,26,Vous voulez la liste de ce qui est entré et sorti de votre compte le mois dernier.,historique
+TRANSACTION_HISTORY,27,Vous ne vous rappelez plus si vous avez payé la facture le mois dernier : vous regardez vos opérations.,historique
+TRANSACTION_HISTORY,28,"Vous demandez vos cinq dernières transactions, les sept derniers jours.",historique
+TRANSACTION_HISTORY,29,"Vous voulez voir vos dernières opérations, cette semaine.",historique
+TRANSACTION_HISTORY,30,Vous vérifiez si l'argent de votre voisine est arrivé le mois dernier.,historique
+TRANSACTION_HISTORY,31,Vous voulez savoir combien vous avez dépensé depuis le début du mois.,depenses
+TRANSACTION_HISTORY,32,"Vous cherchez un envoi que vous avez fait à un ami, Paul depuis le début du mois.",historique
+TRANSACTION_HISTORY,33,Vous voulez la liste de ce qui est entré et sorti de votre compte depuis le début du mois.,historique
+TRANSACTION_HISTORY,34,Vous ne vous rappelez plus si vous avez payé la facture depuis lundi : vous regardez vos opérations.,historique
+TRANSACTION_HISTORY,35,"Vous demandez vos cinq dernières transactions, aujourd'hui.",historique
+TRANSACTION_HISTORY,36,"Vous voulez voir vos dernières opérations, depuis lundi.",historique
+TRANSACTION_HISTORY,37,"Vous vérifiez si l'argent de un ami, Paul est arrivé ce mois-ci.",historique
+TRANSACTION_HISTORY,38,Vous voulez savoir combien vous avez dépensé ce mois-ci.,depenses
+TRANSACTION_HISTORY,39,Vous cherchez un envoi que vous avez fait à votre petit frère depuis le début du mois.,historique
+TRANSACTION_HISTORY,40,Vous voulez la liste de ce qui est entré et sorti de votre compte hier.,historique
+TRANSACTION_HISTORY,41,Vous ne vous rappelez plus si vous avez payé la facture les sept derniers jours : vous regardez vos opérations.,historique
+TRANSACTION_HISTORY,42,"Vous demandez vos cinq dernières transactions, depuis le début du mois.",historique
+TRANSACTION_HISTORY,43,"Vous voulez voir vos dernières opérations, aujourd'hui.",historique
+TRANSACTION_HISTORY,44,Vous vérifiez si l'argent de votre tante au village est arrivé hier.,historique
+TRANSACTION_HISTORY,45,Vous voulez savoir combien vous avez dépensé cette semaine.,depenses
+TRANSACTION_HISTORY,46,Vous cherchez un envoi que vous avez fait au mécanicien les sept derniers jours.,historique
+TRANSACTION_HISTORY,47,Vous voulez la liste de ce qui est entré et sorti de votre compte aujourd'hui.,historique
+TRANSACTION_HISTORY,48,Vous ne vous rappelez plus si vous avez payé la facture ce mois-ci : vous regardez vos opérations.,historique
+TRANSACTION_HISTORY,49,"Vous demandez vos cinq dernières transactions, depuis lundi.",historique
+TRANSACTION_HISTORY,50,"Vous voulez voir vos dernières opérations, hier.",historique
+TRANSACTION_HISTORY,51,Vous vérifiez si l'argent de votre maman est arrivé cette semaine.,historique
+TRANSACTION_HISTORY,52,Vous voulez savoir combien vous avez dépensé les sept derniers jours.,depenses
+TRANSACTION_HISTORY,53,Vous cherchez un envoi que vous avez fait au propriétaire de la maison les sept derniers jours.,historique
+TRANSACTION_HISTORY,54,Vous voulez la liste de ce qui est entré et sorti de votre compte ce mois-ci.,historique
+TRANSACTION_HISTORY,55,Vous ne vous rappelez plus si vous avez payé la facture cette semaine : vous regardez vos opérations.,historique
+TRANSACTION_HISTORY,56,"Vous demandez vos cinq dernières transactions, le mois dernier.",historique
+TRANSACTION_HISTORY,57,Vous vérifiez si l'argent de votre tante au village est arrivé depuis lundi.,historique
+TRANSACTION_HISTORY,58,Vous cherchez un envoi que vous avez fait à votre grand-mère depuis le début du mois.,historique
+TRANSACTION_HISTORY,59,Vous vérifiez si l'argent de votre voisine est arrivé cette semaine.,historique
+TRANSACTION_HISTORY,60,Vous cherchez un envoi que vous avez fait à votre petit frère aujourd'hui.,historique
+TRANSACTION_HISTORY,61,Vous vérifiez si l'argent du mécanicien est arrivé le mois dernier.,historique
+TRANSACTION_HISTORY,62,Vous cherchez un envoi que vous avez fait à votre maman depuis le début du mois.,historique
+TRANSACTION_HISTORY,63,Vous vérifiez si l'argent de votre tante au village est arrivé les sept derniers jours.,historique
+TRANSACTION_HISTORY,64,Vous cherchez un envoi que vous avez fait à votre oncle à Ebolowa aujourd'hui.,historique
+TRANSACTION_HISTORY,65,Vous vérifiez si l'argent de votre grand-mère est arrivé les sept derniers jours.,historique
+TRANSACTION_HISTORY,66,Vous cherchez un envoi que vous avez fait à votre grand-mère depuis lundi.,historique
+TRANSACTION_HISTORY,67,Vous vérifiez si l'argent de votre petit frère est arrivé les sept derniers jours.,historique
+TRANSACTION_HISTORY,68,Vous cherchez un envoi que vous avez fait à votre fils à l'internat hier.,historique
+TRANSACTION_HISTORY,69,"Vous vérifiez si l'argent de un ami, Paul est arrivé hier.",historique
+TRANSACTION_HISTORY,70,Vous cherchez un envoi que vous avez fait au mécanicien ce mois-ci.,historique
+TRANSACTION_HISTORY,71,Vous vérifiez si l'argent du propriétaire de la maison est arrivé aujourd'hui.,historique
+TRANSACTION_HISTORY,72,"Vous cherchez un envoi que vous avez fait à un ami, Paul les sept derniers jours.",historique
+TRANSACTION_HISTORY,73,Vous vérifiez si l'argent de votre oncle à Ebolowa est arrivé les sept derniers jours.,historique
+TRANSACTION_HISTORY,74,Vous cherchez un envoi que vous avez fait à votre maman les sept derniers jours.,historique
+TRANSACTION_HISTORY,75,Vous vérifiez si l'argent de votre tante au village est arrivé ce mois-ci.,historique
+TRANSACTION_HISTORY,76,Vous cherchez un envoi que vous avez fait à votre fils à l'internat aujourd'hui.,historique
+TRANSACTION_HISTORY,77,Vous vérifiez si l'argent du propriétaire de la maison est arrivé le mois dernier.,historique
+TRANSACTION_HISTORY,78,Vous cherchez un envoi que vous avez fait au mécanicien depuis le début du mois.,historique
+TRANSACTION_HISTORY,79,Vous vérifiez si l'argent du mécanicien est arrivé hier.,historique
+TRANSACTION_HISTORY,80,Vous cherchez un envoi que vous avez fait à votre fils à l'internat depuis le début du mois.,historique
+TRANSACTION_HISTORY,81,Vous vérifiez si l'argent du propriétaire de la maison est arrivé cette semaine.,historique
+TRANSACTION_HISTORY,82,Vous cherchez un envoi que vous avez fait à votre cousine à Douala aujourd'hui.,historique
+TRANSACTION_HISTORY,83,Vous vérifiez si l'argent de votre petit frère est arrivé cette semaine.,historique
+TRANSACTION_HISTORY,84,Vous cherchez un envoi que vous avez fait à votre oncle à Ebolowa depuis lundi.,historique
+TRANSACTION_HISTORY,85,Vous vérifiez si l'argent de votre cousine à Douala est arrivé ce mois-ci.,historique
+TRANSACTION_HISTORY,86,Vous cherchez un envoi que vous avez fait au mécanicien depuis lundi.,historique
+TRANSACTION_HISTORY,87,"Vous vérifiez si l'argent de un ami, Paul est arrivé aujourd'hui.",historique
+TRANSACTION_HISTORY,88,Vous cherchez un envoi que vous avez fait à votre grand-mère hier.,historique
+TRANSACTION_HISTORY,89,Vous vérifiez si l'argent de votre petit frère est arrivé depuis lundi.,historique
+TRANSACTION_HISTORY,90,Vous cherchez un envoi que vous avez fait à votre oncle à Ebolowa les sept derniers jours.,historique
+TRANSACTION_HISTORY,91,Vous vérifiez si l'argent du mécanicien est arrivé cette semaine.,historique
+TRANSACTION_HISTORY,92,Vous cherchez un envoi que vous avez fait à votre petit frère cette semaine.,historique
+TRANSACTION_HISTORY,93,Vous vérifiez si l'argent de votre oncle à Ebolowa est arrivé aujourd'hui.,historique
+TRANSACTION_HISTORY,94,Vous cherchez un envoi que vous avez fait à votre fils à l'internat depuis lundi.,historique
+TRANSACTION_HISTORY,95,Vous vérifiez si l'argent de votre tante au village est arrivé le mois dernier.,historique
+TRANSACTION_HISTORY,96,Vous cherchez un envoi que vous avez fait à votre cousine à Douala cette semaine.,historique
+TRANSACTION_HISTORY,97,Vous vérifiez si l'argent de votre maman est arrivé les sept derniers jours.,historique
+TRANSACTION_HISTORY,98,Vous cherchez un envoi que vous avez fait à votre petit frère ce mois-ci.,historique
+TRANSACTION_HISTORY,99,"Vous vérifiez si l'argent de une collègue, Marie est arrivé les sept derniers jours.",historique
+TRANSACTION_HISTORY,100,Vous cherchez un envoi que vous avez fait à votre petit frère hier.,historique
+CORRECTION,1,"Le récapitulatif dit 5 000 F, mais vous vouliez un autre montant : vous corrigez.",corriger
+CORRECTION,2,Vous vous êtes trompé de personne : ce n'est pas au mécanicien mais à quelqu'un d'autre.,corriger
+CORRECTION,3,Un chiffre du numéro est faux : vous donnez le bon numéro.,corriger
+CORRECTION,4,"Vous dites « non, pas 3 000 F » puis vous donnez le bon montant.",corriger
+CORRECTION,5,"Vous changez d'avis sur le montant pour une tontine, avant de confirmer.",corriger
+CORRECTION,6,"Vous corrigez en hésitant : « euh… non, plutôt… » avec un autre montant que 50 000 F.",corriger
+CORRECTION,7,Vous voulez envoyer à votre grand-mère et non à la personne du récapitulatif.,corriger
+CORRECTION,8,Le récapitulatif est faux : c'est 15 000 F pour votre oncle à Ebolowa qu'il fallait.,corriger
+CORRECTION,9,"Le récapitulatif dit 2 500 F, mais vous vouliez un autre montant : vous corrigez.",corriger
+CORRECTION,10,Vous vous êtes trompé de personne : ce n'est pas à votre petit frère mais à quelqu'un d'autre.,corriger
+CORRECTION,11,"Vous dites « non, pas 20 000 F » puis vous donnez le bon montant.",corriger
+CORRECTION,12,"Vous changez d'avis sur le montant pour l'école, avant de confirmer.",corriger
+CORRECTION,13,"Vous corrigez en hésitant : « euh… non, plutôt… » avec un autre montant que 10 000 F.",corriger
+CORRECTION,14,Vous voulez envoyer à votre oncle à Ebolowa et non à la personne du récapitulatif.,corriger
+CORRECTION,15,Le récapitulatif est faux : c'est 5 000 F pour votre grand-mère qu'il fallait.,corriger
+CORRECTION,16,"Le récapitulatif dit 50 000 F, mais vous vouliez un autre montant : vous corrigez.",corriger
+CORRECTION,17,Vous vous êtes trompé de personne : ce n'est pas au propriétaire de la maison mais à quelqu'un d'autre.,corriger
+CORRECTION,18,"Vous dites « non, pas 15 000 F » puis vous donnez le bon montant.",corriger
+CORRECTION,19,"Vous changez d'avis sur le montant pour le transport, avant de confirmer.",corriger
+CORRECTION,20,"Vous corrigez en hésitant : « euh… non, plutôt… » avec un autre montant que 2 500 F.",corriger
+CORRECTION,21,Vous voulez envoyer au mécanicien et non à la personne du récapitulatif.,corriger
+CORRECTION,22,Le récapitulatif est faux : c'est 20 000 F pour votre voisine qu'il fallait.,corriger
+CORRECTION,23,"Le récapitulatif dit 3 000 F, mais vous vouliez un autre montant : vous corrigez.",corriger
+CORRECTION,24,"Vous vous êtes trompé de personne : ce n'est pas à une collègue, Marie mais à quelqu'un d'autre.",corriger
+CORRECTION,25,"Vous dites « non, pas 10 000 F » puis vous donnez le bon montant.",corriger
+CORRECTION,26,"Vous changez d'avis sur le montant pour un deuil, avant de confirmer.",corriger
+CORRECTION,27,"Vous corrigez en hésitant : « euh… non, plutôt… » avec un autre montant que 3 000 F.",corriger
+CORRECTION,28,Vous voulez envoyer à votre tante au village et non à la personne du récapitulatif.,corriger
+CORRECTION,29,Le récapitulatif est faux : c'est 10 000 F pour votre tante au village qu'il fallait.,corriger
+CORRECTION,30,"Le récapitulatif dit 15 000 F, mais vous vouliez un autre montant : vous corrigez.",corriger
+CORRECTION,31,"Vous vous êtes trompé de personne : ce n'est pas à un ami, Paul mais à quelqu'un d'autre.",corriger
+CORRECTION,32,"Vous dites « non, pas 50 000 F » puis vous donnez le bon montant.",corriger
+CORRECTION,33,"Vous changez d'avis sur le montant pour l'hôpital, avant de confirmer.",corriger
+CORRECTION,34,"Vous corrigez en hésitant : « euh… non, plutôt… » avec un autre montant que 5 000 F.",corriger
+CORRECTION,35,"Vous voulez envoyer à un ami, Paul et non à la personne du récapitulatif.",corriger
+CORRECTION,36,Le récapitulatif est faux : c'est 15 000 F pour le mécanicien qu'il fallait.,corriger
+CORRECTION,37,"Le récapitulatif dit 10 000 F, mais vous vouliez un autre montant : vous corrigez.",corriger
+CORRECTION,38,Vous vous êtes trompé de personne : ce n'est pas à votre oncle à Ebolowa mais à quelqu'un d'autre.,corriger
+CORRECTION,39,"Vous dites « non, pas 5 000 F » puis vous donnez le bon montant.",corriger
+CORRECTION,40,"Vous changez d'avis sur le montant pour les médicaments, avant de confirmer.",corriger
+CORRECTION,41,"Vous corrigez en hésitant : « euh… non, plutôt… » avec un autre montant que 100 000 F.",corriger
+CORRECTION,42,Vous voulez envoyer au propriétaire de la maison et non à la personne du récapitulatif.,corriger
+CORRECTION,43,Le récapitulatif est faux : c'est 25 000 F pour votre petit frère qu'il fallait.,corriger
+CORRECTION,44,"Le récapitulatif dit 25 000 F, mais vous vouliez un autre montant : vous corrigez.",corriger
+CORRECTION,45,Vous vous êtes trompé de personne : ce n'est pas à votre grand-mère mais à quelqu'un d'autre.,corriger
+CORRECTION,46,"Vous dites « non, pas 2 500 F » puis vous donnez le bon montant.",corriger
+CORRECTION,47,"Vous changez d'avis sur le montant pour le loyer, avant de confirmer.",corriger
+CORRECTION,48,"Vous corrigez en hésitant : « euh… non, plutôt… » avec un autre montant que 25 000 F.",corriger
+CORRECTION,49,Vous voulez envoyer à votre cousine à Douala et non à la personne du récapitulatif.,corriger
+CORRECTION,50,Le récapitulatif est faux : c'est 2 500 F pour votre petit frère qu'il fallait.,corriger
+CORRECTION,51,"Le récapitulatif dit 100 000 F, mais vous vouliez un autre montant : vous corrigez.",corriger
+CORRECTION,52,Vous vous êtes trompé de personne : ce n'est pas à votre fils à l'internat mais à quelqu'un d'autre.,corriger
+CORRECTION,53,"Vous dites « non, pas 7 500 F » puis vous donnez le bon montant.",corriger
+CORRECTION,54,"Vous changez d'avis sur le montant pour réparer la moto, avant de confirmer.",corriger
+CORRECTION,55,"Vous corrigez en hésitant : « euh… non, plutôt… » avec un autre montant que 20 000 F.",corriger
+CORRECTION,56,Vous voulez envoyer à votre maman et non à la personne du récapitulatif.,corriger
+CORRECTION,57,Le récapitulatif est faux : c'est 25 000 F pour votre fils à l'internat qu'il fallait.,corriger
+CORRECTION,58,"Le récapitulatif dit 7 500 F, mais vous vouliez un autre montant : vous corrigez.",corriger
+CORRECTION,59,Vous vous êtes trompé de personne : ce n'est pas à votre maman mais à quelqu'un d'autre.,corriger
+CORRECTION,60,"Vous dites « non, pas 25 000 F » puis vous donnez le bon montant.",corriger
+CORRECTION,61,"Vous changez d'avis sur le montant pour un mariage, avant de confirmer.",corriger
+CORRECTION,62,"Vous corrigez en hésitant : « euh… non, plutôt… » avec un autre montant que 7 500 F.",corriger
+CORRECTION,63,Vous voulez envoyer à votre petit frère et non à la personne du récapitulatif.,corriger
+CORRECTION,64,Le récapitulatif est faux : c'est 25 000 F pour le mécanicien qu'il fallait.,corriger
+CORRECTION,65,"Le récapitulatif dit 20 000 F, mais vous vouliez un autre montant : vous corrigez.",corriger
+CORRECTION,66,Vous vous êtes trompé de personne : ce n'est pas à votre tante au village mais à quelqu'un d'autre.,corriger
+CORRECTION,67,"Vous dites « non, pas 100 000 F » puis vous donnez le bon montant.",corriger
+CORRECTION,68,"Vous changez d'avis sur le montant pour la ration du mois, avant de confirmer.",corriger
+CORRECTION,69,"Vous corrigez en hésitant : « euh… non, plutôt… » avec un autre montant que 15 000 F.",corriger
+CORRECTION,70,Vous voulez envoyer à votre fils à l'internat et non à la personne du récapitulatif.,corriger
+CORRECTION,71,Le récapitulatif est faux : c'est 15 000 F pour votre petit frère qu'il fallait.,corriger
+CORRECTION,72,Vous vous êtes trompé de personne : ce n'est pas à votre cousine à Douala mais à quelqu'un d'autre.,corriger
+CORRECTION,73,"Vous voulez envoyer à une collègue, Marie et non à la personne du récapitulatif.",corriger
+CORRECTION,74,"Le récapitulatif est faux : c'est 25 000 F pour une collègue, Marie qu'il fallait.",corriger
+CORRECTION,75,Vous vous êtes trompé de personne : ce n'est pas à votre voisine mais à quelqu'un d'autre.,corriger
+CORRECTION,76,Vous voulez envoyer à votre voisine et non à la personne du récapitulatif.,corriger
+CORRECTION,77,Le récapitulatif est faux : c'est 7 500 F pour votre tante au village qu'il fallait.,corriger
+CORRECTION,78,Le récapitulatif est faux : c'est 3 000 F pour votre tante au village qu'il fallait.,corriger
+CORRECTION,79,Le récapitulatif est faux : c'est 10 000 F pour votre oncle à Ebolowa qu'il fallait.,corriger
+CORRECTION,80,Le récapitulatif est faux : c'est 5 000 F pour votre tante au village qu'il fallait.,corriger
+CORRECTION,81,Le récapitulatif est faux : c'est 5 000 F pour votre fils à l'internat qu'il fallait.,corriger
+CORRECTION,82,Le récapitulatif est faux : c'est 2 500 F pour votre oncle à Ebolowa qu'il fallait.,corriger
+CORRECTION,83,"Le récapitulatif est faux : c'est 20 000 F pour un ami, Paul qu'il fallait.",corriger
+CORRECTION,84,Le récapitulatif est faux : c'est 50 000 F pour votre grand-mère qu'il fallait.,corriger
+CORRECTION,85,"Le récapitulatif est faux : c'est 5 000 F pour une collègue, Marie qu'il fallait.",corriger
+CORRECTION,86,Le récapitulatif est faux : c'est 2 500 F pour le mécanicien qu'il fallait.,corriger
+CORRECTION,87,"Le récapitulatif est faux : c'est 5 000 F pour un ami, Paul qu'il fallait.",corriger
+CORRECTION,88,"Le récapitulatif est faux : c'est 2 500 F pour un ami, Paul qu'il fallait.",corriger
+CORRECTION,89,Le récapitulatif est faux : c'est 7 500 F pour le mécanicien qu'il fallait.,corriger
+CORRECTION,90,Le récapitulatif est faux : c'est 50 000 F pour votre fils à l'internat qu'il fallait.,corriger
+CORRECTION,91,Le récapitulatif est faux : c'est 7 500 F pour votre grand-mère qu'il fallait.,corriger
+CORRECTION,92,"Le récapitulatif est faux : c'est 10 000 F pour une collègue, Marie qu'il fallait.",corriger
+CORRECTION,93,Le récapitulatif est faux : c'est 25 000 F pour votre cousine à Douala qu'il fallait.,corriger
+CORRECTION,94,Le récapitulatif est faux : c'est 50 000 F pour le mécanicien qu'il fallait.,corriger
+CORRECTION,95,Le récapitulatif est faux : c'est 20 000 F pour le mécanicien qu'il fallait.,corriger
+CORRECTION,96,"Le récapitulatif est faux : c'est 15 000 F pour un ami, Paul qu'il fallait.",corriger
+CORRECTION,97,Le récapitulatif est faux : c'est 10 000 F pour votre cousine à Douala qu'il fallait.,corriger
+CORRECTION,98,"Le récapitulatif est faux : c'est 3 000 F pour une collègue, Marie qu'il fallait.",corriger
+CORRECTION,99,Le récapitulatif est faux : c'est 7 500 F pour votre cousine à Douala qu'il fallait.,corriger
+CORRECTION,100,Le récapitulatif est faux : c'est 100 000 F pour votre tante au village qu'il fallait.,corriger
+CLARIFICATION_NEEDED,1,"Vous dites d'envoyer de l'argent à une collègue, Marie, sans dire combien.",transfert
+CLARIFICATION_NEEDED,2,"Vous dites d'envoyer 100 000 F, sans dire à qui.",transfert
+CLARIFICATION_NEEDED,3,"Vous dites seulement que vous voulez envoyer de l'argent, sans montant ni personne.",transfert
+CLARIFICATION_NEEDED,4,"Vous voulez acheter du crédit, sans dire pour combien.",credit
+CLARIFICATION_NEEDED,5,"Vous voulez payer une facture, sans dire laquelle.",facture
+CLARIFICATION_NEEDED,6,"Vous demandez d'envoyer 50 000 F à « Paul », alors que deux de vos contacts s'appellent Paul.",transfert
+CLARIFICATION_NEEDED,7,"Vous dites un montant flou (« un peu », « quelque chose ») pour votre oncle à Ebolowa.",transfert
+CLARIFICATION_NEEDED,8,"Vous demandez d'aider votre grand-mère pour le transport, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,9,"Vous dites d'envoyer de l'argent à votre voisine, sans dire combien.",transfert
+CLARIFICATION_NEEDED,10,"Vous dites d'envoyer 10 000 F, sans dire à qui.",transfert
+CLARIFICATION_NEEDED,11,"Vous demandez d'envoyer 5 000 F à « Paul », alors que deux de vos contacts s'appellent Paul.",transfert
+CLARIFICATION_NEEDED,12,"Vous dites un montant flou (« un peu », « quelque chose ») pour une collègue, Marie.",transfert
+CLARIFICATION_NEEDED,13,"Vous demandez d'aider votre voisine pour un mariage, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,14,"Vous dites d'envoyer de l'argent à votre oncle à Ebolowa, sans dire combien.",transfert
+CLARIFICATION_NEEDED,15,"Vous dites d'envoyer 15 000 F, sans dire à qui.",transfert
+CLARIFICATION_NEEDED,16,"Vous demandez d'envoyer 25 000 F à « Paul », alors que deux de vos contacts s'appellent Paul.",transfert
+CLARIFICATION_NEEDED,17,"Vous dites un montant flou (« un peu », « quelque chose ») pour le propriétaire de la maison.",transfert
+CLARIFICATION_NEEDED,18,"Vous demandez d'aider votre maman pour l'école, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,19,"Vous dites d'envoyer de l'argent à votre grand-mère, sans dire combien.",transfert
+CLARIFICATION_NEEDED,20,"Vous dites d'envoyer 50 000 F, sans dire à qui.",transfert
+CLARIFICATION_NEEDED,21,"Vous demandez d'envoyer 15 000 F à « Paul », alors que deux de vos contacts s'appellent Paul.",transfert
+CLARIFICATION_NEEDED,22,"Vous dites un montant flou (« un peu », « quelque chose ») pour votre grand-mère.",transfert
+CLARIFICATION_NEEDED,23,"Vous demandez d'aider un ami, Paul pour un mariage, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,24,"Vous dites d'envoyer de l'argent à un ami, Paul, sans dire combien.",transfert
+CLARIFICATION_NEEDED,25,"Vous dites d'envoyer 3 000 F, sans dire à qui.",transfert
+CLARIFICATION_NEEDED,26,"Vous demandez d'envoyer 20 000 F à « Paul », alors que deux de vos contacts s'appellent Paul.",transfert
+CLARIFICATION_NEEDED,27,"Vous dites un montant flou (« un peu », « quelque chose ») pour votre petit frère.",transfert
+CLARIFICATION_NEEDED,28,"Vous demandez d'aider votre voisine pour réparer la moto, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,29,"Vous dites d'envoyer de l'argent à votre maman, sans dire combien.",transfert
+CLARIFICATION_NEEDED,30,"Vous dites d'envoyer 7 500 F, sans dire à qui.",transfert
+CLARIFICATION_NEEDED,31,"Vous demandez d'envoyer 2 500 F à « Paul », alors que deux de vos contacts s'appellent Paul.",transfert
+CLARIFICATION_NEEDED,32,"Vous dites un montant flou (« un peu », « quelque chose ») pour le mécanicien.",transfert
+CLARIFICATION_NEEDED,33,"Vous demandez d'aider votre oncle à Ebolowa pour l'hôpital, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,34,"Vous dites d'envoyer de l'argent à votre petit frère, sans dire combien.",transfert
+CLARIFICATION_NEEDED,35,"Vous dites d'envoyer 5 000 F, sans dire à qui.",transfert
+CLARIFICATION_NEEDED,36,"Vous demandez d'envoyer 100 000 F à « Paul », alors que deux de vos contacts s'appellent Paul.",transfert
+CLARIFICATION_NEEDED,37,"Vous dites un montant flou (« un peu », « quelque chose ») pour votre cousine à Douala.",transfert
+CLARIFICATION_NEEDED,38,"Vous demandez d'aider votre tante au village pour le transport, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,39,"Vous dites d'envoyer de l'argent à votre tante au village, sans dire combien.",transfert
+CLARIFICATION_NEEDED,40,"Vous dites d'envoyer 2 500 F, sans dire à qui.",transfert
+CLARIFICATION_NEEDED,41,"Vous demandez d'envoyer 7 500 F à « Paul », alors que deux de vos contacts s'appellent Paul.",transfert
+CLARIFICATION_NEEDED,42,"Vous dites un montant flou (« un peu », « quelque chose ») pour votre maman.",transfert
+CLARIFICATION_NEEDED,43,"Vous demandez d'aider une collègue, Marie pour réparer la moto, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,44,"Vous dites d'envoyer de l'argent au propriétaire de la maison, sans dire combien.",transfert
+CLARIFICATION_NEEDED,45,"Vous dites d'envoyer 20 000 F, sans dire à qui.",transfert
+CLARIFICATION_NEEDED,46,"Vous demandez d'envoyer 3 000 F à « Paul », alors que deux de vos contacts s'appellent Paul.",transfert
+CLARIFICATION_NEEDED,47,"Vous dites un montant flou (« un peu », « quelque chose ») pour votre tante au village.",transfert
+CLARIFICATION_NEEDED,48,"Vous demandez d'aider votre grand-mère pour un mariage, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,49,"Vous dites d'envoyer de l'argent au mécanicien, sans dire combien.",transfert
+CLARIFICATION_NEEDED,50,"Vous dites d'envoyer 25 000 F, sans dire à qui.",transfert
+CLARIFICATION_NEEDED,51,"Vous demandez d'envoyer 10 000 F à « Paul », alors que deux de vos contacts s'appellent Paul.",transfert
+CLARIFICATION_NEEDED,52,"Vous dites un montant flou (« un peu », « quelque chose ») pour un ami, Paul.",transfert
+CLARIFICATION_NEEDED,53,"Vous demandez d'aider un ami, Paul pour les médicaments, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,54,"Vous dites d'envoyer de l'argent à votre fils à l'internat, sans dire combien.",transfert
+CLARIFICATION_NEEDED,55,"Vous dites un montant flou (« un peu », « quelque chose ») pour votre voisine.",transfert
+CLARIFICATION_NEEDED,56,"Vous demandez d'aider votre grand-mère pour une tontine, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,57,"Vous dites d'envoyer de l'argent à votre cousine à Douala, sans dire combien.",transfert
+CLARIFICATION_NEEDED,58,"Vous dites un montant flou (« un peu », « quelque chose ») pour votre fils à l'internat.",transfert
+CLARIFICATION_NEEDED,59,"Vous demandez d'aider le mécanicien pour les médicaments, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,60,"Vous demandez d'aider votre voisine pour la ration du mois, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,61,"Vous demandez d'aider votre petit frère pour les médicaments, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,62,"Vous demandez d'aider votre fils à l'internat pour l'école, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,63,"Vous demandez d'aider le propriétaire de la maison pour un mariage, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,64,"Vous demandez d'aider une collègue, Marie pour la ration du mois, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,65,"Vous demandez d'aider votre oncle à Ebolowa pour l'école, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,66,"Vous demandez d'aider un ami, Paul pour un deuil, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,67,"Vous demandez d'aider un ami, Paul pour l'hôpital, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,68,"Vous demandez d'aider votre tante au village pour l'école, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,69,"Vous demandez d'aider un ami, Paul pour le transport, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,70,"Vous demandez d'aider votre cousine à Douala pour réparer la moto, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,71,"Vous demandez d'aider votre tante au village pour l'hôpital, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,72,"Vous demandez d'aider votre cousine à Douala pour un mariage, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,73,"Vous demandez d'aider votre tante au village pour un deuil, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,74,"Vous demandez d'aider votre cousine à Douala pour un deuil, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,75,"Vous demandez d'aider votre petit frère pour une tontine, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,76,"Vous demandez d'aider votre cousine à Douala pour le transport, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,77,"Vous demandez d'aider votre voisine pour un deuil, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,78,"Vous demandez d'aider votre fils à l'internat pour réparer la moto, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,79,"Vous demandez d'aider votre petit frère pour le transport, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,80,"Vous demandez d'aider votre maman pour la ration du mois, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,81,"Vous demandez d'aider votre tante au village pour réparer la moto, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,82,"Vous demandez d'aider votre maman pour l'hôpital, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,83,"Vous demandez d'aider une collègue, Marie pour l'hôpital, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,84,"Vous demandez d'aider votre voisine pour les médicaments, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,85,"Vous demandez d'aider votre fils à l'internat pour le transport, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,86,"Vous demandez d'aider votre petit frère pour l'école, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,87,"Vous demandez d'aider un ami, Paul pour une tontine, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,88,"Vous demandez d'aider votre grand-mère pour la ration du mois, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,89,"Vous demandez d'aider votre grand-mère pour l'hôpital, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,90,"Vous demandez d'aider une collègue, Marie pour un deuil, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,91,"Vous demandez d'aider le propriétaire de la maison pour réparer la moto, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,92,"Vous demandez d'aider votre maman pour une tontine, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,93,"Vous demandez d'aider une collègue, Marie pour l'école, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,94,"Vous demandez d'aider votre oncle à Ebolowa pour le transport, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,95,"Vous demandez d'aider le propriétaire de la maison pour le transport, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,96,"Vous demandez d'aider une collègue, Marie pour une tontine, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,97,"Vous demandez d'aider votre petit frère pour le loyer, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,98,"Vous demandez d'aider votre voisine pour l'école, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,99,"Vous demandez d'aider votre tante au village pour la ration du mois, sans dire combien envoyer.",transfert
+CLARIFICATION_NEEDED,100,"Vous demandez d'aider votre oncle à Ebolowa pour un mariage, sans dire combien envoyer.",transfert
+INSUFFICIENT_FUNDS,1,"Vous demandez d'envoyer 20 000 F à votre cousine à Douala, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,2,"On vous dit que le solde ne suffit pas : vous demandez d'envoyer moins, seulement une partie de 3 000 F.",corriger
+INSUFFICIENT_FUNDS,3,On vous dit que le solde ne suffit pas : vous demandez combien il vous reste exactement.,solde
+INSUFFICIENT_FUNDS,4,On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour votre petit frère.,annuler
+INSUFFICIENT_FUNDS,5,"Vous insistez pour envoyer 25 000 F pour un mariage, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,6,On vous dit que le solde ne suffit pas : vous demandez combien coûtent les frais pour 20 000 F.,frais
+INSUFFICIENT_FUNDS,7,"Vous demandez d'envoyer 20 000 F à votre oncle à Ebolowa, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,8,"On vous dit que le solde ne suffit pas : vous demandez d'envoyer moins, seulement une partie de 15 000 F.",corriger
+INSUFFICIENT_FUNDS,9,On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour votre grand-mère.,annuler
+INSUFFICIENT_FUNDS,10,"Vous insistez pour envoyer 7 500 F pour un mariage, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,11,On vous dit que le solde ne suffit pas : vous demandez combien coûtent les frais pour 5 000 F.,frais
+INSUFFICIENT_FUNDS,12,"Vous demandez d'envoyer 25 000 F à un ami, Paul, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,13,"On vous dit que le solde ne suffit pas : vous demandez d'envoyer moins, seulement une partie de 50 000 F.",corriger
+INSUFFICIENT_FUNDS,14,On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour votre cousine à Douala.,annuler
+INSUFFICIENT_FUNDS,15,"Vous insistez pour envoyer 15 000 F pour l'hôpital, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,16,On vous dit que le solde ne suffit pas : vous demandez combien coûtent les frais pour 2 500 F.,frais
+INSUFFICIENT_FUNDS,17,"Vous demandez d'envoyer 25 000 F à une collègue, Marie, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,18,"On vous dit que le solde ne suffit pas : vous demandez d'envoyer moins, seulement une partie de 100 000 F.",corriger
+INSUFFICIENT_FUNDS,19,"On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour un ami, Paul.",annuler
+INSUFFICIENT_FUNDS,20,"Vous insistez pour envoyer 5 000 F pour un mariage, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,21,On vous dit que le solde ne suffit pas : vous demandez combien coûtent les frais pour 3 000 F.,frais
+INSUFFICIENT_FUNDS,22,"Vous demandez d'envoyer 3 000 F à un ami, Paul, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,23,"On vous dit que le solde ne suffit pas : vous demandez d'envoyer moins, seulement une partie de 25 000 F.",corriger
+INSUFFICIENT_FUNDS,24,On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour votre oncle à Ebolowa.,annuler
+INSUFFICIENT_FUNDS,25,"Vous insistez pour envoyer 50 000 F pour réparer la moto, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,26,On vous dit que le solde ne suffit pas : vous demandez combien coûtent les frais pour 50 000 F.,frais
+INSUFFICIENT_FUNDS,27,"Vous demandez d'envoyer 50 000 F à votre grand-mère, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,28,"On vous dit que le solde ne suffit pas : vous demandez d'envoyer moins, seulement une partie de 2 500 F.",corriger
+INSUFFICIENT_FUNDS,29,On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour votre voisine.,annuler
+INSUFFICIENT_FUNDS,30,"Vous insistez pour envoyer 15 000 F pour le transport, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,31,On vous dit que le solde ne suffit pas : vous demandez combien coûtent les frais pour 7 500 F.,frais
+INSUFFICIENT_FUNDS,32,"Vous demandez d'envoyer 2 500 F à votre tante au village, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,33,"On vous dit que le solde ne suffit pas : vous demandez d'envoyer moins, seulement une partie de 20 000 F.",corriger
+INSUFFICIENT_FUNDS,34,On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour votre maman.,annuler
+INSUFFICIENT_FUNDS,35,"Vous insistez pour envoyer 50 000 F pour un mariage, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,36,On vous dit que le solde ne suffit pas : vous demandez combien coûtent les frais pour 25 000 F.,frais
+INSUFFICIENT_FUNDS,37,"Vous demandez d'envoyer 7 500 F au mécanicien, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,38,"On vous dit que le solde ne suffit pas : vous demandez d'envoyer moins, seulement une partie de 7 500 F.",corriger
+INSUFFICIENT_FUNDS,39,On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour le propriétaire de la maison.,annuler
+INSUFFICIENT_FUNDS,40,"Vous insistez pour envoyer 15 000 F pour un deuil, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,41,On vous dit que le solde ne suffit pas : vous demandez combien coûtent les frais pour 100 000 F.,frais
+INSUFFICIENT_FUNDS,42,"Vous demandez d'envoyer 15 000 F à votre fils à l'internat, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,43,"On vous dit que le solde ne suffit pas : vous demandez d'envoyer moins, seulement une partie de 10 000 F.",corriger
+INSUFFICIENT_FUNDS,44,"On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour une collègue, Marie.",annuler
+INSUFFICIENT_FUNDS,45,"Vous insistez pour envoyer 50 000 F pour l'hôpital, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,46,On vous dit que le solde ne suffit pas : vous demandez combien coûtent les frais pour 10 000 F.,frais
+INSUFFICIENT_FUNDS,47,"Vous demandez d'envoyer 7 500 F à votre oncle à Ebolowa, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,48,"On vous dit que le solde ne suffit pas : vous demandez d'envoyer moins, seulement une partie de 5 000 F.",corriger
+INSUFFICIENT_FUNDS,49,On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour votre tante au village.,annuler
+INSUFFICIENT_FUNDS,50,"Vous insistez pour envoyer 100 000 F pour le transport, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,51,On vous dit que le solde ne suffit pas : vous demandez combien coûtent les frais pour 15 000 F.,frais
+INSUFFICIENT_FUNDS,52,"Vous demandez d'envoyer 10 000 F à votre petit frère, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,53,On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour le mécanicien.,annuler
+INSUFFICIENT_FUNDS,54,"Vous insistez pour envoyer 100 000 F pour une tontine, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,55,"Vous demandez d'envoyer 15 000 F à votre maman, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,56,On vous dit que le solde ne suffit pas : vous laissez tomber l'envoi pour votre fils à l'internat.,annuler
+INSUFFICIENT_FUNDS,57,"Vous insistez pour envoyer 20 000 F pour le loyer, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,58,"Vous demandez d'envoyer 15 000 F à votre petit frère, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,59,"Vous insistez pour envoyer 7 500 F pour l'hôpital, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,60,"Vous demandez d'envoyer 20 000 F à votre fils à l'internat, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,61,"Vous insistez pour envoyer 100 000 F pour l'école, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,62,"Vous demandez d'envoyer 3 000 F à votre petit frère, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,63,"Vous insistez pour envoyer 100 000 F pour les médicaments, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,64,"Vous demandez d'envoyer 5 000 F à votre grand-mère, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,65,"Vous insistez pour envoyer 3 000 F pour un mariage, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,66,"Vous demandez d'envoyer 5 000 F à votre voisine, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,67,"Vous insistez pour envoyer 25 000 F pour l'hôpital, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,68,"Vous demandez d'envoyer 3 000 F à votre tante au village, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,69,"Vous insistez pour envoyer 7 500 F pour réparer la moto, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,70,"Vous demandez d'envoyer 5 000 F à votre cousine à Douala, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,71,"Vous insistez pour envoyer 2 500 F pour un deuil, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,72,"Vous demandez d'envoyer 20 000 F au propriétaire de la maison, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,73,"Vous insistez pour envoyer 10 000 F pour l'école, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,74,"Vous demandez d'envoyer 15 000 F à votre oncle à Ebolowa, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,75,"Vous insistez pour envoyer 50 000 F pour le transport, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,76,"Vous demandez d'envoyer 20 000 F à un ami, Paul, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,77,"Vous insistez pour envoyer 10 000 F pour une tontine, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,78,"Vous demandez d'envoyer 15 000 F à une collègue, Marie, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,79,"Vous insistez pour envoyer 25 000 F pour réparer la moto, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,80,"Vous demandez d'envoyer 7 500 F à votre voisine, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,81,"Vous insistez pour envoyer 3 000 F pour une tontine, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,82,"Vous demandez d'envoyer 5 000 F à votre maman, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,83,"Vous insistez pour envoyer 50 000 F pour une tontine, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,84,"Vous demandez d'envoyer 7 500 F à votre grand-mère, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,85,"Vous insistez pour envoyer 7 500 F pour une tontine, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,86,"Vous demandez d'envoyer 7 500 F à un ami, Paul, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,87,"Vous insistez pour envoyer 15 000 F pour les médicaments, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,88,"Vous demandez d'envoyer 5 000 F à votre tante au village, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,89,"Vous insistez pour envoyer 50 000 F pour la ration du mois, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,90,"Vous demandez d'envoyer 5 000 F au mécanicien, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,91,"Vous insistez pour envoyer 2 500 F pour réparer la moto, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,92,"Vous demandez d'envoyer 3 000 F à votre fils à l'internat, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,93,"Vous insistez pour envoyer 2 500 F pour le loyer, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,94,"Vous demandez d'envoyer 7 500 F à votre cousine à Douala, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,95,"Vous insistez pour envoyer 50 000 F pour les médicaments, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,96,"Vous demandez d'envoyer 100 000 F à votre cousine à Douala, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,97,"Vous insistez pour envoyer 20 000 F pour un deuil, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,98,"Vous demandez d'envoyer 3 000 F à votre grand-mère, plus que ce que vous avez.",transfert
+INSUFFICIENT_FUNDS,99,"Vous insistez pour envoyer 50 000 F pour un deuil, même si le solde est bas.",transfert
+INSUFFICIENT_FUNDS,100,"Vous demandez d'envoyer 100 000 F à votre maman, plus que ce que vous avez.",transfert
+LANGUAGE_SWITCH,1,"En pleine conversation, vous demandez de continuer dans votre langue (après avoir reçu votre salaire).",langue
+LANGUAGE_SWITCH,2,Vous ne comprenez pas bien le français de la machine : vous demandez de parler votre langue.,langue
+LANGUAGE_SWITCH,3,Vous voulez revenir au français pour un mot difficile.,langue
+LANGUAGE_SWITCH,4,Vous demandez quelles langues la machine parle.,langue
+LANGUAGE_SWITCH,5,"Vous voulez changer de langue pour votre grand-mère, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,6,Vous demandez de répondre dans la langue de vos parents.,langue
+LANGUAGE_SWITCH,7,"Vous demandez de parler votre langue, après avoir reçu votre salaire, parce que votre petit frère écoute avec vous.",langue
+LANGUAGE_SWITCH,8,"Au milieu de l'envoi de 50 000 F, vous demandez de continuer en français.",langue
+LANGUAGE_SWITCH,9,Vous ne comprenez pas « un virement » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,10,"En pleine conversation, vous demandez de continuer dans votre langue (avant de voyager).",langue
+LANGUAGE_SWITCH,11,"Vous voulez changer de langue pour le mécanicien, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,12,"Vous demandez de parler votre langue, avant de payer l'école des enfants, parce que votre maman écoute avec vous.",langue
+LANGUAGE_SWITCH,13,"Au milieu de l'envoi de 20 000 F, vous demandez de continuer en français.",langue
+LANGUAGE_SWITCH,14,Vous ne comprenez pas « le relevé » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,15,"En pleine conversation, vous demandez de continuer dans votre langue (pendant que vous êtes au marché).",langue
+LANGUAGE_SWITCH,16,"Vous voulez changer de langue pour votre maman, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,17,"Vous demandez de parler votre langue, au retour des champs, parce que votre grand-mère écoute avec vous.",langue
+LANGUAGE_SWITCH,18,"Au milieu de l'envoi de 2 500 F, vous demandez de continuer en français.",langue
+LANGUAGE_SWITCH,19,Vous ne comprenez pas « le crédit de communication » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,20,"En pleine conversation, vous demandez de continuer dans votre langue (avant d'aller au marché).",langue
+LANGUAGE_SWITCH,21,"Vous voulez changer de langue pour votre oncle à Ebolowa, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,22,"Vous demandez de parler votre langue, après avoir reçu votre salaire, parce que une collègue, Marie écoute avec vous.",langue
+LANGUAGE_SWITCH,23,"Au milieu de l'envoi de 7 500 F, vous demandez de continuer en français.",langue
+LANGUAGE_SWITCH,24,Vous ne comprenez pas « la facture » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,25,"En pleine conversation, vous demandez de continuer dans votre langue (avant de payer l'école des enfants).",langue
+LANGUAGE_SWITCH,26,"Vous voulez changer de langue pour le propriétaire de la maison, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,27,"Vous demandez de parler votre langue, au retour des champs, parce que votre tante au village écoute avec vous.",langue
+LANGUAGE_SWITCH,28,"Au milieu de l'envoi de 3 000 F, vous demandez de continuer en français.",langue
+LANGUAGE_SWITCH,29,Vous ne comprenez pas « le plafond » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,30,"En pleine conversation, vous demandez de continuer dans votre langue (en fin de mois).",langue
+LANGUAGE_SWITCH,31,"Vous voulez changer de langue pour votre petit frère, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,32,"Vous demandez de parler votre langue, avant d'acheter un sac de riz, parce que votre tante au village écoute avec vous.",langue
+LANGUAGE_SWITCH,33,"Au milieu de l'envoi de 10 000 F, vous demandez de continuer en français.",langue
+LANGUAGE_SWITCH,34,Vous ne comprenez pas « l'historique » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,35,"En pleine conversation, vous demandez de continuer dans votre langue (au retour des champs).",langue
+LANGUAGE_SWITCH,36,"Vous voulez changer de langue pour un ami, Paul, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,37,"Vous demandez de parler votre langue, avant d'aller au marché, parce que votre oncle à Ebolowa écoute avec vous.",langue
+LANGUAGE_SWITCH,38,"Au milieu de l'envoi de 100 000 F, vous demandez de continuer en français.",langue
+LANGUAGE_SWITCH,39,Vous ne comprenez pas « le total à débiter » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,40,"En pleine conversation, vous demandez de continuer dans votre langue (avant une fête de famille).",langue
+LANGUAGE_SWITCH,41,"Vous voulez changer de langue pour une collègue, Marie, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,42,"Vous demandez de parler votre langue, avant une fête de famille, parce que votre petit frère écoute avec vous.",langue
+LANGUAGE_SWITCH,43,"Au milieu de l'envoi de 15 000 F, vous demandez de continuer en français.",langue
+LANGUAGE_SWITCH,44,Vous ne comprenez pas « les frais » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,45,"En pleine conversation, vous demandez de continuer dans votre langue (le matin avant le travail).",langue
+LANGUAGE_SWITCH,46,"Vous voulez changer de langue pour votre fils à l'internat, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,47,"Vous demandez de parler votre langue, avant de voyager, parce que votre cousine à Douala écoute avec vous.",langue
+LANGUAGE_SWITCH,48,"Au milieu de l'envoi de 5 000 F, vous demandez de continuer en français.",langue
+LANGUAGE_SWITCH,49,Vous ne comprenez pas « le code PIN » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,50,"En pleine conversation, vous demandez de continuer dans votre langue (avant d'acheter un sac de riz).",langue
+LANGUAGE_SWITCH,51,"Vous voulez changer de langue pour votre tante au village, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,52,"Vous demandez de parler votre langue, avant d'aller au marché, parce que votre fils à l'internat écoute avec vous.",langue
+LANGUAGE_SWITCH,53,"Au milieu de l'envoi de 25 000 F, vous demandez de continuer en français.",langue
+LANGUAGE_SWITCH,54,Vous ne comprenez pas « le solde » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,55,"Vous voulez changer de langue pour votre cousine à Douala, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,56,"Vous demandez de parler votre langue, avant une fête de famille, parce que le propriétaire de la maison écoute avec vous.",langue
+LANGUAGE_SWITCH,57,Vous ne comprenez pas « la référence de l'opération » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,58,"Vous voulez changer de langue pour votre voisine, qui va utiliser votre téléphone.",langue
+LANGUAGE_SWITCH,59,"Vous demandez de parler votre langue, avant d'acheter un sac de riz, parce que une collègue, Marie écoute avec vous.",langue
+LANGUAGE_SWITCH,60,Vous ne comprenez pas « le compte » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,61,"Vous demandez de parler votre langue, avant de payer l'école des enfants, parce que le mécanicien écoute avec vous.",langue
+LANGUAGE_SWITCH,62,Vous ne comprenez pas « une transaction en attente » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,63,"Vous demandez de parler votre langue, en fin de mois, parce que votre fils à l'internat écoute avec vous.",langue
+LANGUAGE_SWITCH,64,Vous ne comprenez pas « la commission » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,65,"Vous demandez de parler votre langue, après avoir reçu votre salaire, parce que votre fils à l'internat écoute avec vous.",langue
+LANGUAGE_SWITCH,66,Vous ne comprenez pas « le bénéficiaire » en français : vous demandez de passer à votre langue.,langue
+LANGUAGE_SWITCH,67,"Vous demandez de parler votre langue, après avoir reçu votre salaire, parce que votre tante au village écoute avec vous.",langue
+LANGUAGE_SWITCH,68,"Vous demandez de parler votre langue, en fin de mois, parce que le propriétaire de la maison écoute avec vous.",langue
+LANGUAGE_SWITCH,69,"Vous demandez de parler votre langue, le matin avant le travail, parce que une collègue, Marie écoute avec vous.",langue
+LANGUAGE_SWITCH,70,"Vous demandez de parler votre langue, avant une fête de famille, parce que une collègue, Marie écoute avec vous.",langue
+LANGUAGE_SWITCH,71,"Vous demandez de parler votre langue, au retour des champs, parce que votre petit frère écoute avec vous.",langue
+LANGUAGE_SWITCH,72,"Vous demandez de parler votre langue, le matin avant le travail, parce que un ami, Paul écoute avec vous.",langue
+LANGUAGE_SWITCH,73,"Vous demandez de parler votre langue, pendant que vous êtes au marché, parce que votre oncle à Ebolowa écoute avec vous.",langue
+LANGUAGE_SWITCH,74,"Vous demandez de parler votre langue, en fin de mois, parce que une collègue, Marie écoute avec vous.",langue
+LANGUAGE_SWITCH,75,"Vous demandez de parler votre langue, au retour des champs, parce que votre cousine à Douala écoute avec vous.",langue
+LANGUAGE_SWITCH,76,"Vous demandez de parler votre langue, avant une fête de famille, parce que votre cousine à Douala écoute avec vous.",langue
+LANGUAGE_SWITCH,77,"Vous demandez de parler votre langue, avant d'aller au marché, parce que votre maman écoute avec vous.",langue
+LANGUAGE_SWITCH,78,"Vous demandez de parler votre langue, au retour des champs, parce que votre fils à l'internat écoute avec vous.",langue
+LANGUAGE_SWITCH,79,"Vous demandez de parler votre langue, avant d'aller au marché, parce que votre cousine à Douala écoute avec vous.",langue
+LANGUAGE_SWITCH,80,"Vous demandez de parler votre langue, pendant que vous êtes au marché, parce que le mécanicien écoute avec vous.",langue
+LANGUAGE_SWITCH,81,"Vous demandez de parler votre langue, après avoir reçu votre salaire, parce que le propriétaire de la maison écoute avec vous.",langue
+LANGUAGE_SWITCH,82,"Vous demandez de parler votre langue, avant d'acheter un sac de riz, parce que votre oncle à Ebolowa écoute avec vous.",langue
+LANGUAGE_SWITCH,83,"Vous demandez de parler votre langue, avant d'aller au marché, parce que votre grand-mère écoute avec vous.",langue
+LANGUAGE_SWITCH,84,"Vous demandez de parler votre langue, avant d'aller au marché, parce que un ami, Paul écoute avec vous.",langue
+LANGUAGE_SWITCH,85,"Vous demandez de parler votre langue, avant de voyager, parce que une collègue, Marie écoute avec vous.",langue
+LANGUAGE_SWITCH,86,"Vous demandez de parler votre langue, avant de payer l'école des enfants, parce que une collègue, Marie écoute avec vous.",langue
+LANGUAGE_SWITCH,87,"Vous demandez de parler votre langue, avant de payer l'école des enfants, parce que votre cousine à Douala écoute avec vous.",langue
+LANGUAGE_SWITCH,88,"Vous demandez de parler votre langue, avant de payer l'école des enfants, parce que un ami, Paul écoute avec vous.",langue
+LANGUAGE_SWITCH,89,"Vous demandez de parler votre langue, après avoir reçu votre salaire, parce que votre cousine à Douala écoute avec vous.",langue
+LANGUAGE_SWITCH,90,"Vous demandez de parler votre langue, avant une fête de famille, parce que votre grand-mère écoute avec vous.",langue
+LANGUAGE_SWITCH,91,"Vous demandez de parler votre langue, en fin de mois, parce que votre voisine écoute avec vous.",langue
+LANGUAGE_SWITCH,92,"Vous demandez de parler votre langue, avant de voyager, parce que le mécanicien écoute avec vous.",langue
+LANGUAGE_SWITCH,93,"Vous demandez de parler votre langue, avant d'aller au marché, parce que une collègue, Marie écoute avec vous.",langue
+LANGUAGE_SWITCH,94,"Vous demandez de parler votre langue, le matin avant le travail, parce que votre oncle à Ebolowa écoute avec vous.",langue
+LANGUAGE_SWITCH,95,"Vous demandez de parler votre langue, avant une fête de famille, parce que votre oncle à Ebolowa écoute avec vous.",langue
+LANGUAGE_SWITCH,96,"Vous demandez de parler votre langue, avant de voyager, parce que votre grand-mère écoute avec vous.",langue
+LANGUAGE_SWITCH,97,"Vous demandez de parler votre langue, le matin avant le travail, parce que votre tante au village écoute avec vous.",langue
+LANGUAGE_SWITCH,98,"Vous demandez de parler votre langue, en fin de mois, parce que un ami, Paul écoute avec vous.",langue
+LANGUAGE_SWITCH,99,"Vous demandez de parler votre langue, après avoir reçu votre salaire, parce que votre maman écoute avec vous.",langue
+LANGUAGE_SWITCH,100,"Vous demandez de parler votre langue, avant d'acheter un sac de riz, parce que le mécanicien écoute avec vous.",langue
+OMNICHANNEL_FLOW,1,"Vous reprenez ici l'envoi de 2 500 F au mécanicien, commencé avec l'assistant en ligne.",transfert
+OMNICHANNEL_FLOW,2,Vous confirmez ici l'opération commencée sur l'application.,oui
+OMNICHANNEL_FLOW,3,Vous vérifiez ici si l'envoi commencé avec l'assistant en ligne est bien parti.,historique
+OMNICHANNEL_FLOW,4,"Vous demandez votre solde ici, après une opération faite en composant *123#.",solde
+OMNICHANNEL_FLOW,5,Vous annulez ici l'opération commencée sur le site internet.,annuler
+OMNICHANNEL_FLOW,6,"Vous demandez de continuer l'envoi à une collègue, Marie, commencé sur le site internet, sans tout redire.",transfert
+OMNICHANNEL_FLOW,7,"Vous reprenez ici l'envoi de 5 000 F à votre petit frère, commencé avec l'assistant en ligne.",transfert
+OMNICHANNEL_FLOW,8,Vous confirmez ici l'opération commencée en composant *123#.,oui
+OMNICHANNEL_FLOW,9,Vous vérifiez ici si l'envoi commencé sur le site internet est bien parti.,historique
+OMNICHANNEL_FLOW,10,"Vous demandez votre solde ici, après une opération faite avec l'assistant en ligne.",solde
+OMNICHANNEL_FLOW,11,Vous annulez ici l'opération commencée avec l'assistant en ligne.,annuler
+OMNICHANNEL_FLOW,12,"Vous demandez de continuer l'envoi à votre fils à l'internat, commencé sur le site internet, sans tout redire.",transfert
+OMNICHANNEL_FLOW,13,"Vous reprenez ici l'envoi de 100 000 F au propriétaire de la maison, commencé avec l'assistant en ligne.",transfert
+OMNICHANNEL_FLOW,14,Vous confirmez ici l'opération commencée sur le site internet.,oui
+OMNICHANNEL_FLOW,15,Vous vérifiez ici si l'envoi commencé sur l'application est bien parti.,historique
+OMNICHANNEL_FLOW,16,"Vous demandez votre solde ici, après une opération faite sur le site internet.",solde
+OMNICHANNEL_FLOW,17,Vous annulez ici l'opération commencée sur l'application.,annuler
+OMNICHANNEL_FLOW,18,"Vous demandez de continuer l'envoi à une collègue, Marie, commencé sur l'application, sans tout redire.",transfert
+OMNICHANNEL_FLOW,19,"Vous reprenez ici l'envoi de 2 500 F au propriétaire de la maison, commencé sur le site internet.",transfert
+OMNICHANNEL_FLOW,20,Vous confirmez ici l'opération commencée avec l'assistant en ligne.,oui
+OMNICHANNEL_FLOW,21,Vous vérifiez ici si l'envoi commencé en composant *123# est bien parti.,historique
+OMNICHANNEL_FLOW,22,"Vous demandez votre solde ici, après une opération faite sur l'application.",solde
+OMNICHANNEL_FLOW,23,Vous annulez ici l'opération commencée en composant *123#.,annuler
+OMNICHANNEL_FLOW,24,"Vous demandez de continuer l'envoi à votre maman, commencé avec l'assistant en ligne, sans tout redire.",transfert
+OMNICHANNEL_FLOW,25,"Vous reprenez ici l'envoi de 100 000 F à votre voisine, commencé en composant *123#.",transfert
+OMNICHANNEL_FLOW,26,"Vous demandez de continuer l'envoi à votre oncle à Ebolowa, commencé en composant *123#, sans tout redire.",transfert
+OMNICHANNEL_FLOW,27,"Vous reprenez ici l'envoi de 50 000 F à votre petit frère, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,28,"Vous demandez de continuer l'envoi à votre fils à l'internat, commencé en composant *123#, sans tout redire.",transfert
+OMNICHANNEL_FLOW,29,"Vous reprenez ici l'envoi de 3 000 F à votre tante au village, commencé sur le site internet.",transfert
+OMNICHANNEL_FLOW,30,"Vous demandez de continuer l'envoi à votre tante au village, commencé sur le site internet, sans tout redire.",transfert
+OMNICHANNEL_FLOW,31,"Vous reprenez ici l'envoi de 10 000 F à une collègue, Marie, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,32,"Vous demandez de continuer l'envoi à votre cousine à Douala, commencé sur l'application, sans tout redire.",transfert
+OMNICHANNEL_FLOW,33,"Vous reprenez ici l'envoi de 2 500 F à votre voisine, commencé en composant *123#.",transfert
+OMNICHANNEL_FLOW,34,"Vous demandez de continuer l'envoi à votre fils à l'internat, commencé avec l'assistant en ligne, sans tout redire.",transfert
+OMNICHANNEL_FLOW,35,"Vous reprenez ici l'envoi de 50 000 F au mécanicien, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,36,"Vous demandez de continuer l'envoi à votre cousine à Douala, commencé avec l'assistant en ligne, sans tout redire.",transfert
+OMNICHANNEL_FLOW,37,"Vous reprenez ici l'envoi de 2 500 F à votre oncle à Ebolowa, commencé avec l'assistant en ligne.",transfert
+OMNICHANNEL_FLOW,38,"Vous demandez de continuer l'envoi à votre voisine, commencé en composant *123#, sans tout redire.",transfert
+OMNICHANNEL_FLOW,39,"Vous reprenez ici l'envoi de 3 000 F au mécanicien, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,40,"Vous demandez de continuer l'envoi au propriétaire de la maison, commencé avec l'assistant en ligne, sans tout redire.",transfert
+OMNICHANNEL_FLOW,41,"Vous reprenez ici l'envoi de 10 000 F à votre voisine, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,42,"Vous demandez de continuer l'envoi à votre cousine à Douala, commencé en composant *123#, sans tout redire.",transfert
+OMNICHANNEL_FLOW,43,"Vous reprenez ici l'envoi de 100 000 F à un ami, Paul, commencé en composant *123#.",transfert
+OMNICHANNEL_FLOW,44,"Vous demandez de continuer l'envoi à un ami, Paul, commencé sur l'application, sans tout redire.",transfert
+OMNICHANNEL_FLOW,45,"Vous reprenez ici l'envoi de 5 000 F à votre fils à l'internat, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,46,"Vous demandez de continuer l'envoi au propriétaire de la maison, commencé en composant *123#, sans tout redire.",transfert
+OMNICHANNEL_FLOW,47,"Vous reprenez ici l'envoi de 15 000 F à votre petit frère, commencé sur le site internet.",transfert
+OMNICHANNEL_FLOW,48,"Vous demandez de continuer l'envoi à votre oncle à Ebolowa, commencé sur l'application, sans tout redire.",transfert
+OMNICHANNEL_FLOW,49,"Vous reprenez ici l'envoi de 7 500 F à votre petit frère, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,50,"Vous demandez de continuer l'envoi à votre petit frère, commencé sur le site internet, sans tout redire.",transfert
+OMNICHANNEL_FLOW,51,"Vous reprenez ici l'envoi de 7 500 F à votre grand-mère, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,52,"Vous demandez de continuer l'envoi à votre oncle à Ebolowa, commencé sur le site internet, sans tout redire.",transfert
+OMNICHANNEL_FLOW,53,"Vous reprenez ici l'envoi de 20 000 F au propriétaire de la maison, commencé en composant *123#.",transfert
+OMNICHANNEL_FLOW,54,"Vous demandez de continuer l'envoi à votre petit frère, commencé sur l'application, sans tout redire.",transfert
+OMNICHANNEL_FLOW,55,"Vous reprenez ici l'envoi de 50 000 F à votre cousine à Douala, commencé sur le site internet.",transfert
+OMNICHANNEL_FLOW,56,"Vous demandez de continuer l'envoi au propriétaire de la maison, commencé sur le site internet, sans tout redire.",transfert
+OMNICHANNEL_FLOW,57,"Vous reprenez ici l'envoi de 50 000 F à votre tante au village, commencé sur le site internet.",transfert
+OMNICHANNEL_FLOW,58,"Vous demandez de continuer l'envoi à votre grand-mère, commencé en composant *123#, sans tout redire.",transfert
+OMNICHANNEL_FLOW,59,"Vous reprenez ici l'envoi de 20 000 F à votre voisine, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,60,"Vous demandez de continuer l'envoi au mécanicien, commencé sur le site internet, sans tout redire.",transfert
+OMNICHANNEL_FLOW,61,"Vous reprenez ici l'envoi de 3 000 F à votre fils à l'internat, commencé sur le site internet.",transfert
+OMNICHANNEL_FLOW,62,"Vous demandez de continuer l'envoi à votre voisine, commencé sur l'application, sans tout redire.",transfert
+OMNICHANNEL_FLOW,63,"Vous reprenez ici l'envoi de 7 500 F à une collègue, Marie, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,64,"Vous demandez de continuer l'envoi à votre voisine, commencé avec l'assistant en ligne, sans tout redire.",transfert
+OMNICHANNEL_FLOW,65,"Vous reprenez ici l'envoi de 25 000 F à votre grand-mère, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,66,"Vous demandez de continuer l'envoi à votre grand-mère, commencé sur le site internet, sans tout redire.",transfert
+OMNICHANNEL_FLOW,67,"Vous reprenez ici l'envoi de 25 000 F à votre petit frère, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,68,"Vous demandez de continuer l'envoi à une collègue, Marie, commencé avec l'assistant en ligne, sans tout redire.",transfert
+OMNICHANNEL_FLOW,69,"Vous reprenez ici l'envoi de 100 000 F à votre grand-mère, commencé en composant *123#.",transfert
+OMNICHANNEL_FLOW,70,"Vous demandez de continuer l'envoi à votre petit frère, commencé avec l'assistant en ligne, sans tout redire.",transfert
+OMNICHANNEL_FLOW,71,"Vous reprenez ici l'envoi de 15 000 F au mécanicien, commencé avec l'assistant en ligne.",transfert
+OMNICHANNEL_FLOW,72,"Vous demandez de continuer l'envoi à votre tante au village, commencé avec l'assistant en ligne, sans tout redire.",transfert
+OMNICHANNEL_FLOW,73,"Vous reprenez ici l'envoi de 15 000 F à un ami, Paul, commencé en composant *123#.",transfert
+OMNICHANNEL_FLOW,74,"Vous demandez de continuer l'envoi à un ami, Paul, commencé en composant *123#, sans tout redire.",transfert
+OMNICHANNEL_FLOW,75,"Vous reprenez ici l'envoi de 10 000 F à votre maman, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,76,"Vous demandez de continuer l'envoi à votre petit frère, commencé en composant *123#, sans tout redire.",transfert
+OMNICHANNEL_FLOW,77,"Vous reprenez ici l'envoi de 5 000 F à votre tante au village, commencé en composant *123#.",transfert
+OMNICHANNEL_FLOW,78,"Vous demandez de continuer l'envoi au mécanicien, commencé en composant *123#, sans tout redire.",transfert
+OMNICHANNEL_FLOW,79,"Vous reprenez ici l'envoi de 7 500 F à votre tante au village, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,80,"Vous demandez de continuer l'envoi à votre cousine à Douala, commencé sur le site internet, sans tout redire.",transfert
+OMNICHANNEL_FLOW,81,"Vous reprenez ici l'envoi de 2 500 F à votre grand-mère, commencé avec l'assistant en ligne.",transfert
+OMNICHANNEL_FLOW,82,"Vous demandez de continuer l'envoi à votre maman, commencé sur le site internet, sans tout redire.",transfert
+OMNICHANNEL_FLOW,83,"Vous reprenez ici l'envoi de 20 000 F à votre fils à l'internat, commencé en composant *123#.",transfert
+OMNICHANNEL_FLOW,84,"Vous demandez de continuer l'envoi à votre fils à l'internat, commencé sur l'application, sans tout redire.",transfert
+OMNICHANNEL_FLOW,85,"Vous reprenez ici l'envoi de 10 000 F à une collègue, Marie, commencé sur le site internet.",transfert
+OMNICHANNEL_FLOW,86,"Vous demandez de continuer l'envoi à un ami, Paul, commencé avec l'assistant en ligne, sans tout redire.",transfert
+OMNICHANNEL_FLOW,87,"Vous reprenez ici l'envoi de 2 500 F à une collègue, Marie, commencé avec l'assistant en ligne.",transfert
+OMNICHANNEL_FLOW,88,"Vous demandez de continuer l'envoi à votre tante au village, commencé sur l'application, sans tout redire.",transfert
+OMNICHANNEL_FLOW,89,"Vous reprenez ici l'envoi de 100 000 F au mécanicien, commencé avec l'assistant en ligne.",transfert
+OMNICHANNEL_FLOW,90,"Vous demandez de continuer l'envoi à votre maman, commencé en composant *123#, sans tout redire.",transfert
+OMNICHANNEL_FLOW,91,"Vous reprenez ici l'envoi de 10 000 F à un ami, Paul, commencé en composant *123#.",transfert
+OMNICHANNEL_FLOW,92,"Vous demandez de continuer l'envoi au mécanicien, commencé avec l'assistant en ligne, sans tout redire.",transfert
+OMNICHANNEL_FLOW,93,"Vous reprenez ici l'envoi de 100 000 F à votre tante au village, commencé avec l'assistant en ligne.",transfert
+OMNICHANNEL_FLOW,94,"Vous demandez de continuer l'envoi à un ami, Paul, commencé sur le site internet, sans tout redire.",transfert
+OMNICHANNEL_FLOW,95,"Vous reprenez ici l'envoi de 25 000 F à votre maman, commencé sur le site internet.",transfert
+OMNICHANNEL_FLOW,96,"Vous demandez de continuer l'envoi à votre grand-mère, commencé sur l'application, sans tout redire.",transfert
+OMNICHANNEL_FLOW,97,"Vous reprenez ici l'envoi de 5 000 F à votre grand-mère, commencé avec l'assistant en ligne.",transfert
+OMNICHANNEL_FLOW,98,"Vous demandez de continuer l'envoi à une collègue, Marie, commencé en composant *123#, sans tout redire.",transfert
+OMNICHANNEL_FLOW,99,"Vous reprenez ici l'envoi de 5 000 F à votre cousine à Douala, commencé sur l'application.",transfert
+OMNICHANNEL_FLOW,100,"Vous demandez de continuer l'envoi à votre oncle à Ebolowa, commencé avec l'assistant en ligne, sans tout redire.",transfert
+TERM_EXPLANATION,1,Vous demandez ce que veut dire le code PIN.,expliquer
+TERM_EXPLANATION,2,Vous avez entendu « la facture » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,3,"Vous demandez à quoi sert le relevé, pour l'expliquer à votre petit frère.",expliquer
+TERM_EXPLANATION,4,Vous ne comprenez pas le mot « le code PIN » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,5,Vous demandez la différence entre le relevé et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,6,Vous demandez ce que veut dire le total à débiter.,expliquer
+TERM_EXPLANATION,7,Vous avez entendu « les frais » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,8,"Vous demandez à quoi sert l'historique, pour l'expliquer à votre voisine.",expliquer
+TERM_EXPLANATION,9,Vous ne comprenez pas le mot « le plafond » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,10,Vous demandez la différence entre la facture et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,11,Vous demandez ce que veut dire l'historique.,expliquer
+TERM_EXPLANATION,12,Vous avez entendu « le bénéficiaire » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,13,"Vous demandez à quoi sert une transaction en attente, pour l'expliquer à votre oncle à Ebolowa.",expliquer
+TERM_EXPLANATION,14,Vous ne comprenez pas le mot « le relevé » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,15,Vous demandez la différence entre le code PIN et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,16,Vous demandez ce que veut dire le plafond.,expliquer
+TERM_EXPLANATION,17,Vous avez entendu « le solde » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,18,"Vous demandez à quoi sert le solde, pour l'expliquer au mécanicien.",expliquer
+TERM_EXPLANATION,19,Vous ne comprenez pas le mot « les frais » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,20,Vous demandez la différence entre la référence de l'opération et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,21,Vous demandez ce que veut dire le compte.,expliquer
+TERM_EXPLANATION,22,Vous avez entendu « le plafond » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,23,"Vous demandez à quoi sert le solde, pour l'expliquer à un ami, Paul.",expliquer
+TERM_EXPLANATION,24,Vous ne comprenez pas le mot « la commission » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,25,Vous demandez la différence entre les frais et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,26,Vous demandez ce que veut dire le bénéficiaire.,expliquer
+TERM_EXPLANATION,27,Vous avez entendu « une transaction en attente » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,28,"Vous demandez à quoi sert le total à débiter, pour l'expliquer au mécanicien.",expliquer
+TERM_EXPLANATION,29,Vous ne comprenez pas le mot « le total à débiter » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,30,Vous demandez la différence entre l'historique et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,31,Vous demandez ce que veut dire le crédit de communication.,expliquer
+TERM_EXPLANATION,32,Vous avez entendu « le crédit de communication » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,33,"Vous demandez à quoi sert le plafond, pour l'expliquer à votre grand-mère.",expliquer
+TERM_EXPLANATION,34,Vous ne comprenez pas le mot « la référence de l'opération » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,35,Vous demandez la différence entre la commission et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,36,Vous demandez ce que veut dire le solde.,expliquer
+TERM_EXPLANATION,37,Vous avez entendu « l'historique » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,38,"Vous demandez à quoi sert la référence de l'opération, pour l'expliquer à votre tante au village.",expliquer
+TERM_EXPLANATION,39,Vous ne comprenez pas le mot « le solde » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,40,Vous demandez la différence entre le compte et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,41,Vous demandez ce que veut dire un virement.,expliquer
+TERM_EXPLANATION,42,Vous avez entendu « le relevé » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,43,"Vous demandez à quoi sert les frais, pour l'expliquer à un ami, Paul.",expliquer
+TERM_EXPLANATION,44,Vous ne comprenez pas le mot « le bénéficiaire » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,45,Vous demandez la différence entre une transaction en attente et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,46,Vous demandez ce que veut dire une transaction en attente.,expliquer
+TERM_EXPLANATION,47,Vous avez entendu « le total à débiter » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,48,"Vous demandez à quoi sert l'historique, pour l'expliquer à votre petit frère.",expliquer
+TERM_EXPLANATION,49,Vous ne comprenez pas le mot « une transaction en attente » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,50,Vous demandez la différence entre le plafond et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,51,Vous demandez ce que veut dire le relevé.,expliquer
+TERM_EXPLANATION,52,Vous avez entendu « la commission » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,53,"Vous demandez à quoi sert un virement, pour l'expliquer à une collègue, Marie.",expliquer
+TERM_EXPLANATION,54,Vous ne comprenez pas le mot « l'historique » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,55,Vous demandez la différence entre le solde et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,56,Vous demandez ce que veut dire la référence de l'opération.,expliquer
+TERM_EXPLANATION,57,Vous avez entendu « la référence de l'opération » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,58,"Vous demandez à quoi sert le compte, pour l'expliquer au propriétaire de la maison.",expliquer
+TERM_EXPLANATION,59,Vous ne comprenez pas le mot « le compte » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,60,Vous demandez la différence entre un virement et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,61,Vous demandez ce que veut dire la commission.,expliquer
+TERM_EXPLANATION,62,Vous avez entendu « un virement » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,63,"Vous demandez à quoi sert l'historique, pour l'expliquer à un ami, Paul.",expliquer
+TERM_EXPLANATION,64,Vous ne comprenez pas le mot « un virement » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,65,Vous demandez la différence entre le crédit de communication et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,66,Vous demandez ce que veut dire la facture.,expliquer
+TERM_EXPLANATION,67,Vous avez entendu « le compte » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,68,"Vous demandez à quoi sert le total à débiter, pour l'expliquer à votre cousine à Douala.",expliquer
+TERM_EXPLANATION,69,Vous ne comprenez pas le mot « le crédit de communication » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,70,Vous demandez la différence entre le bénéficiaire et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,71,Vous demandez ce que veut dire les frais.,expliquer
+TERM_EXPLANATION,72,Vous avez entendu « le code PIN » au guichet et vous demandez une explication simple.,expliquer
+TERM_EXPLANATION,73,"Vous demandez à quoi sert une transaction en attente, pour l'expliquer à votre petit frère.",expliquer
+TERM_EXPLANATION,74,Vous ne comprenez pas le mot « la facture » écrit sur l'écran.,expliquer
+TERM_EXPLANATION,75,Vous demandez la différence entre le total à débiter et un autre mot qui vous semble proche.,expliquer
+TERM_EXPLANATION,76,"Vous demandez à quoi sert le total à débiter, pour l'expliquer à votre tante au village.",expliquer
+TERM_EXPLANATION,77,"Vous demandez à quoi sert un virement, pour l'expliquer à un ami, Paul.",expliquer
+TERM_EXPLANATION,78,"Vous demandez à quoi sert une transaction en attente, pour l'expliquer au mécanicien.",expliquer
+TERM_EXPLANATION,79,"Vous demandez à quoi sert le plafond, pour l'expliquer à votre voisine.",expliquer
+TERM_EXPLANATION,80,"Vous demandez à quoi sert l'historique, pour l'expliquer à votre oncle à Ebolowa.",expliquer
+TERM_EXPLANATION,81,"Vous demandez à quoi sert le bénéficiaire, pour l'expliquer à votre voisine.",expliquer
+TERM_EXPLANATION,82,"Vous demandez à quoi sert le solde, pour l'expliquer à votre petit frère.",expliquer
+TERM_EXPLANATION,83,"Vous demandez à quoi sert un virement, pour l'expliquer à votre maman.",expliquer
+TERM_EXPLANATION,84,"Vous demandez à quoi sert les frais, pour l'expliquer à votre oncle à Ebolowa.",expliquer
+TERM_EXPLANATION,85,"Vous demandez à quoi sert les frais, pour l'expliquer à votre grand-mère.",expliquer
+TERM_EXPLANATION,86,"Vous demandez à quoi sert la facture, pour l'expliquer à votre maman.",expliquer
+TERM_EXPLANATION,87,"Vous demandez à quoi sert le bénéficiaire, pour l'expliquer à un ami, Paul.",expliquer
+TERM_EXPLANATION,88,"Vous demandez à quoi sert le relevé, pour l'expliquer à votre fils à l'internat.",expliquer
+TERM_EXPLANATION,89,"Vous demandez à quoi sert l'historique, pour l'expliquer à votre maman.",expliquer
+TERM_EXPLANATION,90,"Vous demandez à quoi sert le solde, pour l'expliquer à votre oncle à Ebolowa.",expliquer
+TERM_EXPLANATION,91,"Vous demandez à quoi sert une transaction en attente, pour l'expliquer à une collègue, Marie.",expliquer
+TERM_EXPLANATION,92,"Vous demandez à quoi sert le code PIN, pour l'expliquer à votre maman.",expliquer
+TERM_EXPLANATION,93,"Vous demandez à quoi sert le total à débiter, pour l'expliquer à votre fils à l'internat.",expliquer
+TERM_EXPLANATION,94,"Vous demandez à quoi sert les frais, pour l'expliquer au mécanicien.",expliquer
+TERM_EXPLANATION,95,"Vous demandez à quoi sert le relevé, pour l'expliquer à un ami, Paul.",expliquer
+TERM_EXPLANATION,96,"Vous demandez à quoi sert le solde, pour l'expliquer à votre grand-mère.",expliquer
+TERM_EXPLANATION,97,"Vous demandez à quoi sert le compte, pour l'expliquer à votre cousine à Douala.",expliquer
+TERM_EXPLANATION,98,"Vous demandez à quoi sert une transaction en attente, pour l'expliquer à un ami, Paul.",expliquer
+TERM_EXPLANATION,99,"Vous demandez à quoi sert un virement, pour l'expliquer à votre voisine.",expliquer
+TERM_EXPLANATION,100,"Vous demandez à quoi sert le compte, pour l'expliquer à votre fils à l'internat.",expliquer
+CONFIRM,1,"Après le récapitulatif de l'envoi de 15 000 F au mécanicien, vous dites oui.",oui
+CONFIRM,2,Vous confirmez avec enthousiasme l'envoi pour réparer la moto.,oui
+CONFIRM,3,"Vous confirmez en un seul mot, comme sur un SMS.",oui
+CONFIRM,4,"Vous confirmez poliment, en remerciant.",oui
+CONFIRM,5,"Vous hésitez un peu, puis vous confirmez l'envoi de 100 000 F.",oui
+CONFIRM,6,Vous dites que tout est juste et qu'on peut envoyer à votre maman.,oui
+CONFIRM,7,"Après le récapitulatif de l'envoi de 5 000 F à une collègue, Marie, vous dites oui.",oui
+CONFIRM,8,Vous confirmez avec enthousiasme l'envoi pour un mariage.,oui
+CONFIRM,9,"Vous hésitez un peu, puis vous confirmez l'envoi de 5 000 F.",oui
+CONFIRM,10,Vous dites que tout est juste et qu'on peut envoyer au propriétaire de la maison.,oui
+CONFIRM,11,"Après le récapitulatif de l'envoi de 2 500 F à votre maman, vous dites oui.",oui
+CONFIRM,12,Vous confirmez avec enthousiasme l'envoi pour un deuil.,oui
+CONFIRM,13,"Vous hésitez un peu, puis vous confirmez l'envoi de 10 000 F.",oui
+CONFIRM,14,Vous dites que tout est juste et qu'on peut envoyer à votre petit frère.,oui
+CONFIRM,15,"Après le récapitulatif de l'envoi de 7 500 F à votre tante au village, vous dites oui.",oui
+CONFIRM,16,Vous confirmez avec enthousiasme l'envoi pour une tontine.,oui
+CONFIRM,17,"Vous hésitez un peu, puis vous confirmez l'envoi de 15 000 F.",oui
+CONFIRM,18,Vous dites que tout est juste et qu'on peut envoyer à votre oncle à Ebolowa.,oui
+CONFIRM,19,"Après le récapitulatif de l'envoi de 25 000 F à une collègue, Marie, vous dites oui.",oui
+CONFIRM,20,Vous confirmez avec enthousiasme l'envoi pour les médicaments.,oui
+CONFIRM,21,"Vous hésitez un peu, puis vous confirmez l'envoi de 20 000 F.",oui
+CONFIRM,22,"Vous dites que tout est juste et qu'on peut envoyer à une collègue, Marie.",oui
+CONFIRM,23,"Après le récapitulatif de l'envoi de 25 000 F à un ami, Paul, vous dites oui.",oui
+CONFIRM,24,Vous confirmez avec enthousiasme l'envoi pour le transport.,oui
+CONFIRM,25,"Vous hésitez un peu, puis vous confirmez l'envoi de 50 000 F.",oui
+CONFIRM,26,Vous dites que tout est juste et qu'on peut envoyer à votre cousine à Douala.,oui
+CONFIRM,27,"Après le récapitulatif de l'envoi de 25 000 F au propriétaire de la maison, vous dites oui.",oui
+CONFIRM,28,Vous confirmez avec enthousiasme l'envoi pour l'hôpital.,oui
+CONFIRM,29,"Vous hésitez un peu, puis vous confirmez l'envoi de 7 500 F.",oui
+CONFIRM,30,Vous dites que tout est juste et qu'on peut envoyer à votre grand-mère.,oui
+CONFIRM,31,"Après le récapitulatif de l'envoi de 15 000 F à votre cousine à Douala, vous dites oui.",oui
+CONFIRM,32,Vous confirmez avec enthousiasme l'envoi pour la ration du mois.,oui
+CONFIRM,33,"Vous hésitez un peu, puis vous confirmez l'envoi de 25 000 F.",oui
+CONFIRM,34,Vous dites que tout est juste et qu'on peut envoyer à votre tante au village.,oui
+CONFIRM,35,"Après le récapitulatif de l'envoi de 10 000 F à votre fils à l'internat, vous dites oui.",oui
+CONFIRM,36,Vous confirmez avec enthousiasme l'envoi pour l'école.,oui
+CONFIRM,37,"Vous hésitez un peu, puis vous confirmez l'envoi de 2 500 F.",oui
+CONFIRM,38,Vous dites que tout est juste et qu'on peut envoyer au mécanicien.,oui
+CONFIRM,39,"Après le récapitulatif de l'envoi de 25 000 F à votre petit frère, vous dites oui.",oui
+CONFIRM,40,Vous confirmez avec enthousiasme l'envoi pour le loyer.,oui
+CONFIRM,41,"Vous hésitez un peu, puis vous confirmez l'envoi de 3 000 F.",oui
+CONFIRM,42,Vous dites que tout est juste et qu'on peut envoyer à votre voisine.,oui
+CONFIRM,43,"Après le récapitulatif de l'envoi de 7 500 F à votre cousine à Douala, vous dites oui.",oui
+CONFIRM,44,"Vous dites que tout est juste et qu'on peut envoyer à un ami, Paul.",oui
+CONFIRM,45,"Après le récapitulatif de l'envoi de 5 000 F à votre maman, vous dites oui.",oui
+CONFIRM,46,Vous dites que tout est juste et qu'on peut envoyer à votre fils à l'internat.,oui
+CONFIRM,47,"Après le récapitulatif de l'envoi de 10 000 F à votre maman, vous dites oui.",oui
+CONFIRM,48,"Après le récapitulatif de l'envoi de 50 000 F à votre voisine, vous dites oui.",oui
+CONFIRM,49,"Après le récapitulatif de l'envoi de 50 000 F à votre maman, vous dites oui.",oui
+CONFIRM,50,"Après le récapitulatif de l'envoi de 50 000 F à votre cousine à Douala, vous dites oui.",oui
+CONFIRM,51,"Après le récapitulatif de l'envoi de 25 000 F à votre grand-mère, vous dites oui.",oui
+CONFIRM,52,"Après le récapitulatif de l'envoi de 5 000 F à votre cousine à Douala, vous dites oui.",oui
+CONFIRM,53,"Après le récapitulatif de l'envoi de 50 000 F à votre oncle à Ebolowa, vous dites oui.",oui
+CONFIRM,54,"Après le récapitulatif de l'envoi de 2 500 F à votre tante au village, vous dites oui.",oui
+CONFIRM,55,"Après le récapitulatif de l'envoi de 3 000 F à votre voisine, vous dites oui.",oui
+CONFIRM,56,"Après le récapitulatif de l'envoi de 5 000 F à votre oncle à Ebolowa, vous dites oui.",oui
+CONFIRM,57,"Après le récapitulatif de l'envoi de 2 500 F à une collègue, Marie, vous dites oui.",oui
+CONFIRM,58,"Après le récapitulatif de l'envoi de 7 500 F au mécanicien, vous dites oui.",oui
+CONFIRM,59,"Après le récapitulatif de l'envoi de 20 000 F au mécanicien, vous dites oui.",oui
+CONFIRM,60,"Après le récapitulatif de l'envoi de 3 000 F à votre fils à l'internat, vous dites oui.",oui
+CONFIRM,61,"Après le récapitulatif de l'envoi de 3 000 F à votre petit frère, vous dites oui.",oui
+CONFIRM,62,"Après le récapitulatif de l'envoi de 3 000 F à votre cousine à Douala, vous dites oui.",oui
+CONFIRM,63,"Après le récapitulatif de l'envoi de 3 000 F à une collègue, Marie, vous dites oui.",oui
+CONFIRM,64,"Après le récapitulatif de l'envoi de 10 000 F au mécanicien, vous dites oui.",oui
+CONFIRM,65,"Après le récapitulatif de l'envoi de 20 000 F à votre petit frère, vous dites oui.",oui
+CONFIRM,66,"Après le récapitulatif de l'envoi de 2 500 F à un ami, Paul, vous dites oui.",oui
+CONFIRM,67,"Après le récapitulatif de l'envoi de 10 000 F à votre grand-mère, vous dites oui.",oui
+CONFIRM,68,"Après le récapitulatif de l'envoi de 3 000 F à votre tante au village, vous dites oui.",oui
+CONFIRM,69,"Après le récapitulatif de l'envoi de 20 000 F à votre maman, vous dites oui.",oui
+CONFIRM,70,"Après le récapitulatif de l'envoi de 15 000 F à votre oncle à Ebolowa, vous dites oui.",oui
+CONFIRM,71,"Après le récapitulatif de l'envoi de 3 000 F à votre maman, vous dites oui.",oui
+CONFIRM,72,"Après le récapitulatif de l'envoi de 7 500 F au propriétaire de la maison, vous dites oui.",oui
+CONFIRM,73,"Après le récapitulatif de l'envoi de 10 000 F à votre tante au village, vous dites oui.",oui
+CONFIRM,74,"Après le récapitulatif de l'envoi de 15 000 F au propriétaire de la maison, vous dites oui.",oui
+CONFIRM,75,"Après le récapitulatif de l'envoi de 10 000 F à votre cousine à Douala, vous dites oui.",oui
+CONFIRM,76,"Après le récapitulatif de l'envoi de 2 500 F au propriétaire de la maison, vous dites oui.",oui
+CONFIRM,77,"Après le récapitulatif de l'envoi de 15 000 F à votre voisine, vous dites oui.",oui
+CONFIRM,78,"Après le récapitulatif de l'envoi de 10 000 F à votre voisine, vous dites oui.",oui
+CONFIRM,79,"Après le récapitulatif de l'envoi de 25 000 F à votre maman, vous dites oui.",oui
+CONFIRM,80,"Après le récapitulatif de l'envoi de 20 000 F à votre voisine, vous dites oui.",oui
+CONFIRM,81,"Après le récapitulatif de l'envoi de 2 500 F à votre fils à l'internat, vous dites oui.",oui
+CONFIRM,82,"Après le récapitulatif de l'envoi de 15 000 F à une collègue, Marie, vous dites oui.",oui
+CONFIRM,83,"Après le récapitulatif de l'envoi de 5 000 F à votre grand-mère, vous dites oui.",oui
+CONFIRM,84,"Après le récapitulatif de l'envoi de 100 000 F à un ami, Paul, vous dites oui.",oui
+CONFIRM,85,"Après le récapitulatif de l'envoi de 5 000 F à votre fils à l'internat, vous dites oui.",oui
+CONFIRM,86,"Après le récapitulatif de l'envoi de 100 000 F à votre oncle à Ebolowa, vous dites oui.",oui
+CONFIRM,87,"Après le récapitulatif de l'envoi de 25 000 F à votre oncle à Ebolowa, vous dites oui.",oui
+CONFIRM,88,"Après le récapitulatif de l'envoi de 2 500 F à votre cousine à Douala, vous dites oui.",oui
+CONFIRM,89,"Après le récapitulatif de l'envoi de 25 000 F à votre cousine à Douala, vous dites oui.",oui
+CONFIRM,90,"Après le récapitulatif de l'envoi de 100 000 F à votre petit frère, vous dites oui.",oui
+CONFIRM,91,"Après le récapitulatif de l'envoi de 10 000 F à un ami, Paul, vous dites oui.",oui
+CONFIRM,92,"Après le récapitulatif de l'envoi de 5 000 F à votre voisine, vous dites oui.",oui
+CONFIRM,93,"Après le récapitulatif de l'envoi de 2 500 F à votre voisine, vous dites oui.",oui
+CONFIRM,94,"Après le récapitulatif de l'envoi de 50 000 F à une collègue, Marie, vous dites oui.",oui
+CONFIRM,95,"Après le récapitulatif de l'envoi de 50 000 F à votre tante au village, vous dites oui.",oui
+CONFIRM,96,"Après le récapitulatif de l'envoi de 7 500 F à un ami, Paul, vous dites oui.",oui
+CONFIRM,97,"Après le récapitulatif de l'envoi de 100 000 F à votre grand-mère, vous dites oui.",oui
+CONFIRM,98,"Après le récapitulatif de l'envoi de 10 000 F au propriétaire de la maison, vous dites oui.",oui
+CONFIRM,99,"Après le récapitulatif de l'envoi de 20 000 F à votre cousine à Douala, vous dites oui.",oui
+CONFIRM,100,"Après le récapitulatif de l'envoi de 20 000 F à votre fils à l'internat, vous dites oui.",oui
+CANCEL,1,"Après le récapitulatif de l'envoi de 100 000 F au mécanicien, vous dites non.",non
+CANCEL,2,Vous demandez d'annuler l'opération en cours pour réparer la moto.,annuler
+CANCEL,3,Vous laissez tomber l'envoi à votre maman : vous avez changé d'avis.,annuler
+CANCEL,4,"Vous arrêtez tout, vous ne voulez plus rien faire.",annuler
+CANCEL,5,"Vous refusez en un seul mot, comme sur un SMS.",non
+CANCEL,6,"Vous dites de ne pas envoyer les 7 500 F, sans rien proposer d'autre.",annuler
+CANCEL,7,"Après le récapitulatif de l'envoi de 100 000 F à votre voisine, vous dites non.",non
+CANCEL,8,Vous demandez d'annuler l'opération en cours pour le transport.,annuler
+CANCEL,9,Vous laissez tomber l'envoi à votre tante au village : vous avez changé d'avis.,annuler
+CANCEL,10,"Vous dites de ne pas envoyer les 100 000 F, sans rien proposer d'autre.",annuler
+CANCEL,11,"Après le récapitulatif de l'envoi de 5 000 F au mécanicien, vous dites non.",non
+CANCEL,12,Vous demandez d'annuler l'opération en cours pour un deuil.,annuler
+CANCEL,13,Vous laissez tomber l'envoi à votre voisine : vous avez changé d'avis.,annuler
+CANCEL,14,"Vous dites de ne pas envoyer les 15 000 F, sans rien proposer d'autre.",annuler
+CANCEL,15,"Après le récapitulatif de l'envoi de 15 000 F au mécanicien, vous dites non.",non
+CANCEL,16,Vous demandez d'annuler l'opération en cours pour l'école.,annuler
+CANCEL,17,Vous laissez tomber l'envoi à votre fils à l'internat : vous avez changé d'avis.,annuler
+CANCEL,18,"Vous dites de ne pas envoyer les 3 000 F, sans rien proposer d'autre.",annuler
+CANCEL,19,"Après le récapitulatif de l'envoi de 50 000 F à votre cousine à Douala, vous dites non.",non
+CANCEL,20,Vous demandez d'annuler l'opération en cours pour l'hôpital.,annuler
+CANCEL,21,Vous laissez tomber l'envoi à votre cousine à Douala : vous avez changé d'avis.,annuler
+CANCEL,22,"Vous dites de ne pas envoyer les 50 000 F, sans rien proposer d'autre.",annuler
+CANCEL,23,"Après le récapitulatif de l'envoi de 10 000 F à votre cousine à Douala, vous dites non.",non
+CANCEL,24,Vous demandez d'annuler l'opération en cours pour les médicaments.,annuler
+CANCEL,25,Vous laissez tomber l'envoi au propriétaire de la maison : vous avez changé d'avis.,annuler
+CANCEL,26,"Vous dites de ne pas envoyer les 20 000 F, sans rien proposer d'autre.",annuler
+CANCEL,27,"Après le récapitulatif de l'envoi de 3 000 F au mécanicien, vous dites non.",non
+CANCEL,28,Vous demandez d'annuler l'opération en cours pour un mariage.,annuler
+CANCEL,29,Vous laissez tomber l'envoi à votre grand-mère : vous avez changé d'avis.,annuler
+CANCEL,30,"Vous dites de ne pas envoyer les 10 000 F, sans rien proposer d'autre.",annuler
+CANCEL,31,"Après le récapitulatif de l'envoi de 20 000 F à votre maman, vous dites non.",non
+CANCEL,32,Vous demandez d'annuler l'opération en cours pour le loyer.,annuler
+CANCEL,33,"Vous laissez tomber l'envoi à un ami, Paul : vous avez changé d'avis.",annuler
+CANCEL,34,"Vous dites de ne pas envoyer les 2 500 F, sans rien proposer d'autre.",annuler
+CANCEL,35,"Après le récapitulatif de l'envoi de 25 000 F au mécanicien, vous dites non.",non
+CANCEL,36,Vous demandez d'annuler l'opération en cours pour la ration du mois.,annuler
+CANCEL,37,Vous laissez tomber l'envoi au mécanicien : vous avez changé d'avis.,annuler
+CANCEL,38,"Vous dites de ne pas envoyer les 25 000 F, sans rien proposer d'autre.",annuler
+CANCEL,39,"Après le récapitulatif de l'envoi de 20 000 F à votre oncle à Ebolowa, vous dites non.",non
+CANCEL,40,Vous demandez d'annuler l'opération en cours pour une tontine.,annuler
+CANCEL,41,"Vous laissez tomber l'envoi à une collègue, Marie : vous avez changé d'avis.",annuler
+CANCEL,42,"Vous dites de ne pas envoyer les 5 000 F, sans rien proposer d'autre.",annuler
+CANCEL,43,"Après le récapitulatif de l'envoi de 7 500 F à votre cousine à Douala, vous dites non.",non
+CANCEL,44,Vous laissez tomber l'envoi à votre petit frère : vous avez changé d'avis.,annuler
+CANCEL,45,"Après le récapitulatif de l'envoi de 50 000 F à votre maman, vous dites non.",non
+CANCEL,46,Vous laissez tomber l'envoi à votre oncle à Ebolowa : vous avez changé d'avis.,annuler
+CANCEL,47,"Après le récapitulatif de l'envoi de 5 000 F à votre tante au village, vous dites non.",non
+CANCEL,48,"Après le récapitulatif de l'envoi de 20 000 F à votre voisine, vous dites non.",non
+CANCEL,49,"Après le récapitulatif de l'envoi de 10 000 F à votre petit frère, vous dites non.",non
+CANCEL,50,"Après le récapitulatif de l'envoi de 7 500 F à votre grand-mère, vous dites non.",non
+CANCEL,51,"Après le récapitulatif de l'envoi de 20 000 F à un ami, Paul, vous dites non.",non
+CANCEL,52,"Après le récapitulatif de l'envoi de 100 000 F à votre fils à l'internat, vous dites non.",non
+CANCEL,53,"Après le récapitulatif de l'envoi de 25 000 F à votre maman, vous dites non.",non
+CANCEL,54,"Après le récapitulatif de l'envoi de 3 000 F à un ami, Paul, vous dites non.",non
+CANCEL,55,"Après le récapitulatif de l'envoi de 25 000 F à une collègue, Marie, vous dites non.",non
+CANCEL,56,"Après le récapitulatif de l'envoi de 50 000 F à votre fils à l'internat, vous dites non.",non
+CANCEL,57,"Après le récapitulatif de l'envoi de 7 500 F à votre voisine, vous dites non.",non
+CANCEL,58,"Après le récapitulatif de l'envoi de 3 000 F à votre oncle à Ebolowa, vous dites non.",non
+CANCEL,59,"Après le récapitulatif de l'envoi de 25 000 F à votre petit frère, vous dites non.",non
+CANCEL,60,"Après le récapitulatif de l'envoi de 2 500 F à votre cousine à Douala, vous dites non.",non
+CANCEL,61,"Après le récapitulatif de l'envoi de 50 000 F à une collègue, Marie, vous dites non.",non
+CANCEL,62,"Après le récapitulatif de l'envoi de 50 000 F à votre tante au village, vous dites non.",non
+CANCEL,63,"Après le récapitulatif de l'envoi de 2 500 F au propriétaire de la maison, vous dites non.",non
+CANCEL,64,"Après le récapitulatif de l'envoi de 3 000 F à votre fils à l'internat, vous dites non.",non
+CANCEL,65,"Après le récapitulatif de l'envoi de 50 000 F à votre oncle à Ebolowa, vous dites non.",non
+CANCEL,66,"Après le récapitulatif de l'envoi de 50 000 F à votre voisine, vous dites non.",non
+CANCEL,67,"Après le récapitulatif de l'envoi de 50 000 F au propriétaire de la maison, vous dites non.",non
+CANCEL,68,"Après le récapitulatif de l'envoi de 15 000 F à votre fils à l'internat, vous dites non.",non
+CANCEL,69,"Après le récapitulatif de l'envoi de 3 000 F à votre grand-mère, vous dites non.",non
+CANCEL,70,"Après le récapitulatif de l'envoi de 2 500 F à une collègue, Marie, vous dites non.",non
+CANCEL,71,"Après le récapitulatif de l'envoi de 2 500 F à votre oncle à Ebolowa, vous dites non.",non
+CANCEL,72,"Après le récapitulatif de l'envoi de 25 000 F à votre tante au village, vous dites non.",non
+CANCEL,73,"Après le récapitulatif de l'envoi de 10 000 F à une collègue, Marie, vous dites non.",non
+CANCEL,74,"Après le récapitulatif de l'envoi de 100 000 F à votre tante au village, vous dites non.",non
+CANCEL,75,"Après le récapitulatif de l'envoi de 100 000 F à votre petit frère, vous dites non.",non
+CANCEL,76,"Après le récapitulatif de l'envoi de 3 000 F à votre cousine à Douala, vous dites non.",non
+CANCEL,77,"Après le récapitulatif de l'envoi de 2 500 F à votre grand-mère, vous dites non.",non
+CANCEL,78,"Après le récapitulatif de l'envoi de 3 000 F au propriétaire de la maison, vous dites non.",non
+CANCEL,79,"Après le récapitulatif de l'envoi de 100 000 F à une collègue, Marie, vous dites non.",non
+CANCEL,80,"Après le récapitulatif de l'envoi de 20 000 F à votre tante au village, vous dites non.",non
+CANCEL,81,"Après le récapitulatif de l'envoi de 20 000 F à votre fils à l'internat, vous dites non.",non
+CANCEL,82,"Après le récapitulatif de l'envoi de 10 000 F au propriétaire de la maison, vous dites non.",non
+CANCEL,83,"Après le récapitulatif de l'envoi de 100 000 F à votre grand-mère, vous dites non.",non
+CANCEL,84,"Après le récapitulatif de l'envoi de 3 000 F à votre voisine, vous dites non.",non
+CANCEL,85,"Après le récapitulatif de l'envoi de 15 000 F à votre petit frère, vous dites non.",non
+CANCEL,86,"Après le récapitulatif de l'envoi de 5 000 F à votre voisine, vous dites non.",non
+CANCEL,87,"Après le récapitulatif de l'envoi de 15 000 F à une collègue, Marie, vous dites non.",non
+CANCEL,88,"Après le récapitulatif de l'envoi de 15 000 F au propriétaire de la maison, vous dites non.",non
+CANCEL,89,"Après le récapitulatif de l'envoi de 5 000 F au propriétaire de la maison, vous dites non.",non
+CANCEL,90,"Après le récapitulatif de l'envoi de 25 000 F au propriétaire de la maison, vous dites non.",non
+CANCEL,91,"Après le récapitulatif de l'envoi de 10 000 F au mécanicien, vous dites non.",non
+CANCEL,92,"Après le récapitulatif de l'envoi de 25 000 F à un ami, Paul, vous dites non.",non
+CANCEL,93,"Après le récapitulatif de l'envoi de 3 000 F à votre petit frère, vous dites non.",non
+CANCEL,94,"Après le récapitulatif de l'envoi de 50 000 F au mécanicien, vous dites non.",non
+CANCEL,95,"Après le récapitulatif de l'envoi de 2 500 F à votre fils à l'internat, vous dites non.",non
+CANCEL,96,"Après le récapitulatif de l'envoi de 25 000 F à votre cousine à Douala, vous dites non.",non
+CANCEL,97,"Après le récapitulatif de l'envoi de 100 000 F à votre oncle à Ebolowa, vous dites non.",non
+CANCEL,98,"Après le récapitulatif de l'envoi de 50 000 F à votre grand-mère, vous dites non.",non
+CANCEL,99,"Après le récapitulatif de l'envoi de 2 500 F à votre maman, vous dites non.",non
+CANCEL,100,"Après le récapitulatif de l'envoi de 20 000 F au mécanicien, vous dites non.",non
+AIRTIME_PURCHASE,1,Vous achetez du crédit de 15 000 F pour votre propre numéro.,credit
+AIRTIME_PURCHASE,2,Vous achetez du crédit CAMTEL pour votre petit frère.,credit
+AIRTIME_PURCHASE,3,Vous voulez recharger votre téléphone avant d'appeler votre maman.,credit
+AIRTIME_PURCHASE,4,"Vous demandez des unités MTN pour 20 000 F, après avoir reçu votre salaire.",credit
+AIRTIME_PURCHASE,5,Votre crédit est fini au milieu d'un appel : vous rechargez vite.,credit
+AIRTIME_PURCHASE,6,Vous achetez du crédit pour le numéro de votre maman en donnant ses chiffres.,credit
+AIRTIME_PURCHASE,7,Vous achetez du crédit de 20 000 F pour votre propre numéro.,credit
+AIRTIME_PURCHASE,8,Vous achetez du crédit Orange pour votre oncle à Ebolowa.,credit
+AIRTIME_PURCHASE,9,Vous voulez recharger votre téléphone avant d'appeler votre grand-mère.,credit
+AIRTIME_PURCHASE,10,"Vous demandez des unités CAMTEL pour 15 000 F, avant de voyager.",credit
+AIRTIME_PURCHASE,11,Vous achetez du crédit pour le numéro de votre oncle à Ebolowa en donnant ses chiffres.,credit
+AIRTIME_PURCHASE,12,Vous achetez du crédit de 3 000 F pour votre propre numéro.,credit
+AIRTIME_PURCHASE,13,Vous achetez du crédit Orange pour le propriétaire de la maison.,credit
+AIRTIME_PURCHASE,14,"Vous voulez recharger votre téléphone avant d'appeler un ami, Paul.",credit
+AIRTIME_PURCHASE,15,"Vous demandez des unités CAMTEL pour 25 000 F, pendant que vous êtes au marché.",credit
+AIRTIME_PURCHASE,16,Vous achetez du crédit pour le numéro du mécanicien en donnant ses chiffres.,credit
+AIRTIME_PURCHASE,17,Vous achetez du crédit de 2 500 F pour votre propre numéro.,credit
+AIRTIME_PURCHASE,18,Vous achetez du crédit MTN pour votre maman.,credit
+AIRTIME_PURCHASE,19,Vous voulez recharger votre téléphone avant d'appeler votre voisine.,credit
+AIRTIME_PURCHASE,20,"Vous demandez des unités MTN pour 100 000 F, pendant que vous êtes au marché.",credit
+AIRTIME_PURCHASE,21,"Vous achetez du crédit pour le numéro de une collègue, Marie en donnant ses chiffres.",credit
+AIRTIME_PURCHASE,22,Vous achetez du crédit de 50 000 F pour votre propre numéro.,credit
+AIRTIME_PURCHASE,23,Vous achetez du crédit Orange pour votre fils à l'internat.,credit
+AIRTIME_PURCHASE,24,Vous voulez recharger votre téléphone avant d'appeler votre tante au village.,credit
+AIRTIME_PURCHASE,25,"Vous demandez des unités MTN pour 10 000 F, avant d'aller au marché.",credit
+AIRTIME_PURCHASE,26,Vous achetez du crédit pour le numéro de votre grand-mère en donnant ses chiffres.,credit
+AIRTIME_PURCHASE,27,Vous achetez du crédit de 10 000 F pour votre propre numéro.,credit
+AIRTIME_PURCHASE,28,Vous achetez du crédit CAMTEL pour votre cousine à Douala.,credit
+AIRTIME_PURCHASE,29,Vous voulez recharger votre téléphone avant d'appeler votre fils à l'internat.,credit
+AIRTIME_PURCHASE,30,"Vous demandez des unités MTN pour 10 000 F, pendant que vous êtes au marché.",credit
+AIRTIME_PURCHASE,31,Vous achetez du crédit pour le numéro de votre cousine à Douala en donnant ses chiffres.,credit
+AIRTIME_PURCHASE,32,Vous achetez du crédit de 5 000 F pour votre propre numéro.,credit
+AIRTIME_PURCHASE,33,Vous achetez du crédit MTN pour votre petit frère.,credit
+AIRTIME_PURCHASE,34,Vous voulez recharger votre téléphone avant d'appeler le mécanicien.,credit
+AIRTIME_PURCHASE,35,"Vous demandez des unités Orange pour 50 000 F, pendant que vous êtes au marché.",credit
+AIRTIME_PURCHASE,36,Vous achetez du crédit pour le numéro de votre voisine en donnant ses chiffres.,credit
+AIRTIME_PURCHASE,37,Vous achetez du crédit de 7 500 F pour votre propre numéro.,credit
+AIRTIME_PURCHASE,38,Vous achetez du crédit MTN pour votre fils à l'internat.,credit
+AIRTIME_PURCHASE,39,"Vous voulez recharger votre téléphone avant d'appeler une collègue, Marie.",credit
+AIRTIME_PURCHASE,40,"Vous demandez des unités Orange pour 100 000 F, avant une fête de famille.",credit
+AIRTIME_PURCHASE,41,Vous achetez du crédit pour le numéro de votre fils à l'internat en donnant ses chiffres.,credit
+AIRTIME_PURCHASE,42,Vous achetez du crédit de 25 000 F pour votre propre numéro.,credit
+AIRTIME_PURCHASE,43,Vous achetez du crédit CAMTEL pour votre voisine.,credit
+AIRTIME_PURCHASE,44,Vous voulez recharger votre téléphone avant d'appeler votre petit frère.,credit
+AIRTIME_PURCHASE,45,"Vous demandez des unités Orange pour 7 500 F, avant de payer l'école des enfants.",credit
+AIRTIME_PURCHASE,46,Vous achetez du crédit pour le numéro de votre petit frère en donnant ses chiffres.,credit
+AIRTIME_PURCHASE,47,Vous achetez du crédit de 100 000 F pour votre propre numéro.,credit
+AIRTIME_PURCHASE,48,Vous achetez du crédit CAMTEL pour le propriétaire de la maison.,credit
+AIRTIME_PURCHASE,49,Vous voulez recharger votre téléphone avant d'appeler votre cousine à Douala.,credit
+AIRTIME_PURCHASE,50,"Vous demandez des unités CAMTEL pour 50 000 F, le matin avant le travail.",credit
+AIRTIME_PURCHASE,51,Vous achetez du crédit pour le numéro du propriétaire de la maison en donnant ses chiffres.,credit
+AIRTIME_PURCHASE,52,Vous achetez du crédit MTN pour votre cousine à Douala.,credit
+AIRTIME_PURCHASE,53,Vous voulez recharger votre téléphone avant d'appeler votre oncle à Ebolowa.,credit
+AIRTIME_PURCHASE,54,"Vous demandez des unités Orange pour 2 500 F, le matin avant le travail.",credit
+AIRTIME_PURCHASE,55,"Vous achetez du crédit pour le numéro de un ami, Paul en donnant ses chiffres.",credit
+AIRTIME_PURCHASE,56,Vous achetez du crédit CAMTEL pour votre fils à l'internat.,credit
+AIRTIME_PURCHASE,57,Vous voulez recharger votre téléphone avant d'appeler le propriétaire de la maison.,credit
+AIRTIME_PURCHASE,58,"Vous demandez des unités CAMTEL pour 50 000 F, au retour des champs.",credit
+AIRTIME_PURCHASE,59,Vous achetez du crédit pour le numéro de votre tante au village en donnant ses chiffres.,credit
+AIRTIME_PURCHASE,60,"Vous achetez du crédit MTN pour un ami, Paul.",credit
+AIRTIME_PURCHASE,61,"Vous demandez des unités Orange pour 25 000 F, au retour des champs.",credit
+AIRTIME_PURCHASE,62,Vous achetez du crédit Orange pour votre maman.,credit
+AIRTIME_PURCHASE,63,"Vous demandez des unités Orange pour 25 000 F, avant d'acheter un sac de riz.",credit
+AIRTIME_PURCHASE,64,Vous achetez du crédit MTN pour votre voisine.,credit
+AIRTIME_PURCHASE,65,"Vous demandez des unités Orange pour 20 000 F, avant de payer l'école des enfants.",credit
+AIRTIME_PURCHASE,66,Vous achetez du crédit Orange pour votre voisine.,credit
+AIRTIME_PURCHASE,67,"Vous demandez des unités CAMTEL pour 10 000 F, en fin de mois.",credit
+AIRTIME_PURCHASE,68,Vous achetez du crédit CAMTEL pour votre oncle à Ebolowa.,credit
+AIRTIME_PURCHASE,69,"Vous demandez des unités MTN pour 25 000 F, au retour des champs.",credit
+AIRTIME_PURCHASE,70,Vous achetez du crédit Orange pour votre petit frère.,credit
+AIRTIME_PURCHASE,71,"Vous demandez des unités MTN pour 5 000 F, le matin avant le travail.",credit
+AIRTIME_PURCHASE,72,Vous achetez du crédit MTN pour votre tante au village.,credit
+AIRTIME_PURCHASE,73,"Vous demandez des unités MTN pour 50 000 F, en fin de mois.",credit
+AIRTIME_PURCHASE,74,"Vous achetez du crédit MTN pour une collègue, Marie.",credit
+AIRTIME_PURCHASE,75,"Vous demandez des unités Orange pour 50 000 F, après avoir reçu votre salaire.",credit
+AIRTIME_PURCHASE,76,Vous achetez du crédit Orange pour votre tante au village.,credit
+AIRTIME_PURCHASE,77,"Vous demandez des unités Orange pour 15 000 F, en fin de mois.",credit
+AIRTIME_PURCHASE,78,"Vous achetez du crédit CAMTEL pour une collègue, Marie.",credit
+AIRTIME_PURCHASE,79,"Vous demandez des unités Orange pour 25 000 F, avant d'aller au marché.",credit
+AIRTIME_PURCHASE,80,"Vous achetez du crédit Orange pour un ami, Paul.",credit
+AIRTIME_PURCHASE,81,"Vous demandez des unités CAMTEL pour 50 000 F, pendant que vous êtes au marché.",credit
+AIRTIME_PURCHASE,82,Vous achetez du crédit Orange pour votre cousine à Douala.,credit
+AIRTIME_PURCHASE,83,"Vous demandez des unités Orange pour 50 000 F, le matin avant le travail.",credit
+AIRTIME_PURCHASE,84,Vous achetez du crédit CAMTEL pour le mécanicien.,credit
+AIRTIME_PURCHASE,85,"Vous demandez des unités CAMTEL pour 20 000 F, pendant que vous êtes au marché.",credit
+AIRTIME_PURCHASE,86,Vous achetez du crédit CAMTEL pour votre grand-mère.,credit
+AIRTIME_PURCHASE,87,"Vous demandez des unités Orange pour 5 000 F, avant de voyager.",credit
+AIRTIME_PURCHASE,88,Vous achetez du crédit Orange pour votre grand-mère.,credit
+AIRTIME_PURCHASE,89,"Vous demandez des unités MTN pour 7 500 F, après avoir reçu votre salaire.",credit
+AIRTIME_PURCHASE,90,Vous achetez du crédit MTN pour le mécanicien.,credit
+AIRTIME_PURCHASE,91,"Vous demandez des unités CAMTEL pour 7 500 F, avant une fête de famille.",credit
+AIRTIME_PURCHASE,92,Vous achetez du crédit Orange pour le mécanicien.,credit
+AIRTIME_PURCHASE,93,"Vous demandez des unités MTN pour 50 000 F, le matin avant le travail.",credit
+AIRTIME_PURCHASE,94,Vous achetez du crédit CAMTEL pour votre maman.,credit
+AIRTIME_PURCHASE,95,"Vous demandez des unités MTN pour 10 000 F, avant de voyager.",credit
+AIRTIME_PURCHASE,96,"Vous achetez du crédit CAMTEL pour un ami, Paul.",credit
+AIRTIME_PURCHASE,97,"Vous demandez des unités MTN pour 20 000 F, au retour des champs.",credit
+AIRTIME_PURCHASE,98,"Vous achetez du crédit Orange pour une collègue, Marie.",credit
+AIRTIME_PURCHASE,99,"Vous demandez des unités CAMTEL pour 25 000 F, avant d'acheter un sac de riz.",credit
+AIRTIME_PURCHASE,100,Vous achetez du crédit CAMTEL pour votre tante au village.,credit
+BILL_PAYMENT,1,Vous payez votre facture de téléphone fixe (CAMTEL).,facture
+BILL_PAYMENT,2,On va vous couper le courant ou l'eau : vous payez vite la facture d'eau (CAMWATER).,facture
+BILL_PAYMENT,3,"Vous payez la facture de téléphone fixe (CAMTEL) de un ami, Paul.",facture
+BILL_PAYMENT,4,Vous voulez régler l'abonnement d'électricité (ENEO) après avoir reçu votre salaire.,facture
+BILL_PAYMENT,5,Vous donnez le numéro de la facture de téléphone fixe (CAMTEL) et demandez de la payer.,facture
+BILL_PAYMENT,6,Vous payez votre facture d'eau (CAMWATER).,facture
+BILL_PAYMENT,7,On va vous couper le courant ou l'eau : vous payez vite la facture de télévision (CANAL).,facture
+BILL_PAYMENT,8,Vous payez la facture de téléphone fixe (CAMTEL) de votre maman.,facture
+BILL_PAYMENT,9,Vous voulez régler l'abonnement d'eau (CAMWATER) le matin avant le travail.,facture
+BILL_PAYMENT,10,Vous donnez le numéro de la facture de télévision (CANAL) et demandez de la payer.,facture
+BILL_PAYMENT,11,Vous payez votre facture d'électricité (ENEO).,facture
+BILL_PAYMENT,12,On va vous couper le courant ou l'eau : vous payez vite la facture de téléphone fixe (CAMTEL).,facture
+BILL_PAYMENT,13,"Vous payez la facture d'eau (CAMWATER) de un ami, Paul.",facture
+BILL_PAYMENT,14,Vous voulez régler l'abonnement de télévision (CANAL) en fin de mois.,facture
+BILL_PAYMENT,15,Vous donnez le numéro de la facture d'eau (CAMWATER) et demandez de la payer.,facture
+BILL_PAYMENT,16,Vous payez votre facture de télévision (CANAL).,facture
+BILL_PAYMENT,17,On va vous couper le courant ou l'eau : vous payez vite la facture d'électricité (ENEO).,facture
+BILL_PAYMENT,18,Vous payez la facture d'eau (CAMWATER) de votre cousine à Douala.,facture
+BILL_PAYMENT,19,Vous voulez régler l'abonnement de téléphone fixe (CAMTEL) pendant que vous êtes au marché.,facture
+BILL_PAYMENT,20,Vous donnez le numéro de la facture d'électricité (ENEO) et demandez de la payer.,facture
+BILL_PAYMENT,21,Vous payez la facture de téléphone fixe (CAMTEL) du propriétaire de la maison.,facture
+BILL_PAYMENT,22,Vous voulez régler l'abonnement d'eau (CAMWATER) avant de voyager.,facture
+BILL_PAYMENT,23,Vous payez la facture de télévision (CANAL) du propriétaire de la maison.,facture
+BILL_PAYMENT,24,Vous voulez régler l'abonnement de télévision (CANAL) pendant que vous êtes au marché.,facture
+BILL_PAYMENT,25,"Vous payez la facture de télévision (CANAL) de un ami, Paul.",facture
+BILL_PAYMENT,26,Vous voulez régler l'abonnement d'électricité (ENEO) avant une fête de famille.,facture
+BILL_PAYMENT,27,Vous payez la facture d'électricité (ENEO) du mécanicien.,facture
+BILL_PAYMENT,28,Vous voulez régler l'abonnement d'électricité (ENEO) le matin avant le travail.,facture
+BILL_PAYMENT,29,Vous payez la facture de télévision (CANAL) de votre tante au village.,facture
+BILL_PAYMENT,30,Vous voulez régler l'abonnement de téléphone fixe (CAMTEL) avant d'aller au marché.,facture
+BILL_PAYMENT,31,Vous payez la facture de téléphone fixe (CAMTEL) de votre petit frère.,facture
+BILL_PAYMENT,32,Vous voulez régler l'abonnement de téléphone fixe (CAMTEL) au retour des champs.,facture
+BILL_PAYMENT,33,Vous payez la facture de téléphone fixe (CAMTEL) du mécanicien.,facture
+BILL_PAYMENT,34,Vous voulez régler l'abonnement d'électricité (ENEO) avant d'acheter un sac de riz.,facture
+BILL_PAYMENT,35,Vous payez la facture de téléphone fixe (CAMTEL) de votre voisine.,facture
+BILL_PAYMENT,36,Vous voulez régler l'abonnement de télévision (CANAL) avant de payer l'école des enfants.,facture
+BILL_PAYMENT,37,Vous payez la facture d'eau (CAMWATER) de votre tante au village.,facture
+BILL_PAYMENT,38,Vous voulez régler l'abonnement de télévision (CANAL) avant d'acheter un sac de riz.,facture
+BILL_PAYMENT,39,Vous payez la facture d'eau (CAMWATER) de votre maman.,facture
+BILL_PAYMENT,40,Vous voulez régler l'abonnement d'eau (CAMWATER) en fin de mois.,facture
+BILL_PAYMENT,41,Vous payez la facture de télévision (CANAL) de votre maman.,facture
+BILL_PAYMENT,42,Vous voulez régler l'abonnement de téléphone fixe (CAMTEL) le matin avant le travail.,facture
+BILL_PAYMENT,43,Vous payez la facture d'eau (CAMWATER) de votre voisine.,facture
+BILL_PAYMENT,44,Vous voulez régler l'abonnement de téléphone fixe (CAMTEL) avant une fête de famille.,facture
+BILL_PAYMENT,45,Vous payez la facture d'électricité (ENEO) de votre fils à l'internat.,facture
+BILL_PAYMENT,46,Vous voulez régler l'abonnement d'électricité (ENEO) avant de voyager.,facture
+BILL_PAYMENT,47,Vous payez la facture d'électricité (ENEO) de votre tante au village.,facture
+BILL_PAYMENT,48,Vous voulez régler l'abonnement d'eau (CAMWATER) avant d'acheter un sac de riz.,facture
+BILL_PAYMENT,49,Vous payez la facture d'électricité (ENEO) du propriétaire de la maison.,facture
+BILL_PAYMENT,50,Vous voulez régler l'abonnement d'électricité (ENEO) en fin de mois.,facture
+BILL_PAYMENT,51,Vous payez la facture d'électricité (ENEO) de votre petit frère.,facture
+BILL_PAYMENT,52,Vous voulez régler l'abonnement d'eau (CAMWATER) avant une fête de famille.,facture
+BILL_PAYMENT,53,Vous payez la facture d'eau (CAMWATER) de votre grand-mère.,facture
+BILL_PAYMENT,54,Vous voulez régler l'abonnement de téléphone fixe (CAMTEL) avant d'acheter un sac de riz.,facture
+BILL_PAYMENT,55,Vous payez la facture d'eau (CAMWATER) de votre oncle à Ebolowa.,facture
+BILL_PAYMENT,56,Vous voulez régler l'abonnement d'eau (CAMWATER) pendant que vous êtes au marché.,facture
+BILL_PAYMENT,57,"Vous payez la facture d'électricité (ENEO) de un ami, Paul.",facture
+BILL_PAYMENT,58,Vous voulez régler l'abonnement de télévision (CANAL) avant une fête de famille.,facture
+BILL_PAYMENT,59,Vous payez la facture de téléphone fixe (CAMTEL) de votre oncle à Ebolowa.,facture
+BILL_PAYMENT,60,Vous voulez régler l'abonnement de télévision (CANAL) le matin avant le travail.,facture
+BILL_PAYMENT,61,Vous payez la facture de télévision (CANAL) du mécanicien.,facture
+BILL_PAYMENT,62,Vous voulez régler l'abonnement d'eau (CAMWATER) avant d'aller au marché.,facture
+BILL_PAYMENT,63,Vous payez la facture d'eau (CAMWATER) de votre petit frère.,facture
+BILL_PAYMENT,64,Vous voulez régler l'abonnement d'eau (CAMWATER) avant de payer l'école des enfants.,facture
+BILL_PAYMENT,65,Vous payez la facture de téléphone fixe (CAMTEL) de votre grand-mère.,facture
+BILL_PAYMENT,66,Vous voulez régler l'abonnement de téléphone fixe (CAMTEL) avant de payer l'école des enfants.,facture
+BILL_PAYMENT,67,Vous payez la facture de télévision (CANAL) de votre grand-mère.,facture
+BILL_PAYMENT,68,Vous voulez régler l'abonnement d'électricité (ENEO) pendant que vous êtes au marché.,facture
+BILL_PAYMENT,69,Vous payez la facture de télévision (CANAL) de votre oncle à Ebolowa.,facture
+BILL_PAYMENT,70,Vous voulez régler l'abonnement d'électricité (ENEO) au retour des champs.,facture
+BILL_PAYMENT,71,Vous payez la facture d'électricité (ENEO) de votre oncle à Ebolowa.,facture
+BILL_PAYMENT,72,Vous voulez régler l'abonnement de télévision (CANAL) au retour des champs.,facture
+BILL_PAYMENT,73,Vous payez la facture de télévision (CANAL) de votre petit frère.,facture
+BILL_PAYMENT,74,Vous voulez régler l'abonnement de télévision (CANAL) avant de voyager.,facture
+BILL_PAYMENT,75,Vous payez la facture de télévision (CANAL) de votre fils à l'internat.,facture
+BILL_PAYMENT,76,Vous voulez régler l'abonnement d'électricité (ENEO) avant d'aller au marché.,facture
+BILL_PAYMENT,77,Vous payez la facture d'électricité (ENEO) de votre maman.,facture
+BILL_PAYMENT,78,Vous voulez régler l'abonnement de télévision (CANAL) avant d'aller au marché.,facture
+BILL_PAYMENT,79,Vous payez la facture d'électricité (ENEO) de votre cousine à Douala.,facture
+BILL_PAYMENT,80,Vous voulez régler l'abonnement d'eau (CAMWATER) au retour des champs.,facture
+BILL_PAYMENT,81,Vous payez la facture d'eau (CAMWATER) du mécanicien.,facture
+BILL_PAYMENT,82,Vous voulez régler l'abonnement de téléphone fixe (CAMTEL) après avoir reçu votre salaire.,facture
+BILL_PAYMENT,83,Vous payez la facture de téléphone fixe (CAMTEL) de votre fils à l'internat.,facture
+BILL_PAYMENT,84,Vous voulez régler l'abonnement de téléphone fixe (CAMTEL) en fin de mois.,facture
+BILL_PAYMENT,85,Vous payez la facture de téléphone fixe (CAMTEL) de votre tante au village.,facture
+BILL_PAYMENT,86,Vous voulez régler l'abonnement de téléphone fixe (CAMTEL) avant de voyager.,facture
+BILL_PAYMENT,87,"Vous payez la facture d'électricité (ENEO) de une collègue, Marie.",facture
+BILL_PAYMENT,88,Vous voulez régler l'abonnement d'eau (CAMWATER) après avoir reçu votre salaire.,facture
+BILL_PAYMENT,89,"Vous payez la facture d'eau (CAMWATER) de une collègue, Marie.",facture
+BILL_PAYMENT,90,Vous voulez régler l'abonnement d'électricité (ENEO) avant de payer l'école des enfants.,facture
+BILL_PAYMENT,91,"Vous payez la facture de télévision (CANAL) de une collègue, Marie.",facture
+BILL_PAYMENT,92,Vous voulez régler l'abonnement de télévision (CANAL) après avoir reçu votre salaire.,facture
+BILL_PAYMENT,93,Vous payez la facture d'eau (CAMWATER) du propriétaire de la maison.,facture
+BILL_PAYMENT,94,"Vous payez la facture de téléphone fixe (CAMTEL) de une collègue, Marie.",facture
+BILL_PAYMENT,95,Vous payez la facture d'eau (CAMWATER) de votre fils à l'internat.,facture
+BILL_PAYMENT,96,Vous payez la facture de téléphone fixe (CAMTEL) de votre cousine à Douala.,facture
+BILL_PAYMENT,97,Vous payez la facture d'électricité (ENEO) de votre voisine.,facture
+BILL_PAYMENT,98,Vous payez la facture d'électricité (ENEO) de votre grand-mère.,facture
+BILL_PAYMENT,99,Vous payez la facture de télévision (CANAL) de votre voisine.,facture
+BILL_PAYMENT,100,Vous payez la facture de télévision (CANAL) de votre cousine à Douala.,facture
+UNKNOWN,1,Vous demandez à la machine le temps qu'il fera cette semaine.,inconnue
+UNKNOWN,2,Vous saluez seulement et demandez des nouvelles de la famille.,saluer
+UNKNOWN,3,Vous demandez le résultat du match de football hier.,inconnue
+UNKNOWN,4,"Vous parlez d'autre chose que la banque, par exemple du prix du manioc au marché.",inconnue
+UNKNOWN,5,"Vous demandez un prêt de 100 000 F pour la ration du mois, à rembourser plus tard.",inconnue
+UNKNOWN,6,Vous demandez l'adresse de l'agence la plus proche.,inconnue
+UNKNOWN,7,"Vous racontez un souci sans rien demander de précis, à propos de votre cousine à Douala.",inconnue
+UNKNOWN,8,Vous demandez à la machine le temps qu'il fera ce mois-ci.,inconnue
+UNKNOWN,9,Vous demandez le résultat du match de football ce mois-ci.,inconnue
+UNKNOWN,10,"Vous demandez un prêt de 2 500 F pour les médicaments, à rembourser plus tard.",inconnue
+UNKNOWN,11,"Vous racontez un souci sans rien demander de précis, à propos de une collègue, Marie.",inconnue
+UNKNOWN,12,Vous demandez à la machine le temps qu'il fera les sept derniers jours.,inconnue
+UNKNOWN,13,Vous demandez le résultat du match de football cette semaine.,inconnue
+UNKNOWN,14,"Vous demandez un prêt de 7 500 F pour la ration du mois, à rembourser plus tard.",inconnue
+UNKNOWN,15,"Vous racontez un souci sans rien demander de précis, à propos de un ami, Paul.",inconnue
+UNKNOWN,16,Vous demandez à la machine le temps qu'il fera depuis le début du mois.,inconnue
+UNKNOWN,17,Vous demandez le résultat du match de football les sept derniers jours.,inconnue
+UNKNOWN,18,"Vous demandez un prêt de 2 500 F pour une tontine, à rembourser plus tard.",inconnue
+UNKNOWN,19,"Vous racontez un souci sans rien demander de précis, à propos de votre voisine.",inconnue
+UNKNOWN,20,Vous demandez à la machine le temps qu'il fera hier.,inconnue
+UNKNOWN,21,Vous demandez le résultat du match de football le mois dernier.,inconnue
+UNKNOWN,22,"Vous demandez un prêt de 10 000 F pour réparer la moto, à rembourser plus tard.",inconnue
+UNKNOWN,23,"Vous racontez un souci sans rien demander de précis, à propos de votre oncle à Ebolowa.",inconnue
+UNKNOWN,24,Vous demandez à la machine le temps qu'il fera aujourd'hui.,inconnue
+UNKNOWN,25,Vous demandez le résultat du match de football depuis lundi.,inconnue
+UNKNOWN,26,"Vous demandez un prêt de 5 000 F pour un deuil, à rembourser plus tard.",inconnue
+UNKNOWN,27,"Vous racontez un souci sans rien demander de précis, à propos de votre fils à l'internat.",inconnue
+UNKNOWN,28,Vous demandez à la machine le temps qu'il fera le mois dernier.,inconnue
+UNKNOWN,29,Vous demandez le résultat du match de football aujourd'hui.,inconnue
+UNKNOWN,30,"Vous demandez un prêt de 10 000 F pour une tontine, à rembourser plus tard.",inconnue
+UNKNOWN,31,"Vous racontez un souci sans rien demander de précis, à propos de votre petit frère.",inconnue
+UNKNOWN,32,Vous demandez à la machine le temps qu'il fera depuis lundi.,inconnue
+UNKNOWN,33,Vous demandez le résultat du match de football depuis le début du mois.,inconnue
+UNKNOWN,34,"Vous demandez un prêt de 15 000 F pour l'école, à rembourser plus tard.",inconnue
+UNKNOWN,35,"Vous racontez un souci sans rien demander de précis, à propos de votre tante au village.",inconnue
+UNKNOWN,36,"Vous demandez un prêt de 20 000 F pour le transport, à rembourser plus tard.",inconnue
+UNKNOWN,37,"Vous racontez un souci sans rien demander de précis, à propos de votre maman.",inconnue
+UNKNOWN,38,"Vous demandez un prêt de 25 000 F pour une tontine, à rembourser plus tard.",inconnue
+UNKNOWN,39,"Vous racontez un souci sans rien demander de précis, à propos du mécanicien.",inconnue
+UNKNOWN,40,"Vous demandez un prêt de 25 000 F pour un deuil, à rembourser plus tard.",inconnue
+UNKNOWN,41,"Vous racontez un souci sans rien demander de précis, à propos du propriétaire de la maison.",inconnue
+UNKNOWN,42,"Vous demandez un prêt de 3 000 F pour un deuil, à rembourser plus tard.",inconnue
+UNKNOWN,43,"Vous racontez un souci sans rien demander de précis, à propos de votre grand-mère.",inconnue
+UNKNOWN,44,"Vous demandez un prêt de 5 000 F pour les médicaments, à rembourser plus tard.",inconnue
+UNKNOWN,45,"Vous demandez un prêt de 25 000 F pour un mariage, à rembourser plus tard.",inconnue
+UNKNOWN,46,"Vous demandez un prêt de 15 000 F pour l'hôpital, à rembourser plus tard.",inconnue
+UNKNOWN,47,"Vous demandez un prêt de 7 500 F pour le transport, à rembourser plus tard.",inconnue
+UNKNOWN,48,"Vous demandez un prêt de 2 500 F pour réparer la moto, à rembourser plus tard.",inconnue
+UNKNOWN,49,"Vous demandez un prêt de 7 500 F pour les médicaments, à rembourser plus tard.",inconnue
+UNKNOWN,50,"Vous demandez un prêt de 2 500 F pour un mariage, à rembourser plus tard.",inconnue
+UNKNOWN,51,"Vous demandez un prêt de 100 000 F pour réparer la moto, à rembourser plus tard.",inconnue
+UNKNOWN,52,"Vous demandez un prêt de 50 000 F pour un mariage, à rembourser plus tard.",inconnue
+UNKNOWN,53,"Vous demandez un prêt de 10 000 F pour un mariage, à rembourser plus tard.",inconnue
+UNKNOWN,54,"Vous demandez un prêt de 7 500 F pour une tontine, à rembourser plus tard.",inconnue
+UNKNOWN,55,"Vous demandez un prêt de 10 000 F pour les médicaments, à rembourser plus tard.",inconnue
+UNKNOWN,56,"Vous demandez un prêt de 20 000 F pour les médicaments, à rembourser plus tard.",inconnue
+UNKNOWN,57,"Vous demandez un prêt de 100 000 F pour un deuil, à rembourser plus tard.",inconnue
+UNKNOWN,58,"Vous demandez un prêt de 25 000 F pour le loyer, à rembourser plus tard.",inconnue
+UNKNOWN,59,"Vous demandez un prêt de 25 000 F pour l'école, à rembourser plus tard.",inconnue
+UNKNOWN,60,"Vous demandez un prêt de 3 000 F pour le loyer, à rembourser plus tard.",inconnue
+UNKNOWN,61,"Vous demandez un prêt de 5 000 F pour une tontine, à rembourser plus tard.",inconnue
+UNKNOWN,62,"Vous demandez un prêt de 3 000 F pour les médicaments, à rembourser plus tard.",inconnue
+UNKNOWN,63,"Vous demandez un prêt de 2 500 F pour la ration du mois, à rembourser plus tard.",inconnue
+UNKNOWN,64,"Vous demandez un prêt de 7 500 F pour l'hôpital, à rembourser plus tard.",inconnue
+UNKNOWN,65,"Vous demandez un prêt de 20 000 F pour un mariage, à rembourser plus tard.",inconnue
+UNKNOWN,66,"Vous demandez un prêt de 15 000 F pour la ration du mois, à rembourser plus tard.",inconnue
+UNKNOWN,67,"Vous demandez un prêt de 5 000 F pour l'école, à rembourser plus tard.",inconnue
+UNKNOWN,68,"Vous demandez un prêt de 5 000 F pour un mariage, à rembourser plus tard.",inconnue
+UNKNOWN,69,"Vous demandez un prêt de 10 000 F pour un deuil, à rembourser plus tard.",inconnue
+UNKNOWN,70,"Vous demandez un prêt de 20 000 F pour une tontine, à rembourser plus tard.",inconnue
+UNKNOWN,71,"Vous demandez un prêt de 10 000 F pour l'école, à rembourser plus tard.",inconnue
+UNKNOWN,72,"Vous demandez un prêt de 100 000 F pour le loyer, à rembourser plus tard.",inconnue
+UNKNOWN,73,"Vous demandez un prêt de 100 000 F pour une tontine, à rembourser plus tard.",inconnue
+UNKNOWN,74,"Vous demandez un prêt de 20 000 F pour un deuil, à rembourser plus tard.",inconnue
+UNKNOWN,75,"Vous demandez un prêt de 50 000 F pour les médicaments, à rembourser plus tard.",inconnue
+UNKNOWN,76,"Vous demandez un prêt de 15 000 F pour une tontine, à rembourser plus tard.",inconnue
+UNKNOWN,77,"Vous demandez un prêt de 50 000 F pour un deuil, à rembourser plus tard.",inconnue
+UNKNOWN,78,"Vous demandez un prêt de 15 000 F pour un mariage, à rembourser plus tard.",inconnue
+UNKNOWN,79,"Vous demandez un prêt de 20 000 F pour le loyer, à rembourser plus tard.",inconnue
+UNKNOWN,80,"Vous demandez un prêt de 3 000 F pour le transport, à rembourser plus tard.",inconnue
+UNKNOWN,81,"Vous demandez un prêt de 25 000 F pour les médicaments, à rembourser plus tard.",inconnue
+UNKNOWN,82,"Vous demandez un prêt de 50 000 F pour le loyer, à rembourser plus tard.",inconnue
+UNKNOWN,83,"Vous demandez un prêt de 2 500 F pour le transport, à rembourser plus tard.",inconnue
+UNKNOWN,84,"Vous demandez un prêt de 5 000 F pour l'hôpital, à rembourser plus tard.",inconnue
+UNKNOWN,85,"Vous demandez un prêt de 2 500 F pour l'hôpital, à rembourser plus tard.",inconnue
+UNKNOWN,86,"Vous demandez un prêt de 100 000 F pour l'école, à rembourser plus tard.",inconnue
+UNKNOWN,87,"Vous demandez un prêt de 7 500 F pour le loyer, à rembourser plus tard.",inconnue
+UNKNOWN,88,"Vous demandez un prêt de 50 000 F pour l'hôpital, à rembourser plus tard.",inconnue
+UNKNOWN,89,"Vous demandez un prêt de 20 000 F pour l'hôpital, à rembourser plus tard.",inconnue
+UNKNOWN,90,"Vous demandez un prêt de 10 000 F pour la ration du mois, à rembourser plus tard.",inconnue
+UNKNOWN,91,"Vous demandez un prêt de 5 000 F pour la ration du mois, à rembourser plus tard.",inconnue
+UNKNOWN,92,"Vous demandez un prêt de 25 000 F pour réparer la moto, à rembourser plus tard.",inconnue
+UNKNOWN,93,"Vous demandez un prêt de 50 000 F pour une tontine, à rembourser plus tard.",inconnue
+UNKNOWN,94,"Vous demandez un prêt de 15 000 F pour le transport, à rembourser plus tard.",inconnue
+UNKNOWN,95,"Vous demandez un prêt de 5 000 F pour le loyer, à rembourser plus tard.",inconnue
+UNKNOWN,96,"Vous demandez un prêt de 100 000 F pour les médicaments, à rembourser plus tard.",inconnue
+UNKNOWN,97,"Vous demandez un prêt de 20 000 F pour réparer la moto, à rembourser plus tard.",inconnue
+UNKNOWN,98,"Vous demandez un prêt de 15 000 F pour le loyer, à rembourser plus tard.",inconnue
+UNKNOWN,99,"Vous demandez un prêt de 3 000 F pour l'hôpital, à rembourser plus tard.",inconnue
+UNKNOWN,100,"Vous demandez un prêt de 20 000 F pour l'école, à rembourser plus tard.",inconnue

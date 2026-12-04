@@ -1,0 +1,15 @@
+libelle,intention
+Envoyer de l'argent,transfert
+Corriger l'envoi (autre montant ou autre personne),corriger
+Annuler,annuler
+Confirmer (oui),oui
+Refuser (non),non
+Voir le solde,solde
+Demander les frais,frais
+Voir les opérations passées,historique
+Acheter du crédit,credit
+Payer une facture,facture
+Faire expliquer un mot,expliquer
+Changer de langue,langue
+Phrase floue : la machine doit poser une question,inconnue
+Autre demande que la machine ne fait pas,inconnue

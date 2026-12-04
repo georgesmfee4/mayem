@@ -30,7 +30,12 @@ export const telephone = (numero: string) => numero.replace(/^(\d{3})(\d{2})(\d{
 export const date = (iso: string) => iso.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1');
 export const pourcentage = (taux: number) => `${String(Math.round(taux * 10000) / 100).replace('.', ',')} %`;
 
-export interface Reponses { rendre(morceau: Morceau, langue: string, canal?: string): Rendu }
+export interface Reponses {
+  rendre(morceau: Morceau, langue: string, canal?: string): Rendu;
+  // La traduction validée, cases comprises, que Mayem dit pour cette référence sur ce canal : celle que les locuteurs
+  // enregistrent pour le téléphone. Aucune (seul le moteur la trouverait, valeurs remplies) : rien à enregistrer d'avance
+  modele(ref: string, langue: string, canal?: string): string | null;
+}
 // Version validée d'une réponse pour un canal (USSD court, SMS, voix), tirée du tableur des réponses
 export interface Variante { ref: string; canal: string; cible: string }
 
@@ -40,6 +45,7 @@ export function creerReponses(modeles: Modele[], explications: Explication[], pa
   const textes = new Map<string, string>(modeles.map((m) => [m.ref, m.fr]));
   for (const e of explications) textes.set(e.ref, `${e.explication_fr} ${e.exemple}`.trim());
   const valideesParModele = new Map(pack.phrases.filter((p) => p.valide && p.cible && /\{\w+\}/.test(p.fr)).map((p) => [normaliser(p.fr), p.cible]));
+  const valideesParFrancais = new Map(pack.phrases.filter((p) => p.valide && p.cible).map((p) => [normaliser(p.fr), p.cible]));
 
   function remplir(ref: string, valeurs: Record<string, string> = {}): string {
     const modele = textes.get(ref);
@@ -96,6 +102,11 @@ export function creerReponses(modeles: Modele[], explications: Explication[], pa
       if (rendu.traduit || langue === 'fr' || !morceau.repli) return rendu;
       if (!Array.isArray(morceau.repli)) return reponses.rendre(morceau.repli, langue, canal);
       return tous(morceau.repli) || rendu;
+    },
+    modele(ref, langue, canal) {
+      const francais = textes.get(ref);
+      if (langue !== pack.langue || francais === undefined) return null;
+      return fixes.get(ref) ?? (canal ? parCanal.get(`${ref}|${canal}`) : undefined) ?? valideesParFrancais.get(normaliser(francais)) ?? null;
     },
   };
   return reponses;

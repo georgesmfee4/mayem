@@ -7,6 +7,7 @@
   "license": "UNLICENSED",
   "author": "Équipe Mayem",
   "scripts": {
+    "extension:assistant": "node tools/extension-assistant.js",
     "import": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/import.js",
     "lexique": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/lexique.js",
     "pack": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/build-pack.js",
@@ -25,6 +26,7 @@
     "conversation": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/conversation.js",
     "passerelle": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/passerelle.js",
     "deployer:passerelle": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/deployer-passerelle.js",
+    "controle:banque": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/controle-banque.js",
     "declarer": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/declarer.js",
     "mesure": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/mesure-comprehension.js",
     "build": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/compile.js",

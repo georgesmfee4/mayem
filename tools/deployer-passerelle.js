@@ -23,7 +23,8 @@ export async function donneesEnLigne(cheminProfil) {
   const code = choisirLangue(profil.langue !== 'fr' ? profil.langue : undefined);
   const interne = lireJson(dossier(code) + 'pack.json');
   const pack = await versPublic(interne);
-  const donnees = { contexte: donneesDuContexte(code, { pack }), profil, langues: [{ code: 'fr', nom: 'Français' }, { code, nom: pack.nom }] };
+  // Les voix ne partent pas encore : le Worker ne sert pas leurs fichiers, et une réponse n'annonce jamais un fichier introuvable
+  const donnees = { contexte: { ...donneesDuContexte(code, { pack }), voix: [] }, profil, langues: [{ code: 'fr', nom: 'Français' }, { code, nom: pack.nom }] };
   // Aucun nom de traducteur ne part, ni dans le pack ni ailleurs dans les données
   const brut = JSON.stringify(donnees);
   const presents = nomsInternes(interne).filter((nom) => nom.length > 2 && brut.includes(nom));

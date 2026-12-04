@@ -1,6 +1,7 @@
 ref,intention,priorite,critique,fr,canaux,max_ussd,reprise,a_noter
 RF001,accueil,P1,0,Bonjour {name}. Que voulez-vous faire ?,"complet,ussd,sms,voix",80,,
 RF002,accueil,P1,0,Dites ou tapez ce que vous voulez faire.,"complet,voix",0,,
+RF003,accueil,P1,0,Bonjour,"complet,ussd,sms,voix",30,A03,
 RF010,solde,P1,1,Votre solde est de {amount},"complet,ussd,sms,voix",80,X08,
 RF011,solde,P1,1,Votre solde disponible au {date} est de {amount}.,"complet,ussd,sms,voix",90,,
 RF012,solde,P1,1,"Après cette opération, il vous restera {amount}.","complet,ussd,sms,voix",80,,
@@ -25,10 +26,12 @@ RF035,transfert,P1,1,Votre nouveau solde est de {amount}.,"complet,ussd,sms,voix
 RF036,securite,P1,1,"Pour valider, entrez votre code PIN.","complet,ussd,sms,voix",50,,
 RF037,transfert,P1,1,Vous allez envoyer {amount} au {phone}. Frais : {fee}. Total qui sera retiré de votre compte : {amount_2}. Confirmez-vous ?,"complet,ussd,sms,voix",150,,"Comme RF032, pour un numéro qui n'est pas dans le carnet (pas de nom). Rien n'est encore retiré : même terme que RF032 pour le total."
 RF038,transfert,P1,1,C'est fait. Vous avez envoyé {amount} au {phone}. Référence : {ref}.,"complet,ussd,sms,voix",90,,"Comme RF034, pour un numéro qui n'est pas dans le carnet (pas de nom)."
+RF039,transfert,P1,1,"Pour modifier le bénéficiaire, tapez 3. Pour modifier le montant, tapez 4.","complet,voix",90,,"Suit RF033 au récapitulatif d'un envoi. Sur l'USSD, les menus U40 et U41."
 RF040,correction,P1,1,"D'accord, je corrige : {amount} au lieu de {amount_2}.","complet,ussd,sms,voix",70,,"{amount} est le nouveau montant, {amount_2} l'ancien."
 RF041,correction,P1,1,"D'accord, je corrige : vous envoyez maintenant à {name}.","complet,ussd,sms,voix",70,,
 RF042,correction,P1,1,"D'accord, je corrige le numéro : {phone}.","complet,ussd,sms,voix",60,,
 RF043,correction,P2,0,Voici l'opération corrigée.,"complet,ussd,sms,voix",40,,
+RF045,correction,P1,1,Que voulez-vous modifier : le montant ou le bénéficiaire ? Donnez la nouvelle valeur.,"complet,ussd,sms,voix",90,,"Correction sans nouvelle valeur ni valeur nommée. La réponse peut être un montant, un nom ou un numéro."
 RF044,correction,P1,1,D'accord. Quel est le bon numéro ?,"complet,ussd,sms,voix",40,,
 RF050,ambigu,P1,1,Vous avez plusieurs contacts nommés {name}. Lequel voulez-vous ?,"complet,ussd,sms,voix",80,,La liste des contacts suit ce message.
 RF051,ambigu,P1,1,Vous n'avez pas dit le montant. Combien voulez-vous envoyer à {name} ?,"complet,ussd,sms,voix",90,,
@@ -69,6 +72,9 @@ RF111,aide,P2,0,Je répète.,"complet,voix",0,,
 RF112,terminer,P1,0,Merci. À bientôt.,"complet,ussd,sms,voix",30,,
 RF113,attente,P2,0,"Un instant, je vérifie.","complet,voix",0,,Pendant que le service répond.
 RF114,securite,P1,1,"Ne donnez jamais votre code PIN à personne, même à un agent de la banque.","complet,ussd,sms,voix",90,,
+RF115,apprendre,P2,0,"D'accord. Pour vous, « {word} » voudra dire :","complet,ussd,sms,voix",60,,"La demande que le mot remplace suit ce message (libellé du menu). Appris pour ce numéro seulement, jamais pour les autres."
+RF116,apprendre,P2,0,"Je ne sais pas quel mot retenir. Redites votre demande autrement, puis écrivez « retiens » quand je l'ai comprise.","complet,ussd,sms,voix",120,,"Seul un mot que Mayem ne connaît pas peut être appris."
+RF117,apprendre,P2,0,"D'accord, j'ai oublié les mots que vous m'aviez appris.","complet,ussd,sms,voix",60,,
 RF120,aide,P1,0,"J'ai compris votre demande, mais je ne peux pas encore la faire ici.","complet,ussd,sms,voix",70,,Demande comprise mais que ce service ne propose pas encore.
 RF130,transfert,P1,1,Vous allez envoyer {amount} à {name},"complet,ussd,sms,voix",60,X13,Ligne du récapitulatif affiché ligne à ligne tant que RF032 ou RF037 n'a pas de traduction validée.
 RF131,transfert,P1,1,Montant : {amount},"complet,ussd,sms,voix",40,R02,Ligne du récapitulatif affiché ligne à ligne tant que RF032 ou RF037 n'a pas de traduction validée.
@@ -77,3 +83,8 @@ RF133,transfert,P1,1,Frais de l'opération : {amount},"complet,ussd,sms,voix",50
 RF134,transfert,P1,1,Total à débiter : {amount},"complet,ussd,sms,voix",50,F11,Ligne du récapitulatif affiché ligne à ligne tant que RF032 ou RF037 n'a pas de traduction validée.
 RF135,transfert,P1,1,Transfert effectué,"complet,ussd,sms,voix",30,C01,Affiché avec RF136 tant que RF034 ou RF038 n'a pas de traduction validée.
 RF136,transfert,P1,1,Référence de l'opération : {ref},"complet,ussd,sms,voix",50,X19,Affiché avec RF135 tant que RF034 ou RF038 n'a pas de traduction validée.
+RF138,retrait,P1,1,Vous allez retirer {amount}.,"complet,ussd,sms,voix",40,,"Récapitulatif d'un retrait : suivent les frais et le total à débiter."
+RF139,retrait,P1,1,Retrait de {amount} effectué. Frais : {fee}. Nouveau solde : {amount_2}.,"complet,ussd,sms,voix",100,MSG003,
+RF140,erreur,P1,0,Une erreur est survenue.,"complet,ussd,sms,voix",30,E01,"Sur l'USSD, avant le retour à l'accueil."
+RF141,ambigu,P1,0,"Tapez le montant, suivi de la touche dièse.",voix,0,,"Au téléphone, après une question qui attend un montant : les chiffres se tapent un par un."
+RF142,ambigu,P1,0,"Tapez le numéro, suivi de la touche dièse.",voix,0,,"Au téléphone, après une question qui attend un numéro de téléphone."

@@ -18,6 +18,11 @@ U16,ussd,Autre,18,
 U17,ussd,Tapez votre choix,30,
 U18,ussd,Entrez le montant,30,
 U19,ussd,Entrez le numéro du bénéficiaire,40,
+U40,ussd,Modifier le bénéficiaire,30,"Touche 3 du récapitulatif d'un envoi (web, application)."
+U41,ussd,Modifier le montant,30,"Touche 4 du récapitulatif d'un envoi (web, application)."
+U42,ussd,Bénéficiaire,18,
+U43,ussd,Montant,18,
+U44,ussd,Modifier,18,"Touche 3 du récapitulatif d'un envoi sur l'USSD : demande le montant ou le bénéficiaire."
 U20,ussd,Entrez votre code PIN,30,
 G01,guichet,Insérez votre carte,30,
 G02,guichet,Choisissez votre langue,30,

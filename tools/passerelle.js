@@ -3,6 +3,7 @@
 //   npm run passerelle                                  banque d'essai comprise : tout tourne sur ce poste
 //   npm run passerelle -- --profil profiles/x.json      service réel ou bac à sable décrit par le profil
 //   npm run passerelle -- --port 8787 --langue <code>
+//   npm run passerelle -- --profil profiles/safinum.json --public   derrière un tunnel : seule l'adresse du contrat répond
 //
 // Avec la banque d'essai, le même compte simulé sert l'USSD, l'application mobile et l'assistant : un transfert fait
 // sur un canal se voit sur les autres. Pages : /tableau (journal en direct), /essai/telephone, /essai/application.
@@ -13,6 +14,7 @@ import { pathToFileURL } from 'node:url';
 import { banqueSimulee } from '../service/banque.ts';
 import { creerPasserelle } from '../service/passerelle.ts';
 import { serviceBanque } from '../fixtures/services/banque.js';
+import { appelerEnGardant } from './connexion.js';
 import { chargerContexte } from './conversation.js';
 import { lireCsv } from './csv.js';
 import { choisirLangue, dossier, racine } from './langues.js';
@@ -40,7 +42,10 @@ async function versRequest(entree, base) {
   const morceaux = [];
   for await (const morceau of entree) morceaux.push(morceau);
   const corps = ['GET', 'HEAD'].includes(entree.method) ? undefined : Buffer.concat(morceaux);
-  return new Request(new URL(entree.url, base), { method: entree.method, headers: entree.headers, body: corps });
+  // Derrière un tunnel, l'adresse est celle que le service a appelée : les voix jointes aux réponses y sont servies
+  const hote = entree.headers['x-forwarded-host'] || entree.headers.host;
+  const proto = entree.headers['x-forwarded-proto'];
+  return new Request(new URL(entree.url, proto && hote ? `${proto}://${hote}` : base), { method: entree.method, headers: entree.headers, body: corps });
 }
 
 async function repondre(sortie, reponse) {
@@ -59,9 +64,21 @@ function servir(port, traiter) {
   });
 }
 
+// Derrière une adresse publique (tunnel), seule l'adresse du contrat répond : ni tableau de bord (journal), ni pages d'essai
+const CONTRAT = '/v1/middleware';
+// Voix validées des locuteurs, jouées par le serveur vocal du service : seuls les fichiers signés de trois noms sont servis
+const VOIX = /^\/voix\/([A-Za-z0-9_-]+\.(webm|ogg|m4a|mp3|wav))$/;
+const TYPES_AUDIO = { webm: 'audio/webm', ogg: 'audio/ogg', m4a: 'audio/mp4', mp3: 'audio/mpeg', wav: 'audio/wav' };
+function voix(code, validees, chemin) {
+  const [, nom, extension] = VOIX.exec(chemin) || [];
+  if (!nom || !validees.has(nom) || !existsSync(dossier(code) + 'voix/' + nom)) return inconnue();
+  return new Response(readFileSync(dossier(code) + 'voix/' + nom), { headers: { 'content-type': TYPES_AUDIO[extension], 'cache-control': 'public, max-age=86400' } });
+}
+const inconnue = () => new Response(JSON.stringify({ erreur: 'adresse inconnue' }), { status: 404, headers: { 'content-type': 'application/json; charset=utf-8' } });
+
 const page = (chemin) => new Response(readFileSync(racine + chemin), { headers: { 'content-type': 'text/html; charset=utf-8' } });
 
-export async function lancer({ profil: cheminProfil, port = 8787, portEssai = 8788, langue } = {}) {
+export async function lancer({ profil: cheminProfil, port = 8787, portEssai = 8788, langue, publique = false } = {}) {
   const essai = !cheminProfil;
   const chemin = cheminProfil || racine + 'profiles/banque-essai.json';
   const profil = avecTouches(lireJson(chemin), chemin);
@@ -73,24 +90,33 @@ export async function lancer({ profil: cheminProfil, port = 8787, portEssai = 87
   // La clé de l'équipe pour la banque du service : seulement dans l'environnement, jamais affichée ni écrite
   const cleBanque = profil.middleware ? process.env[profil.middleware.cle_env] || '' : '';
   if (profil.middleware && !cleBanque) console.log(`Clé de la banque absente : définir la variable ${profil.middleware.cle_env}`);
-  const passerelle = creerPasserelle({ ctx, pack, profil, cleBanque, pages: { tableau: readFileSync(racine + 'service/tableau.html', 'utf8') } });
+  // Vers une vraie banque, les connexions restent ouvertes d'un tour à l'autre
+  const sortants = appelerEnGardant();
+  const passerelle = creerPasserelle({ ctx, pack, profil, cleBanque, appeler: sortants.appeler, pages: { tableau: readFileSync(racine + 'service/tableau.html', 'utf8') } });
+  const validees = new Set([...(ctx.voix?.values() || [])].map((e) => e.audio));
   const serveurs = [];
   if (essai) serveurs.push(await servir(portEssai, serviceBanque(banque).traiter));
   serveurs.push(await servir(port, (requete) => {
     const chemin = new URL(requete.url).pathname;
+    if (chemin.startsWith('/voix/')) return voix(code, validees, chemin);
+    if (publique && chemin !== CONTRAT) return inconnue();
     if (chemin === '/essai/telephone') return page('fixtures/essai/telephone.html');
     if (chemin === '/essai/application') return page('fixtures/essai/application.html');
     return passerelle.traiter(requete);
   }));
-  return { passerelle, fermer: () => serveurs.forEach((s) => s.close()) };
+  return { passerelle, fermer: () => { serveurs.forEach((s) => s.close()); sortants.fermer(); } };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const args = process.argv.slice(2);
   const port = Number(valeur(args, 'port') || 8787);
-  await lancer({ profil: valeur(args, 'profil'), port, langue: valeur(args, 'langue') });
+  const publique = args.includes('--public');
+  await lancer({ profil: valeur(args, 'profil'), port, langue: valeur(args, 'langue'), publique });
   console.log(`Passerelle Mayem : http://127.0.0.1:${port}`);
-  console.log(`  tableau de bord     http://127.0.0.1:${port}/tableau`);
-  console.log(`  téléphone (USSD)    http://127.0.0.1:${port}/essai/telephone`);
-  console.log(`  application mobile  http://127.0.0.1:${port}/essai/application`);
+  if (publique) console.log(`  seule l'adresse du contrat répond : http://127.0.0.1:${port}${CONTRAT}`);
+  else {
+    console.log(`  tableau de bord     http://127.0.0.1:${port}/tableau`);
+    console.log(`  téléphone (USSD)    http://127.0.0.1:${port}/essai/telephone`);
+    console.log(`  application mobile  http://127.0.0.1:${port}/essai/application`);
+  }
 }

@@ -1,44 +1,28 @@
-// Enregistrements à faire par les locuteurs pour le serveur vocal, langue par langue (packs/<code>/finale/voix.csv).
-// Une phrase validée sans case se dit en entier ; une phrase à cases {…} se coupe en morceaux dits séparément :
-// le serveur vocal y glisse ensuite la somme ou le prénom enregistrés à part. Rien d'autre que le corpus validé.
+// Enregistrements à faire par les locuteurs pour le serveur vocal, langue par langue : ce que Mayem dit au téléphone,
+// coupé à ses cases (tools/voix-a-enregistrer.js), puis les valeurs dites dans la langue (chiffres, sommes, prénoms de
+// finale/voix.csv). Le studio de voix du site les embarque ; le tableur des voix (kit_finale.py --voix) fait signer
+// les écoutes ; l'import ne garde que ce qui est encore dit. Rien d'autre que le corpus validé.
 //
-//   node tools/voix.js SORTIE.json      liste de chaque langue qui en a une
+//   node --experimental-strip-types tools/voix.js SORTIE.json      liste de chaque langue qui en a une
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { lireCsv } from './csv.js';
 import { dossier, langues } from './langues.js';
-
-const CASE = /\{[a-z_0-9]+\}/g;
-const lire = (chemin) => lireCsv(readFileSync(chemin, 'utf8'));
-
-// Les morceaux autour des cases, sans la ponctuation qui touchait la case
-export const morceaux = (texte) =>
-  texte.split(CASE).map((p) => p.trim().replace(/^[\s:,;.]+|[\s:,;.]+$/g, '')).filter((p) => /[\p{L}\p{N}]/u.test(p));
-
-function depuisCorpus(ligne, phrase) {
-  if (!phrase.cible.match(CASE)) {
-    return [{ ref: ligne.ref, groupe: 'phrases', texte: phrase.cible, fr: phrase.fr, consigne: 'Dites la phrase en entier, d\'une voix posée.' }];
-  }
-  const parts = morceaux(phrase.cible);
-  return parts.map((texte, i) => ({
-    ref: `${ligne.ref}-${i + 1}`, groupe: 'morceaux', texte, fr: phrase.fr,
-    consigne: `Morceau ${i + 1} sur ${parts.length} de la phrase. Dites seulement ce morceau : la somme ou le nom est enregistré à part.`,
-  }));
-}
+import { voixAEnregistrer } from './voix-a-enregistrer.js';
 
 export function listeVoix(code) {
-  const infos = JSON.parse(readFileSync(dossier(code) + 'infos.json', 'utf8'));
-  const corpus = new Map(lire(dossier(code) + 'corpus.csv').filter((r) => r.valide === '1').map((r) => [r.id, r]));
-  const phrases = lire(dossier(code) + 'finale/voix.csv').flatMap((ligne) => {
-    if (!ligne.reprise) return [{ ref: ligne.ref, groupe: ligne.groupe, texte: ligne.texte, fr: '', consigne: ligne.consigne }];
-    const phrase = corpus.get(ligne.reprise);
-    return phrase ? depuisCorpus(ligne, phrase) : [];
-  });
-  return { langue: code, nom: infos.nom, phrases };
+  const { nom, phrases, valeurs } = voixAEnregistrer(code);
+  return {
+    langue: code,
+    nom,
+    phrases: [
+      ...phrases.flatMap((p) => p.morceaux.map((m) => ({ ref: m.fichier, groupe: p.groupe, texte: m.texte, fr: p.fr, consigne: m.consigne }))),
+      ...valeurs.map((v) => ({ ref: v.fichier, groupe: v.groupe, texte: v.texte, fr: '', consigne: v.consigne })),
+    ],
+  };
 }
 
-export const listesVoix = () => langues().filter((code) => existsSync(dossier(code) + 'finale/voix.csv')).map(listeVoix);
+export const listesVoix = () => langues().filter((code) => existsSync(dossier(code) + 'finale/reponses.csv')).map(listeVoix);
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const sortie = process.argv[2];

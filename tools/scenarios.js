@@ -10,13 +10,14 @@ import { nouvelleSession, traiter } from '../service/conversation.ts';
 import { chargerContexte } from './conversation.js';
 import { choisirLangue, racine } from './langues.js';
 
-// statut : statut de la transaction ; refs : réponses attendues, dans l'ordre ; parametres : valeurs extraites
+// statut : statut de la transaction ; refs : réponses attendues, dans l'ordre (refsUssd : sur l'écran USSD, quand
+// elles y diffèrent) ; parametres : valeurs extraites
 export const SCENARIOS = [
   { nom: 'Consultation du solde', etapes: [
     { dire: 'Combien il me reste sur mon compte ?', intention: 'solde', statut: 'information', refs: ['RF010'], parametres: { solde: 85000 } },
   ] },
   { nom: 'Transfert d\'argent', etapes: [
-    { dire: 'Envoie 5 000 à Pierre', intention: 'transfert', statut: 'en_attente_confirmation', refs: ['RF032', 'RF033'],
+    { dire: 'Envoie 5 000 à Pierre', intention: 'transfert', statut: 'en_attente_confirmation', refs: ['RF032', 'RF033', 'RF039'],
       parametres: { montant: 5000, beneficiaire: 'Pierre Owona', telephone: '678901234', frais: 100, total: 5100 } },
     { dire: 'Oui', intention: 'oui', statut: 'executee', refs: ['RF034', 'RF035'] },
   ] },
@@ -28,28 +29,28 @@ export const SCENARIOS = [
   ] },
   { nom: 'Correction d\'une requête', etapes: [
     { dire: 'Envoie 5 000 à Paul', intention: 'transfert', statut: 'clarification', refs: ['RF050', 'faits', 'faits'] },
-    { dire: '1', statut: 'en_attente_confirmation', refs: ['RF032', 'RF033'], parametres: { montant: 5000, beneficiaire: 'Paul Mbarga' } },
-    { dire: 'Non, pas 5 000, 10 000', intention: 'corriger', statut: 'en_attente_confirmation', refs: ['RF040', 'RF032', 'RF033'], parametres: { montant: 10000, total: 10100 } },
+    { dire: '1', statut: 'en_attente_confirmation', refs: ['RF032', 'RF033', 'RF039'], parametres: { montant: 5000, beneficiaire: 'Paul Mbarga' } },
+    { dire: 'Non, pas 5 000, 10 000', intention: 'corriger', statut: 'en_attente_confirmation', refs: ['RF040', 'RF032', 'RF033', 'RF039'], parametres: { montant: 10000, total: 10100 } },
     { dire: 'Oui, je confirme', intention: 'oui', statut: 'executee', refs: ['RF034', 'RF035'], parametres: { montant: 10000 } },
   ] },
   { nom: 'Requête ambiguë', etapes: [
     { dire: 'Je veux envoyer de l\'argent à Paul', intention: 'transfert', statut: 'clarification', refs: ['RF030'] },
     { dire: '3 000', statut: 'clarification', refs: ['RF050', 'faits', 'faits'] },
-    { dire: '2', statut: 'en_attente_confirmation', refs: ['RF032', 'RF033'], parametres: { beneficiaire: 'Paul Essomba', frais: 0, total: 3000 } },
+    { dire: '2', statut: 'en_attente_confirmation', refs: ['RF032', 'RF033', 'RF039'], parametres: { beneficiaire: 'Paul Essomba', frais: 0, total: 3000 } },
     { dire: 'Non', intention: 'non', statut: 'annulee', refs: ['RF066'] },
   ] },
   { nom: 'Solde insuffisant', etapes: [
     { dire: 'Envoie 100 000 à Marie', intention: 'transfert', statut: 'refusee', refs: ['RF060', 'RF061'], parametres: { montant: 100000, total: 100000 } },
-    { dire: 'Alors envoie 50 000', intention: 'transfert', statut: 'en_attente_confirmation', refs: ['RF040', 'RF032', 'RF033'], parametres: { montant: 50000, beneficiaire: 'Marie Abena' } },
+    { dire: 'Alors envoie 50 000', intention: 'transfert', statut: 'en_attente_confirmation', refs: ['RF040', 'RF032', 'RF033', 'RF039'], parametres: { montant: 50000, beneficiaire: 'Marie Abena' } },
   ] },
   { nom: 'Changement de langue', etapes: [
-    { dire: 'Envoie 2 000 à maman', intention: 'transfert', statut: 'en_attente_confirmation', refs: ['RF032', 'RF033'] },
-    { dire: 'Reviens à notre langue', intention: 'langue', statut: 'en_attente_confirmation', refs: ['RF100', 'RF032', 'RF033'], langue: 'nationale' },
+    { dire: 'Envoie 2 000 à maman', intention: 'transfert', statut: 'en_attente_confirmation', refs: ['RF032', 'RF033', 'RF039'] },
+    { dire: 'Reviens à notre langue', intention: 'langue', statut: 'en_attente_confirmation', refs: ['RF100', 'RF032', 'RF033', 'RF039'], langue: 'nationale' },
     { dire: 'Oui', intention: 'oui', statut: 'executee', refs: ['RF034', 'RF035'], langue: 'nationale', parametres: { montant: 2000, beneficiaire: 'Marthe Ndzana' } },
     { dire: 'Parle-moi en français', intention: 'langue', statut: 'information', refs: ['RF100'], langue: 'fr' },
   ] },
   { nom: 'Interaction multicanale', canaux: ['mobile', 'web', 'ussd'], etapes: [
-    { dire: 'Envoie 5 000 à Pierre', intention: 'transfert', statut: 'en_attente_confirmation', refs: ['RF032', 'RF033'] },
+    { dire: 'Envoie 5 000 à Pierre', intention: 'transfert', statut: 'en_attente_confirmation', refs: ['RF032', 'RF033', 'RF039'], refsUssd: ['RF032', 'RF033'] },
   ] },
   { nom: 'Compréhension de la terminologie financière', etapes: [
     { dire: 'C\'est quoi les frais ?', intention: 'expliquer', statut: 'information', refs: ['E02'] },
